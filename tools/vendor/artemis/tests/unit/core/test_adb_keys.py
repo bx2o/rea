@@ -96,7 +96,7 @@ def test_inspect_adb_keys_valid(monkeypatch, tmp_path):
     priv = tmp_path / "adbkey"
     pub = tmp_path / "adbkey.pub"
     priv.write_text(
-        "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC...\n-----END PRIVATE KEY-----\n"
+        "PRIVATE_KEY_HEADER_REDACTED_VENDOR_FIXTURE\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC...\n-----END PRIVATE KEY-----\n"
     )
     pub.write_text("ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC... user@host")
 
@@ -115,7 +115,7 @@ def test_heal_adb_keys_healthy_no_op(monkeypatch, tmp_path):
     priv = tmp_path / "adbkey"
     pub = tmp_path / "adbkey.pub"
     priv.write_text(
-        "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC...\n-----END PRIVATE KEY-----\n"
+        "PRIVATE_KEY_HEADER_REDACTED_VENDOR_FIXTURE\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC...\n-----END PRIVATE KEY-----\n"
     )
     pub.write_text("ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC... user@host")
 

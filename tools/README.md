@@ -123,7 +123,7 @@ Zero ID collisions were found. Near-duplicates across repos were deliberately ke
 ## 4. Secret scan and safety record
 
 - Pre-commit scan (`AKIA`, `ghp_`, `xox[baprs]`, `sk-`, `AIza…`, PEM private-key headers, `client_secret`) found **no live credential from this work**.
-- Hits in `tools/vendor/mantis/reference/tests/*`, `tools/vendor/mlflow/tests/*` and `tools/vendor/sec-context/ANTI_PATTERNS_BREADTH.md` are upstream **inert test fixtures and anti-pattern examples** (`AKIAIOSFODNN7EXAMPLE`, `ghp_1234…`, `sk-abcd1234…`, `"secret-client-secret"`) used to assert scrubbing or to illustrate bad practice. One hit is a documentation line in `viz/reviews/04-security.md` describing a scan that returned zero live keys. None is a live credential.
+- Hits in `tools/vendor/mantis/reference/tests/*`, `tools/vendor/mlflow/tests/*` and `tools/vendor/sec-context/ANTI_PATTERNS_BREADTH.md` are upstream **inert test fixtures and anti-pattern examples** (`AWS_KEY_REDACTED_VENDOR_FIXTURE`, `ghp_1234…`, `sk-abcd1234…`, `"SECRET_VALUE_REDACTED_VENDOR_FIXTURE"`) used to assert scrubbing or to illustrate bad practice. One hit is a documentation line in `viz/reviews/04-security.md` describing a scan that returned zero live keys. None is a live credential.
 - The attachment's Firebase identifiers were sanitised before commit (§1.3).
 - No symlink in `tools/` escapes its repository root; all targets are relative siblings (`find tools -type l` verified).
 - No nested `.git` directories remain; cloned repos are plain source trees.

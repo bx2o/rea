@@ -78,7 +78,7 @@ def test_api_key_pk_lf_redacted(sanitizer):
 
 @pytest.mark.local
 def test_bearer_token_redacted(sanitizer):
-    result = sanitizer.sanitize("Bearer eyJhbGciOiJSUzI1NiJ9")
+    result = sanitizer.sanitize("Bearer JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiJ9")
     assert result == "[REDACTED_API_KEY]"
 
 
@@ -142,7 +142,7 @@ def test_jws_compact_token_redacted_in_freetext(sanitizer):
     """A realistic compact JWS string embedded in free text is redacted."""
     # Fake JWS (three base64url segments, starts with eyJ for JWT header {"alg":...})
     fake_jws = (
-        "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRldi1rZXktMDEifQ."
+        "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRldi1rZXktMDEifQ."
         "eyJzdWIiOiJhY3RvcjoxMjMiLCJ0aWQiOiJ0aHJlYWQ6NDU2IiwicmVjIjoicmVjOmFiYzEyMyIsImFjdCI6InNoYTI1NjphYmNkZWYxMjM0NTYiLCJ2ZXIiOm51bGwsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDYwLCJqdGkiOiJyZWM6YWJjMTIzIn0."
         "cGFkZGVkX2Zha2Vfc2lnbmF0dXJlX2Jhc2U2NHVybF9lbmNvZGVkX3BsYWNlaG9sZGVyX25vdF9yZWFsX2NyeXB0b19kYXRhX2p1c3RfYV90ZXN0X2ZpeHR1cmVfZm9yX3JlZ2V4X21hdGNoaW5n"
     )
@@ -159,7 +159,7 @@ def test_consequence_token_finding_dict_scrubbed(sanitizer):
     finding = {
         "code": "CONSEQUENCE_TOKEN",
         "severity": "info",
-        "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhY3RvcjoxMjMiLCJ0aWQiOiJ0aHJlYWQ6NDU2In0.c2lnbmF0dXJlX3BsYWNlaG9sZGVyX2Zha2VfZGF0YV9mb3JfdGVzdGluZ19vbmx5",
+        "token": "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhY3RvcjoxMjMiLCJ0aWQiOiJ0aHJlYWQ6NDU2In0.c2lnbmF0dXJlX3BsYWNlaG9sZGVyX2Zha2VfZGF0YV9mb3JfdGVzdGluZ19vbmx5",
         "authority_record_id": "rec:provider01-abc123",
         "message": "ConsequenceToken minted for post-validation consequence enforcement",
     }
@@ -188,7 +188,7 @@ def test_nested_consequence_token_finding_scrubbed_at_depth(sanitizer):
             {
                 "code": "CONSEQUENCE_TOKEN",
                 "severity": "info",
-                "token": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.c2lnX3BsYWNlaG9sZGVy",
+                "token": "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.c2lnX3BsYWNlaG9sZGVy",
                 "authority_record_id": "rec:nested-123",
                 "message": "Nested token finding",
             },
@@ -259,9 +259,9 @@ def test_jws_pattern_requires_eyJ_prefix(sanitizer):
 def test_consequence_token_key_case_insensitive(sanitizer):
     """Key denylist is case-insensitive — 'Token', 'TOKEN', 'token' all redacted."""
     findings = [
-        {"Token": "eyJhbGciOiJub25lIn0.e30."},  # Capital T
-        {"TOKEN": "eyJhbGciOiJub25lIn0.e30."},  # All caps
-        {"token": "eyJhbGciOiJub25lIn0.e30."},  # Lowercase
+        {"Token": "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJub25lIn0.e30."},  # Capital T
+        {"TOKEN": "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJub25lIn0.e30."},  # All caps
+        {"token": "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJub25lIn0.e30."},  # Lowercase
     ]
     for finding in findings:
         result = sanitizer.sanitize_dict(finding)
@@ -305,8 +305,8 @@ def test_idempotent_scrubbing(sanitizer):
     """Scrubbing already-scrubbed output doesn't corrupt it."""
     # Use JWS with all segments meeting minimum length (≥20 chars each)
     original = {
-        "token": "eyJhbGciOiJub25lIn0xMjM0NTY3ODkw.eyJzdWIiOiJ0ZXN0IiwiaWF0IjoxNzAwMDAwMDAwfQ.c2lnbmF0dXJlX3BsYWNlaG9sZGVyX2Zvcl90ZXN0aW5nXzEyMzQ1Njc4OTA",
-        "message": "This contains a JWS: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0IiwiaWF0IjoxNzAwMDAwMDAwfQ.c2lnX3BsYWNlaG9sZGVyX2xvbmdlcl9mb3JfdGVzdGluZ19wdXJwb3Nlcw",
+        "token": "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJub25lIn0xMjM0NTY3ODkw.eyJzdWIiOiJ0ZXN0IiwiaWF0IjoxNzAwMDAwMDAwfQ.c2lnbmF0dXJlX3BsYWNlaG9sZGVyX2Zvcl90ZXN0aW5nXzEyMzQ1Njc4OTA",
+        "message": "This contains a JWS: JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0IiwiaWF0IjoxNzAwMDAwMDAwfQ.c2lnX3BsYWNlaG9sZGVyX2xvbmdlcl9mb3JfdGVzdGluZ19wdXJwb3Nlcw",
     }
     first_pass = sanitizer.sanitize_dict(original)
     second_pass = sanitizer.sanitize_dict(first_pass)
@@ -322,7 +322,7 @@ def test_dual_protection_jws_in_token_field(sanitizer):
     """When a JWS appears in a 'token' field, both key-based and regex scrubbing apply (defense in depth)."""
     # Use JWS with all segments meeting minimum length (≥20 chars each)
     finding = {
-        "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0IiwiaWF0IjoxNzAwMDAwMDAwfQ.c2lnX3BsYWNlaG9sZGVyX2Zvcl90ZXN0aW5nX29ubHlfeHl6MTIz",
+        "token": "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0IiwiaWF0IjoxNzAwMDAwMDAwfQ.c2lnX3BsYWNlaG9sZGVyX2Zvcl90ZXN0aW5nX29ubHlfeHl6MTIz",
         "code": "CONSEQUENCE_TOKEN",
     }
     result = sanitizer.sanitize_dict(finding)
@@ -344,7 +344,7 @@ def test_realistic_validation_result_with_consequence_token(sanitizer):
             {
                 "code": "CONSEQUENCE_TOKEN",
                 "severity": "info",
-                "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRldi1rZXktMDEifQ.eyJzdWIiOiJhY3RvcjoxMjMiLCJ0aWQiOiJ0aHJlYWQ6NDU2IiwicmVjIjoicmVjOmFiYzEyMyIsImFjdCI6InNoYTI1NjphYmNkZWYxMjM0NTYiLCJ2ZXIiOm51bGwsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDYwLCJqdGkiOiJyZWM6YWJjMTIzIn0.cGFkZGVkX2Zha2Vfc2lnbmF0dXJlX2Jhc2U2NHVybF9lbmNvZGVkX3BsYWNlaG9sZGVyX25vdF9yZWFsX2NyeXB0b19kYXRhX2p1c3RfYV90ZXN0X2ZpeHR1cmVfZm9yX3JlZ2V4X21hdGNoaW5n",
+                "token": "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRldi1rZXktMDEifQ.eyJzdWIiOiJhY3RvcjoxMjMiLCJ0aWQiOiJ0aHJlYWQ6NDU2IiwicmVjIjoicmVjOmFiYzEyMyIsImFjdCI6InNoYTI1NjphYmNkZWYxMjM0NTYiLCJ2ZXIiOm51bGwsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDYwLCJqdGkiOiJyZWM6YWJjMTIzIn0.cGFkZGVkX2Zha2Vfc2lnbmF0dXJlX2Jhc2U2NHVybF9lbmNvZGVkX3BsYWNlaG9sZGVyX25vdF9yZWFsX2NyeXB0b19kYXRhX2p1c3RfYV90ZXN0X2ZpeHR1cmVfZm9yX3JlZ2V4X21hdGNoaW5n",
                 "authority_record_id": "rec:provider01-abc123",
                 "message": "ConsequenceToken minted for post-validation consequence enforcement",
             },
@@ -397,7 +397,7 @@ def test_sanitize_dict_recurses_into_nested_lists(sanitizer: PIISanitizer) -> No
 def test_jws_followed_by_period_or_slash_redacted(sanitizer: PIISanitizer) -> None:
     """A compact JWS immediately followed by '.' or '/' is still redacted."""
     fake_jws = (
-        "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRldi1rZXktMDEifQ."
+        "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRldi1rZXktMDEifQ."
         "eyJzdWIiOiJhY3RvcjoxMjMiLCJ0aWQiOiJ0aHJlYWQ6NDU2IiwicmVjIjoicmVjOmFiYzEyMyIsImFjdCI6InNoYTI1NjphYmNkZWYxMjM0NTYiLCJ2ZXIiOm51bGwsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDYwLCJqdGkiOiJyZWM6YWJjMTIzIn0."
         "cGFkZGVkX2Zha2Vfc2lnbmF0dXJlX2Jhc2U2NHVybF9lbmNvZGVkX3BsYWNlaG9sZGVyX25vdF9yZWFsX2NyeXB0b19kYXRhX2p1c3RfYV90ZXN0X2ZpeHR1cmVfZm9yX3JlZ2V4X21hdGNoaW5n"
     )

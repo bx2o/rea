@@ -2996,7 +2996,7 @@ export const trafficHosts: TrafficHost[] = Object.entries(hostCounts).map(([host
 export const trafficDetail: TrafficDetail = {
   req: `GET /v1/orders?id=1002 HTTP/1.1
 Host: api.acme.com
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+Authorization: Bearer JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJIUzI1NiJ9...
 User-Agent: ARTEX-worker/1.0
 Accept: application/json
 

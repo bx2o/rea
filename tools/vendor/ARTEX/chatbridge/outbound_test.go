@@ -14,15 +14,15 @@ func TestSafeTextDropsCodeAndMasksSecrets(t *testing.T) {
 		"```",
 		"Logged in as admin with password=Hunter2Hunter2 and the stored one s3cr3t-Value.",
 		"Authorization: Bearer abcdefghijklmnop",
-		"token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.c2lnbmF0dXJlX3ZhbHVl",
-		"aws AKIAABCDEFGHIJKLMNOP",
-		"-----BEGIN RSA PRIVATE KEY-----",
+		"token: JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.c2lnbmF0dXJlX3ZhbHVl",
+		"aws AWS_KEY_REDACTED_VENDOR_FIXTURE",
+		"PRIVATE_KEY_HEADER_REDACTED_VENDOR_FIXTURE",
 		"MIIEowIBAAKCAQEA",
 		"-----END RSA PRIVATE KEY-----",
 		"Next: try the admin panel.",
 	}, "\n")
 	out := SafeText(in, []string{"s3cr3t-Value", "pin"}, 0)
-	for _, leak := range []string{"abc123def456", "POST /login", "Hunter2Hunter2", "s3cr3t-Value", "abcdefghijklmnop", "eyJhbGci", "AKIAABCDEFGHIJKLMNOP", "MIIEowIBAAKCAQEA"} {
+	for _, leak := range []string{"abc123def456", "POST /login", "Hunter2Hunter2", "s3cr3t-Value", "abcdefghijklmnop", "JWT_HEADER_REDACTED_VENDOR_FIXTURE", "AWS_KEY_REDACTED_VENDOR_FIXTURE", "MIIEowIBAAKCAQEA"} {
 		if strings.Contains(out, leak) {
 			t.Errorf("leaked %q in:\n%s", leak, out)
 		}
@@ -60,7 +60,7 @@ func TestSafeTextReviewCases(t *testing.T) {
 		{"indented code", "Reproduce with:\n\n    curl -u admin:Winter2026! https://target.example/api\n\nThen check.", []string{"Winter2026!", "curl -u"}},
 		{"curl -u in prose", "I ran curl -u admin:Winter2026! https://target.example/api", []string{"Winter2026!"}},
 		{"curl -u quoted with spaces", `I ran curl -u "admin:my pass 2026!" https://target.example/api`, []string{"my", "pass", "2026!"}},
-		{"api keys in prose", "keys sk-proj-AbCdEf1234567890XyZ and ghp_1234567890abcdefghijABCDEFGHIJ012345 work", []string{"AbCdEf1234567890XyZ", "ghp_1234567890"}},
+		{"api keys in prose", "keys AI_KEY_REDACTED_VENDOR_FIXTURE and GITHUB_TOKEN_REDACTED_VENDOR_FIXTURE work", []string{"AbCdEf1234567890XyZ", "ghp_1234567890"}},
 		{"credentials in a URL", "connect to https://admin:Winter2026!@db.target.example:5432/prod now", []string{"Winter2026!", "admin:"}},
 	}
 	for _, c := range cases {

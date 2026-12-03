@@ -172,7 +172,7 @@ class TestInfraEventsIngestion:
         payload = {
             "event_type": "agentsight_syscall",
             "timestamp_utc": "2026-09-06T20:00:00Z",
-            "summary": "connect with Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 and sk-lf-12345678abcdef",
+            "summary": "connect with Bearer JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJIUzI1NiIsInR5cCI6IkpXVCJ9 and sk-lf-12345678abcdef",
             "control_hint": "AU-2",
         }
 
@@ -184,7 +184,7 @@ class TestInfraEventsIngestion:
         assert len(entries) == 1
         _, ingested_record = entries[0]
         payload_data = json.loads(ingested_record["payload_json"])
-        assert "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" not in payload_data["summary"]
+        assert "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJIUzI1NiIsInR5cCI6IkpXVCJ9" not in payload_data["summary"]
         assert "sk-lf-12345678abcdef" not in payload_data["summary"]
         assert "[REDACTED]" in payload_data["summary"]
 

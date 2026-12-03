@@ -88,7 +88,7 @@ regexes = [
     '''^(?:a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4|vk_test_0123456789abcdef0123456789abcdef|GOOG1E234567890ABCDEF)$''',
     '''^dGVzdC1hdXRoLWRhdGE(?:tYWxpY2U|tYm9i)?$''',
     '''^vfdKKZV6j8c6iDxKhlRqWiKsJ4tEA37-Sv41IVu_OM4FAAAAAQ$''',
-    '''^eyJhbGciOiJSUzI1NiIs\.\.\.$''',
-    '''^eyJhbGciOiJ(?:ub25lIn0|SUzI1Ni(?:Is|J9))[\w.-]*\.(?:e30\.?|c2lnX3BsYWNlaG9sZGVy[\w-]*|c2lnbmF0dXJlX3BsYWNlaG9sZGVy[\w-]*|cGFkZGVkX2Zha2Vfc2lnbmF0dXJl[\w-]*)$''',
+    '''^JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiIs\.\.\.$''',
+    '''^JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJ(?:ub25lIn0|SUzI1Ni(?:Is|J9))[\w.-]*\.(?:e30\.?|c2lnX3BsYWNlaG9sZGVy[\w-]*|c2lnbmF0dXJlX3BsYWNlaG9sZGVy[\w-]*|cGFkZGVkX2Zha2Vfc2lnbmF0dXJl[\w-]*)$''',
 ]
 

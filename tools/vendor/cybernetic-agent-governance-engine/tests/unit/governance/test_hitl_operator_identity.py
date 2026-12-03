@@ -1040,7 +1040,7 @@ class TestCageHitlReviewCli:
                 "--bridge-url",
                 "https://bridge.internal:3001",
                 "--oidc-token",
-                "eyJhbGciOiJFUzI1NiIsImtpZCI6ImtpZC0xIn0.payload.sig",
+                "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJFUzI1NiIsImtpZCI6ImtpZC0xIn0.payload.sig",
                 "list",
             ]
         )
@@ -1051,7 +1051,7 @@ class TestCageHitlReviewCli:
                 "--bridge-url",
                 "https://bridge.internal:3001",
                 "--oidc-token",
-                "eyJhbGciOiJFUzI1NiIsImtpZCI6ImtpZC0xIn0.payload.sig",
+                "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJFUzI1NiIsImtpZCI6ImtpZC0xIn0.payload.sig",
                 "inspect",
                 "def-001",
             ]
@@ -1063,7 +1063,7 @@ class TestCageHitlReviewCli:
                 "--bridge-url",
                 "https://bridge.internal:3001",
                 "--oidc-token",
-                "eyJhbGciOiJFUzI1NiIsImtpZCI6ImtpZC0xIn0.payload.sig",
+                "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJFUzI1NiIsImtpZCI6ImtpZC0xIn0.payload.sig",
                 "approve",
                 "def-001",
                 "--client-data-json",

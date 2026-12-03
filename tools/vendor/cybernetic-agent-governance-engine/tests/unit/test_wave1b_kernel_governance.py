@@ -286,7 +286,7 @@ def test_kg05_pii_sanitizer_redacts_full_bearer_jws_goog_and_redis_urls() -> Non
     """KG-05: Bearer <JWS> scrubs all 3 JWS segments; GOOG* and redis:// URLs are scrubbed."""
     sanitizer = PIISanitizer()
     sample_jws = (
-        "eyJhbGciOiJFUzI1NiIsImtpZCI6ImstMSJ9."
+        "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJFUzI1NiIsImtpZCI6ImstMSJ9."
         "eyJzdWIiOiJhbGljZSIsImFtb3VudCI6MTAwMDB9."
         "c2lnbmF0dXJlX2J5dGVzXzEyMzQ1Njc4OTA"
     )

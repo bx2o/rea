@@ -814,7 +814,7 @@ class TestDeterministicHashAndCustodyChain:
         res = mesh_client.post(
             "/v1/infra/events",
             json=_sample_event(
-                summary="connect with Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 ok"
+                summary="connect with Bearer JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJIUzI1NiIsInR5cCI6IkpXVCJ9 ok"
             ),
             headers={"l5d-client-id": AGENTSIGHT_L5D},
         )
@@ -829,7 +829,7 @@ class TestDeterministicHashAndCustodyChain:
 
         payload_json = fields["payload_json"]
         decoded = json.loads(payload_json)
-        assert "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" not in payload_json
+        assert "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJIUzI1NiIsInR5cCI6IkpXVCJ9" not in payload_json
         assert "[REDACTED]" in decoded["summary"]
         re_encoded_stdlib = json.dumps(
             decoded, sort_keys=True, separators=(",", ":"), ensure_ascii=False

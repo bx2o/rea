@@ -277,7 +277,7 @@ The DPoP proof is presented in the `DPoP` HTTP header:
 ```http
 POST /v1/evaluate HTTP/1.1
 Host: gateway.cage.example.com
-DPoP: eyJhbGciOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6...
+DPoP: JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6...
 Content-Type: application/json
 ```
 

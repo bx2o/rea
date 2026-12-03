@@ -87,7 +87,7 @@ class _StubCredentialBroker:
 
 
 # Shape-valid compact JWS; tests that need a verifiable seal mint one below.
-_STUB_SEAL = "eyJhbGciOiJFUzI1NiJ9.eyJub25jZSI6Im4ifQ.c2lnbmF0dXJl"
+_STUB_SEAL = "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJFUzI1NiJ9.eyJub25jZSI6Im4ifQ.c2lnbmF0dXJl"
 
 
 def _make_clearance(**overrides: Any) -> ExecutionClearance:

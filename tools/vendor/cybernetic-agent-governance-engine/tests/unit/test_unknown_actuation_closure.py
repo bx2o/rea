@@ -134,7 +134,7 @@ def _make_clearance(action: str = "execute_trade") -> ExecutionClearance:
         nonce="c" * 32,
         params={"symbol": "AAPL", "amount": 100.0},
         executor_id="actuator_02",
-        routing_seal="eyJhbGciOiJFUzI1NiJ9.eyJub25jZSI6ImMifQ.sigvalue",
+        routing_seal="JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJFUzI1NiJ9.eyJub25jZSI6ImMifQ.sigvalue",
         approvals=[
             {
                 "approver_urn": "urn:actuator_02:op:alice",

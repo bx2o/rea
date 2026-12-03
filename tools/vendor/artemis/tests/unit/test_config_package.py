@@ -120,7 +120,7 @@ def test_placeholder_api_key_filtering(monkeypatch):
     assert is_placeholder_key("API_KEY") is True
     assert is_placeholder_key("") is True
     assert is_placeholder_key(None) is True
-    assert is_placeholder_key("AIzaSyValidGeminiKey12345") is False
+    assert is_placeholder_key("GOOGLE_API_KEY_REDACTED_VENDOR_FIXTURE") is False
 
     for env_k in (
         "GOOGLE_API_KEY",

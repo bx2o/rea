@@ -44,7 +44,7 @@ def mock_jwt_token() -> str:
     """Return a synthetic JWT token for testing."""
     # Realistic JWT structure (header.payload.signature)
     return (
-        "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9."
+        "JWT_HEADER_REDACTED_VENDOR_FIXTUREOiJSUzI1NiIsInR5cCI6IkpXVCJ9."
         "eyJhdWQiOiJodHRwczovL2Rvd25zdHJlYW0uZXhhbXBsZS5jb20iLCJleHAiOjE3MzAwMDAwMDAsImlzcyI6Imh0dHBzOi8vYWNjb3VudHMuZ29vZ2xlLmNvbSJ9."
         "signature-placeholder"
     )

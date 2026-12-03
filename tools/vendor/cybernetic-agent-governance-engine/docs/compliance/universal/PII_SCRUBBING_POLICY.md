@@ -45,7 +45,7 @@ The `PIISanitizer` class applies **8 regex patterns** plus a **key-based denylis
 | Email address | `[REDACTED_EMAIL]` | `user@example.com` → `[REDACTED_EMAIL]` |
 | Phone number (US/international) | `[REDACTED_PHONE]` | `+1 (555) 867-5309` → `[REDACTED_PHONE]` |
 | API keys / Bearer tokens | `[REDACTED_API_KEY]` | `pk-lf-abc123...` → `[REDACTED_API_KEY]` |
-| **Compact JWS/JWT tokens (R5)** | `[REDACTED_JWS]` | `eyJhbGci...` → `[REDACTED_JWS]` |
+| **Compact JWS/JWT tokens (R5)** | `[REDACTED_JWS]` | `JWT_HEADER_REDACTED_VENDOR_FIXTURE...` → `[REDACTED_JWS]` |
 
 **Key-based redaction (R5 — ConsequenceToken leakage mitigation):**
 

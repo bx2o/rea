@@ -689,7 +689,7 @@ def test_cli_server_lifecycle_aliases(monkeypatch):
 # artemis doctor (readiness-engine backed)
 # ---------------------------------------------------------------------------
 
-_RAW_SECRET = "sk-RAWSECRET0123456789abcdef"
+_RAW_SECRET = "AI_KEY_REDACTED_VENDOR_FIXTURE"
 
 
 def _probe(
