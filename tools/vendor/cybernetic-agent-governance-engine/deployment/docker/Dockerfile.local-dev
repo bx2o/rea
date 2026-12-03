@@ -1,0 +1,72 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Local Development Dockerfile for LangGraph SDK Server
+# Runs `langgraph dev` with hot-reload source mounts for rapid iteration.
+
+ARG PYTHON_BASE=python:3.12-slim-bookworm
+ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85
+
+FROM ${UV_IMAGE} AS uv
+
+FROM ${PYTHON_BASE}
+
+WORKDIR /app
+ENV PYTHONPATH=/app:/app/src \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    TMPDIR=/tmp
+
+# Install system dependencies and create non-root runtime user
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 1000 appuser \
+    && useradd --uid 1000 --gid 1000 --no-create-home --shell /usr/sbin/nologin appuser
+
+# Install uv pinned by immutable OCI index digest
+COPY --from=uv /uv /usr/local/bin/uv
+
+# Create virtual environment
+RUN uv venv /app/.venv
+ENV VIRTUAL_ENV=/app/.venv
+ENV PATH="/app/.venv/bin:$PATH"
+
+# Copy dependency definitions and standalone cage-client source for non-editable wheel build
+COPY pyproject.toml uv.lock ./
+COPY packages/cage-client /app/packages/cage-client
+
+# Install locked dependencies with advisor, gateway, langfuse and the opt-in
+# model extras (nemo, inference), so every local path can be exercised.
+# --group dev pulls langgraph-cli[inmem] and other dev tools.
+RUN uv sync --frozen --group dev --extra advisor --extra gateway --extra nemo --extra inference --extra langfuse --no-install-project
+
+# Copy explicit source and configuration directories only (never COPY . .)
+COPY src /app/src
+COPY config /app/config
+COPY langgraph.json README.md /app/
+
+# Writable local-dev state directory for `langgraph dev`; /app/src remains root-owned
+RUN mkdir -p /app/.langgraph_api && chown appuser:appuser /app/.langgraph_api
+
+USER 1000:1000
+
+# Expose LangGraph SDK port
+EXPOSE 2024
+
+# Run LangGraph dev server with hot-reload
+# Source mounts are configured in docker-compose.local-dev.yml
+CMD ["langgraph", "dev", "--host", "0.0.0.0", "--port", "2024"]

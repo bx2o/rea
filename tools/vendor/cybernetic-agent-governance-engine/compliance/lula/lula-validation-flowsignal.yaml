@@ -1,0 +1,169 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# lula-validation-flowsignal.yaml
+# FlowSignal Integration — Consequence Authority Store & Provider Configuration
+#
+# Asserts, on the gateway Deployment in governance-stack:
+#   - flowsignal_secrets_use_secretref: any FLOWSIGNAL_CLIENT_CERT,
+#     FLOWSIGNAL_CLIENT_KEY or FLOWSIGNAL_CA_BUNDLE variable comes from a
+#     secretKeyRef, never an inline value (true when none is set)
+#   - redis_namespace_no_collision: the flowsignal:token: prefix does not overlap
+#     fiscal:, DEFER: or safety: (both sides are constants in the Rego, so this
+#     reads nothing from the cluster)
+#   - redis_url_configured: a REDIS_URL variable is present
+#   - kms_config_present: KMS_GOVERNANCE_KEY or CAGE_KMS_PROVIDER is present
+#
+# It does not check the normative provider. Until #664 (372daad2) it also
+# asserted CAGE_NORMATIVE_PROVIDER=provider_01, which the committed Terraform did
+# not set; #664 removed that check and left this header claiming it
+# (POAM-2026-219). compliance/lula/README.md does not rate it Active.
+#
+# Domain: kubernetes → Gateway Deployment in governance-stack namespace
+# Provider: opa (inline Rego)
+#
+# References:
+#   - src/gateway/governance/consequence_authority_store.py — Redis consumption store
+#   - src/integrations/provider_01/provider.py — FlowSignal NormativeProvider
+#   - docs/partners/provider_01/flowsignal_integration_implementation_plan.md — Phase 1 §4
+#
+# OSCAL Mapping:
+#   component: cage-gateway
+#   control: A.8.4 (ISO 42001 — AI System Operation Controls)
+#
+# Namespace: governance-stack (confirmed from infra/modules/gateway/main.tf)
+
+component-definition:
+  uuid: f1025a8c-4d3e-5a99-8b2f-c418e7f92d1a
+  metadata:
+    title: CAGE Validation — FlowSignal Integration (FLOWSIGNAL-001)
+    last-modified: '2026-11-14T00:00:00Z'
+    version: 1.1.1
+    oscal-version: 1.1.2
+    remarks: |-
+      Auto-converted from standalone lula validation format.
+      Region: ALL. Posture: iso42001.
+      Notes: ISO 42001 §A.8.4 — FlowSignal Integration Compliance (FLOWSIGNAL-001). Asserts, on the gateway Deployment in the governance-stack namespace:
+        (1) flowsignal_secrets_use_secretref: any FlowSignal mTLS variable (FLOWSIGNAL_CLIENT_CERT,
+            FLOWSIGNAL_CLIENT_KEY, FLOWSIGNAL_CA_BUNDLE) is referenced via secretKeyRef, never an
+            inline value: field. It holds when none of them is set.
+        (2) redis_namespace_no_collision: the flowsignal:token: prefix does not overlap fiscal:,
+            DEFER: or safety:. Both sides are constants in the Rego, so this reads nothing from the cluster.
+        (3) redis_url_configured: a REDIS_URL env var is present (consumption store
+            dependency per consequence_authority_store.py from_env() factory).
+        (4) kms_config_present: KMS_GOVERNANCE_KEY or CAGE_KMS_PROVIDER is present, for
+            ConsequenceToken JWS signing via KMSGovernanceSigner.
+      It does not check the normative provider, and compliance/lula/README.md does not rate it Active. Until #664 (372daad2) it also asserted CAGE_NORMATIVE_PROVIDER=provider_01, which the committed Terraform did not set; #664 removed that check without updating these Notes (POAM-2026-219).
+      Reference architecture: This validation enforces illustrative deployment patterns for FlowSignal consequence authority integration. Adopters should adapt namespace prefixes, secret names, and KMS key configurations to their own environments. See: docs/partners/provider_01/flowsignal_integration_implementation_plan.md Phase 1 §4, Phase 2 §5. See: src/gateway/governance/consequence_authority_store.py — Redis key schema, src/gateway/governance/consequence_token.py — KMS-signed JWS.
+  components:
+  - uuid: a4d8f2c1-6e9b-5c73-ba18-f29e4a7c8d0e
+    type: software
+    title: CAGE Cybernetic Governance Engine
+    description: The Cybernetic AI Governance Engine (CAGE) — AI governance gateway, compliance bridge, and governed financial
+      advisor.
+    control-implementations:
+    - uuid: b5e9a3d2-7f0c-5d84-8b29-a30f5b8d9e1f
+      source: https://www.iso.org/standard/81230.html
+      description: 'Control implementation for FlowSignal Integration (FLOWSIGNAL-001). Region: ALL. Posture: iso42001.'
+      implemented-requirements:
+      - uuid: c6f0b4e3-8a1d-5e95-9c3a-b41a6c9e0f2a
+        control-id: A.8.4
+        description: Automated lula validation for FlowSignal Integration (FLOWSIGNAL-001).
+        links:
+        - href: '#d7a1c5f4-9b2e-5fa6-ad4b-c52b7d0a1f3b'
+          rel: lula
+  back-matter:
+    resources:
+    - uuid: d7a1c5f4-9b2e-5fa6-ad4b-c52b7d0a1f3b
+      title: Lula Validation — FlowSignal Integration (FLOWSIGNAL-001)
+      rlinks:
+      - href: lula.dev
+      description: |
+        domain:
+          type: kubernetes
+          kubernetes-spec:
+            resources:
+              - name: gateway-deployment
+                resource-rule:
+                  group: apps
+                  version: v1
+                  resource: deployments
+                  namespaces:
+                    - governance-stack
+        provider:
+          type: opa
+          opa-spec:
+            output:
+              validation: lula.validate
+            rego: |
+              package lula
+
+              import future.keywords.if
+              import future.keywords.every
+              import future.keywords.in
+
+              gateway_deploy(d) if {
+                d.metadata.name in {"gateway", "cage-gateway", "stera-gateway"}
+              }
+
+              flowsignal_secret_names := {"FLOWSIGNAL_CLIENT_CERT", "FLOWSIGNAL_CLIENT_KEY", "FLOWSIGNAL_CA_BUNDLE"}
+
+              flowsignal_env_vars[env] if {
+                some d in input["gateway-deployment"]
+                gateway_deploy(d)
+                some container in d.spec.template.spec.containers
+                some env in container.env
+                flowsignal_secret_names[env.name]
+              }
+
+              flowsignal_secrets_use_secretref if {
+                every env in flowsignal_env_vars {
+                  env.valueFrom.secretKeyRef != null
+                  not env.value
+                }
+              }
+
+              existing_prefixes := {"fiscal:", "DEFER:", "safety:"}
+              flowsignal_prefix := "flowsignal:token:"
+
+              redis_namespace_no_collision if {
+                every prefix in existing_prefixes {
+                  not startswith(flowsignal_prefix, prefix)
+                  not startswith(prefix, flowsignal_prefix)
+                }
+              }
+
+              redis_url_configured if {
+                some d in input["gateway-deployment"]
+                gateway_deploy(d)
+                some container in d.spec.template.spec.containers
+                some env in container.env
+                env.name == "REDIS_URL"
+              }
+
+              kms_config_present if {
+                some d in input["gateway-deployment"]
+                gateway_deploy(d)
+                some container in d.spec.template.spec.containers
+                some env in container.env
+                env.name in {"KMS_GOVERNANCE_KEY", "CAGE_KMS_PROVIDER"}
+              }
+
+              validate if {
+                count(input["gateway-deployment"]) > 0
+                flowsignal_secrets_use_secretref
+                redis_namespace_no_collision
+                redis_url_configured
+                kms_config_present
+              }

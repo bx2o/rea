@@ -1,0 +1,2177 @@
+system-security-plan:
+  uuid: c9e1a2b3-d4f5-4678-9abc-def012345678
+  metadata:
+    title: CAGE System Security Plan (US_FED — NIST SP 800-53 Rev 5 HIGH)
+    published: '2026-03-06T00:00:00Z'
+    last-modified: '2026-11-30T23:16:29Z'
+    version: 1.0.1-draft+stpa
+    oscal-version: 1.0.4
+    remarks: 'This System Security Plan (SSP) documents the security controls implemented
+      for the Cybernetic AI Governance Engine (CAGE), a HIGH-impact AI governance
+      platform for financial services deployed on Google Kubernetes Engine (GKE).
+      This document is a DRAFT pending Authorizing Official (AO) review and approval.
+      All TBD fields must be completed prior to submission for Authorization to Operate
+      (ATO).
+
+      CAGE_DEPLOYMENT_REGION: US_FED
+
+      Compliance Framework: NIST SP 800-53 Rev 5 HIGH
+
+      Posture Scope: US Federal deployments only (CAGE_DEPLOYMENT_REGION=US_FED)
+
+      EU_ECB SSP: compliance/oscal/system-security-plan-eu-ecb.yaml (active compiled
+      regional SSP — EU AI Act + GDPR)
+
+      APAC_MAS SSP: compliance/oscal/system-security-plan-apac-mas.yaml (active compiled
+      regional SSP — MAS FEAT + MAS Notice 655)
+
+      Note: This SSP is NOT applicable to EU_ECB or APAC_MAS deployments. Those regions
+      use their own regional SSPs aligned to EU AI Act and MAS FEAT respectively.
+
+      '
+    props:
+    - name: classification
+      value: UNCLASSIFIED//FOR OFFICIAL USE ONLY
+    - name: impact-level
+      value: HIGH
+    - name: authorization-status
+      value: PRE-AUTHORIZATION DRAFT
+    - name: poam-reference
+      value: docs/POAM.md
+    - name: fips199-reference
+      value: compliance/categorization/FIPS199_CATEGORIZATION.md
+    - name: cage-deployment-region
+      value: US_FED
+    - name: cage-compliance-posture
+      value: nist-sp800-53-rev5-high
+    - name: cage-posture-scope
+      value: us-federal-only
+    - name: customer_responsibility_tier3_wire_transfer
+      ns: https://cage.laah.cybernetics.dev/ns/oscal
+      value: 'Customer Responsibility (Tier-3 Commercial Deployment Interface — Wire
+        Transfer / Payment Release): The reference finance domain does not expose
+        a wire-release action. release_wire was removed from the finance FTRA terminal
+        registry (config/ftra/terminal_registry.json), REGISTERED_ACTIONS and STPA
+        UCA-11 on 2026-09-30 because no posture-completing control depends on it.
+        Any action absent from the registry fails closed as FTRA_UNREGISTERED_ACTION
+        (HITL) and is never auto-cleared. Organizations adding payment release in
+        commercial production are responsible for registering it in their domain registry
+        (re-signed with manifest_sha256), modelling its UCAs, and governing it with
+        a cost-claiming phase-2 barrier so it is re-checked under POST_HITL.'
+      class: customer-responsibility
+    - name: customer_responsibility_tier3_ledger_apis
+      ns: https://cage.laah.cybernetics.dev/ns/oscal
+      value: 'Customer Responsibility (Tier-3 Commercial Deployment Interface — Retail-Banking,
+        Custody & Payment Ledger APIs): CAGE ships the Tier-2 posture-completing simulated
+        ground-truth reconciliation provider (SimulatedEstateProvider) with deterministic
+        seeding, fault injection, and real Cloud KMS asymmetric snapshot signing (RECONCILER_KMS_KEY).
+        Commercial retail-banking, custody, and core-banking ledger APIs are classified
+        as Tier-3 commercial-deployment-only interfaces and do not live in the reference
+        repository; organizations deploying CAGE in commercial production are responsible
+        for supplying and accrediting their own external retail-banking ledger integration
+        behind the EstateProvider seam.'
+      class: customer-responsibility
+    roles:
+    - id: system-owner
+      title: System Owner
+      description: 'Overall responsibility for procurement, development, integration,
+        modification, operation, maintenance, and disposal of the CAGE system. Develops
+        and maintains the SSP in coordination with the ISSO.
+
+        '
+    - id: authorizing-official
+      title: Authorizing Official
+      description: 'Senior official with authority to accept organizational risk and
+        issue the Authorization to Operate (ATO) for the CAGE system.
+
+        '
+    - id: isso
+      title: Information System Security Officer
+      description: 'Primary security point of contact. Maintains SSP and POA&M, coordinates
+        control assessments, monitors continuous security posture.
+
+        '
+    - id: system-admin
+      title: System Administrator
+      description: 'Manages user accounts, applies patches, implements configuration
+        baselines, maintains system inventory per CM-8.
+
+        '
+    - id: assessor
+      title: Security Control Assessor
+      description: 'Independent assessor who conducts security control assessments
+        and produces the Security Assessment Report (SAR).
+
+        '
+    - id: ai-model-operator
+      title: AI Model Operator
+      description: 'Monitors AI model performance, manages model versioning, reviews
+        OPA Rego governance policies and, where the optional tier is enabled, NeMo
+        Guardrails Colang rails, coordinates AI incident response per SR 11-7.
+
+        '
+    - id: compliance-engineer
+      title: Compliance Engineer
+      description: 'Maintains OSCAL artifacts, operates the Lula compliance-as-code
+        pipeline, generates SBOM, runs automated compliance scans.
+
+        '
+    - id: common-control-provider
+      title: Common Control Provider
+      description: 'Google Cloud Platform / GKE Platform Team responsible for inherited
+        infrastructure-level controls (PE, MP, MA, PS families).
+
+        '
+    parties:
+    - uuid: a1000001-0000-4000-8000-000000000001
+      type: person
+      name: '[SYSTEM OWNER NAME — TBD]'
+      remarks: System Owner — to be populated prior to ATO submission
+    - uuid: a1000002-0000-4000-8000-000000000002
+      type: person
+      name: '[AUTHORIZING OFFICIAL NAME — TBD]'
+      remarks: Authorizing Official — to be populated prior to ATO submission
+    - uuid: a1000003-0000-4000-8000-000000000003
+      type: person
+      name: '[ISSO NAME — TBD]'
+      remarks: ISSO — to be populated prior to ATO submission
+    - uuid: a1000004-0000-4000-8000-000000000004
+      type: person
+      name: '[SYSTEM ADMIN NAME — TBD]'
+      remarks: System Administrator — to be populated prior to ATO submission
+    - uuid: a1000005-0000-4000-8000-000000000005
+      type: person
+      name: '[SECURITY ASSESSOR NAME — TBD]'
+      remarks: Security Control Assessor — to be populated prior to assessment
+    - uuid: a1000006-0000-4000-8000-000000000006
+      type: organization
+      name: Google Cloud Platform
+      remarks: Common Control Provider — GKE/GCP FedRAMP High authorized platform
+    responsible-parties:
+    - role-id: system-owner
+      party-uuids:
+      - a1000001-0000-4000-8000-000000000001
+    - role-id: authorizing-official
+      party-uuids:
+      - a1000002-0000-4000-8000-000000000002
+    - role-id: isso
+      party-uuids:
+      - a1000003-0000-4000-8000-000000000003
+    - role-id: system-admin
+      party-uuids:
+      - a1000004-0000-4000-8000-000000000004
+    - role-id: assessor
+      party-uuids:
+      - a1000005-0000-4000-8000-000000000005
+    - role-id: common-control-provider
+      party-uuids:
+      - a1000006-0000-4000-8000-000000000006
+    assurance-posture:
+      status: ILLUSTRATIVE_REFERENCE
+      attestation_boundary: CODEBASE_SYNTHETIC_EVALUATION
+      disclaimer: This artifact represents a deterministic architectural reference
+        generated by the Cybernetic Agent Governance Engine (CAGE). It demonstrates
+        control mechanism linkage and evidence gathering paths. It does NOT constitute
+        a formal statutory attestation, FedRAMP ATO, CE Conformity Mark, BSI ISO/IEC
+        42001 certification, or MAS regulatory approval. Formal certification requires
+        independent assessment by an accredited third-party body within the deploying
+        organization's operational context.
+      third_party_certificate_url: null
+  import-profile:
+    href: ./sp800053-profile.yaml
+    remarks: 'Imports the CAGE-tailored SP 800-53 Rev 5 HIGH baseline profile, which
+      includes AI-specific overlay controls (SR-3, SR-11, PT-2, PT-3) and excludes
+      controls fully inherited from GCP (PE, MP, MA, PS families).
+
+      '
+  system-characteristics:
+    system-ids:
+    - id: cage-gke-prod
+      identifier-type: https://cage.internal/system-ids
+    system-name: Cybernetic Governance Engine
+    system-name-short: CAGE
+    description: 'The Cybernetic Governance Engine (CAGE) is a HIGH-impact AI governance
+      platform for financial services that enforces real-time, deterministic controls
+      over large language model (LLM) inference. Its deterministic screening has three
+      parts: a Tier 1 Aho-Corasick scan for prompt-injection and control-override
+      phrases, in-process Microsoft Presidio and regex PII redaction, and Tier 3 Open
+      Policy Agent (OPA) Rego policy enforcement. NeMo Guardrails Colang rails are
+      an optional tier, off by default (CAGE_NEMO_ENABLED=false), that adds LLM-backed
+      content screening when an operator enables it. All governance decisions are
+      emitted as OpenTelemetry (OTel) spans stamped with ISO 42001 and NIST SP 800-53
+      control identifiers, providing a continuous, machine-verifiable audit trail
+      aligned with SEC Rule 17a-4 and FINRA 4511 record retention requirements.
+
+      CAGE is deployed on Google Kubernetes Engine (GKE) within the governance-stack
+      namespace and integrates with Langfuse for AI observability. Microsoft Presidio
+      runs in-process, so PII redaction depends on no separate service and no LLM.
+      The system processes Financial Trade Execution Data, AI Governance Audit Logs,
+      Personally Identifiable Information (PII), and Governance Policy Configurations.
+      The system''s authorization boundary encompasses all containers deployed in
+      the governance-stack namespace, the Cloud SQL PostgreSQL database, Google Cloud
+      Storage buckets for audit log archival, and Redis cache for session state. External
+      interconnections include the Langfuse observability platform (cloud-hosted SaaS).
+      On GKE, model inference stays in the cluster: the inference backend is in-cluster
+      vLLM or none, and the external-provider backend is compose-only.
+
+      '
+    security-sensitivity-level: high
+    information-types:
+    - uuid: b2000001-0000-4000-8000-000000000001
+      title: Financial Transaction Data
+      description: 'Buy/sell orders, portfolio positions, trade recommendations, and
+        AI-generated financial advice generated by the CAGE AI governance pipeline.
+        Governed by SEC Rule 17a-4, FINRA 4511, and OFAC sanctions screening requirements.
+
+        '
+      categorizations:
+      - system: https://doi.org/10.6028/NIST.SP.800-60v2r1
+        information-type-ids:
+        - C.2.8.12
+      confidentiality-impact:
+        base: moderate
+        selected: moderate
+        adjustment-justification: 'Unauthorized disclosure enables front-running or
+          market manipulation but does not rise to catastrophic harm.
+
+          '
+      integrity-impact:
+        base: high
+        selected: high
+        adjustment-justification: 'Tampering with trade orders or AI-generated recommendations
+          could result in severe financial loss, regulatory violations, and reputational
+          damage.
+
+          '
+      availability-impact:
+        base: moderate
+        selected: high
+        adjustment-justification: 'System must be available during trading hours;
+          unavailability causes business disruption and potential regulatory non-compliance.
+          Elevated from moderate to HIGH based on financial services operational requirements.
+
+          '
+    - uuid: b2000002-0000-4000-8000-000000000002
+      title: AI Governance Audit Logs
+      description: 'OTel spans with ISO 42001 evidence stamps, OSCAL assessment results,
+        Langfuse traces, governance verdicts, and STPA validation results. Required
+        for regulatory examination by SEC and FINRA.
+
+        '
+      categorizations:
+      - system: https://doi.org/10.6028/NIST.SP.800-60v2r1
+        information-type-ids:
+        - D.16.1
+      confidentiality-impact:
+        base: low
+        selected: moderate
+        adjustment-justification: 'Audit logs contain proprietary governance methodology
+          and enforcement patterns; elevated from LOW to MODERATE to protect against
+          adversarial analysis of governance bypass opportunities.
+
+          '
+      integrity-impact:
+        base: high
+        selected: high
+        adjustment-justification: 'Tampered audit records undermine the ISO 42001
+          evidence chain and obstruct regulatory examination. Integrity must be HIGH.
+
+          '
+      availability-impact:
+        base: moderate
+        selected: moderate
+    - uuid: b2000003-0000-4000-8000-000000000003
+      title: PII/User Identity Data
+      description: 'Individual investor PII, redacted in-process by Microsoft Presidio
+        (12 identity entity types, including SSN, credit card, bank account and passport
+        numbers) and deterministic regex scrubbing. Governed by SEC Reg S-P and FINRA
+        privacy rules.
+
+        '
+      categorizations:
+      - system: https://doi.org/10.6028/NIST.SP.800-60v2r1
+        information-type-ids:
+        - D.2.2
+      confidentiality-impact:
+        base: high
+        selected: high
+        adjustment-justification: 'Unauthorized disclosure of investor PII causes
+          severe privacy harm, triggers SEC Reg S-P breach notification obligations.
+          Confidentiality must be HIGH.
+
+          '
+      integrity-impact:
+        base: high
+        selected: high
+        adjustment-justification: 'Corrupted PII records cause incorrect financial
+          decisions and legal liability.
+
+          '
+      availability-impact:
+        base: low
+        selected: moderate
+        adjustment-justification: 'PII records are not time-critical for system operation;
+          elevated to MODERATE to ensure audit trail continuity for regulatory examinations.
+
+          '
+    - uuid: b2000004-0000-4000-8000-000000000004
+      title: System Configuration Data
+      description: 'Rego policies, Colang rail definitions, safety thresholds, NeMo
+        Guardrails configuration, and governance policy singletons (governance_thresholds.json).
+        Governs all AI enforcement behavior.
+
+        '
+      categorizations:
+      - system: https://doi.org/10.6028/NIST.SP.800-60v2r1
+        information-type-ids:
+        - C.3.5.1
+      confidentiality-impact:
+        base: moderate
+        selected: moderate
+        adjustment-justification: 'Exposure of Rego/Colang logic reveals proprietary
+          governance methodology; MODERATE protects against adversarial reverse-engineering.
+
+          '
+      integrity-impact:
+        base: high
+        selected: high
+        adjustment-justification: 'Tampered governance policies could silently disable
+          safety controls, allowing prohibited trade actions or PII exfiltration.
+          Integrity must be HIGH.
+
+          '
+      availability-impact:
+        base: high
+        selected: high
+        adjustment-justification: 'Governance policies must be continuously available;
+          their unavailability causes the system to fail-safe (blocking all AI inference),
+          which is operationally unacceptable during trading hours.
+
+          '
+    security-impact-level:
+      security-objective-confidentiality: moderate
+      security-objective-integrity: high
+      security-objective-availability: high
+    status:
+      state: operational
+      remarks: 'CAGE is deployed and operational in GKE governance-stack namespace.
+        Pre-authorization draft SSP; ATO pending assessment completion.
+
+        '
+    authorization-boundary:
+      description: 'The authorization boundary of the CAGE system encompasses all
+        components deployed within the governance-stack Kubernetes namespace on GKE.
+        This includes the CAGE FastAPI/gRPC gateway, pod-local OPA UDS sidecar, the
+        optional NeMo Guardrails server where an operator enables it, Compliance Bridge
+        service, and associated GCP managed services (Cloud SQL PostgreSQL, Cloud
+        Storage buckets for audit archival, and Memorystore Redis for session state
+        and the hash-chained evidence stream). Credentials are injected via Terraform-rendered
+        Kubernetes Secrets (infra/modules/app_secrets/main.tf); no Cloud Secret Manager
+        secret resources exist in infra/. The legacy AgentSight kernel eBPF DaemonSet
+        (de5534ac:deployment/k8s/agentsight-daemon.yaml) is retired (POAM-021, POAM-2026-193)
+        and is not deployed on GKE. The boundary is enforced via Linkerd mTLS and
+        Kubernetes NetworkPolicy restricting all ingress/egress to authorized sources
+        only. External to the boundary: OFAC sanctions API. Operational telemetry
+        flows to self-hosted in-cluster Langfuse per region (infra/modules/langfuse_stack/main.tf).
+        No LLM provider API is an interconnection on GKE: model inference stays in
+        the cluster, and the external-provider backend is compose-only. GKE cluster
+        infrastructure (physical, hypervisor, network fabric) is managed by Google
+        Cloud Platform as Common Control Provider and is inherited via GCP FedRAMP
+        High authorization.
+
+        '
+      props:
+      - name: namespace
+        value: governance-stack
+      - name: cluster-type
+        value: Google Kubernetes Engine (GKE)
+      - name: network-policy-enforced
+        value: 'true'
+        remarks: infra/targets/gcp-gke/network_policy.tf
+      - name: poam-gap-mtls
+        value: POAM-007
+        remarks: Linkerd mTLS + NetworkPolicy active (POAM-007 / IA-3 closed)
+    network-architecture:
+      description: 'CAGE is deployed in a single GKE cluster spanning multiple availability
+        zones. All inter-service communication is restricted to the governance-stack
+        namespace via Kubernetes NetworkPolicy (infra/targets/gcp-gke/network_policy.tf)
+        and Linkerd mTLS (infra/modules/service_mesh/main.tf). Inbound traffic is
+        routed through a Cloud Load Balancer to the CAGE gateway service. Outbound
+        traffic egresses via Cloud NAT (nat-config-{region}) for controlled egress
+        to the endpoints on each workload''s FQDN allowlist; model inference stays
+        in the cluster. All external traffic uses TLS 1.3. GCP VPC networking provides
+        network isolation at the hypervisor level inherited from GCP FedRAMP High
+        authorization. The Redis cache, Cloud SQL PostgreSQL, and Cloud Storage are
+        accessed via Private Service Connect or VPC-native routes, not exposed to
+        the public internet.
+
+        '
+      diagrams:
+      - uuid: c3000001-0000-4000-8000-000000000001
+        description: CAGE network architecture diagram
+        links:
+        - href: docs/architecture/GATEWAY_ARCHITECTURE.md
+          rel: reference
+          text: Gateway Architecture Documentation
+        - href: docs/architecture/INFERENCE_GATEWAY_ARCHITECTURE.md
+          rel: reference
+          text: Inference Gateway Architecture
+    data-flow:
+      description: 'Inbound: Client applications and end-user API consumers submit
+        requests via gRPC or REST over TLS 1.3 to the CAGE gateway. Market data feeds
+        enter via HTTPS. Financial Trade Data (IT-001) and PII (IT-004) are received
+        at the gateway boundary.
+
+        Internal processing pipeline: the governed agent''s input rail redacts identity
+        PII from each user message in-process (Presidio; failing closed in enforcing
+        postures if the engines cannot initialise, POAM-2026-147 closed 2026-11-24)
+        and runs the Stage 1 keyword scan before any agent or model sees the text
+        → Gateway inference proxy (Stage 1 keyword scan over every message; regex
+        PII scrub of every model response) → pod-local OPA UDS sidecar (Unix socket,
+        --authorization=basic; fiscal limits and RBAC enforcement) → LLM inference
+        layer. NeMo Guardrails joins this path only when CAGE_NEMO_ENABLED=true. instrumented
+        services emit OTel spans to the self-hosted Langfuse OTLP receiver. (The legacy
+        AgentSight kernel eBPF DaemonSet is retired per POAM-021/POAM-2026-193 and
+        does not run on gcp-gke.)
+
+        Outbound: model inference does not leave the cluster. On GKE the inference
+        backend is in-cluster vLLM (inference_backend = "vllm") or none, and the "external"
+        backend, which sends requests to a third-party provider, is compose-only.
+        OFAC sanctions API queries exit via Cloud NAT. Operational OTel telemetry
+        spans flow asynchronously to self-hosted in-cluster Langfuse per region (infra/modules/langfuse_stack/main.tf),
+        whereas authoritative governance evidence is committed to governance Memorystore
+        Redis DB 1 (cage:evidence:stream) and batch-signed to CMEK-encrypted GCS WORM
+        buckets.
+
+        Data at rest: Cloud SQL PostgreSQL stores Langfuse metadata and session data
+        encrypted with CMEK. GCS buckets store audit log archives with object versioning
+        and CMEK encryption. Redis/Memorystore stores transient session state and
+        the hash-chained evidence stream. Kubernetes Secrets (gateway-secrets, advisor-secrets)
+        are rendered directly from Terraform variables (infra/modules/app_secrets/main.tf);
+        no Cloud Secret Manager secret resources exist in infra/.
+
+        '
+      diagrams:
+      - uuid: c3000002-0000-4000-8000-000000000002
+        description: CAGE data flow diagram
+        links:
+        - href: compliance/oscal/information-type-registry.yaml
+          rel: reference
+          text: Information Type Registry with data flow summary
+  system-implementation:
+    remarks: 'System implementation documents the users, software components, and
+      inventory items within the CAGE authorization boundary. Component UUIDs reference
+      the existing component-definition.yaml where applicable. This section must be
+      updated whenever new components are added or existing components are significantly
+      modified.
+
+      '
+    users:
+    - uuid: d4000001-0000-4000-8000-000000000001
+      title: API User
+      short-name: api-user
+      description: 'Authorized intra-cluster callers and external client applications
+        submitting advisory queries. Workload callers authenticate to the gateway
+        via Linkerd mTLS workload identities (l5d-client-id validated against CAGE_TRUSTED_CLIENT_IDENTITIES
+        by WorkloadIdentityMiddleware in src/gateway/server/workload_identity.py);
+        no Cloud Secret Manager API-key store exists in infra/.
+
+        '
+      role-ids:
+      - api-consumer
+      props:
+      - name: sensitivity-level
+        value: moderate
+      - name: authentication-method
+        value: Linkerd mTLS workload identity (l5d-client-id)
+    - uuid: d4000002-0000-4000-8000-000000000002
+      title: Administrative User
+      short-name: admin-user
+      description: 'System administrators with kubectl and GCP IAM access to manage
+        cluster configuration, apply patches, and perform account management. Access
+        requires MFA and is governed by AC-2 account management procedures.
+
+        '
+      role-ids:
+      - system-admin
+      props:
+      - name: sensitivity-level
+        value: high
+      - name: authentication-method
+        value: GCP IAM + MFA
+      - name: privileged-access
+        value: 'true'
+    - uuid: d4000003-0000-4000-8000-000000000003
+      title: Auditor User
+      short-name: auditor-user
+      description: 'Read-only access to Langfuse dashboards, compliance reports, and
+        audit log archives. Used by ISSO, compliance engineers, and external assessors
+        during assessment activities.
+
+        '
+      role-ids:
+      - isso
+      - assessor
+      - compliance-engineer
+      props:
+      - name: sensitivity-level
+        value: moderate
+      - name: authentication-method
+        value: GCP IAM read-only role
+    - uuid: d4000004-0000-4000-8000-000000000004
+      title: AI Model Operator
+      short-name: ai-model-operator
+      description: 'Personnel who manage AI model versions, review OPA Rego governance
+        policies, tune NeMo Guardrails Colang rail definitions where the optional
+        tier is enabled, and monitor AI model performance via Langfuse dashboards
+        per SR 11-7 model risk management.
+
+        '
+      role-ids:
+      - ai-model-operator
+      props:
+      - name: sensitivity-level
+        value: high
+      - name: authentication-method
+        value: GCP IAM + MFA
+    components:
+    - uuid: e5000001-0000-4000-8000-000000000001
+      type: software
+      title: CAGE Gateway
+      description: 'FastAPI/gRPC hybrid gateway serving as the primary ingress enforcement
+        layer. Implements deterministic screening: the Tier 1 Aho-Corasick keyword
+        scan, regex PII scrubbing of model responses, and Tier 3 OPA policy enforcement.
+        NeMo Guardrails rails run in the gateway only when CAGE_NEMO_ENABLED=true.
+        Emits OTel spans stamped with ISO 42001 and NIST SP 800-53 control identifiers.
+
+        '
+      purpose: 'Provides the system''s authorization boundary ingress point, enforcing
+        all governance controls before any request reaches the LLM inference layer.
+
+        '
+      status:
+        state: operational
+      responsible-roles:
+      - role-id: system-admin
+        party-uuids:
+        - a1000004-0000-4000-8000-000000000004
+      props:
+      - name: software-version
+        value: TBD — see SBOM
+      - name: container-image
+        value: cage-gateway:latest
+      - name: namespace
+        value: governance-stack
+    - uuid: e5000002-0000-4000-8000-000000000002
+      type: software
+      title: NeMo Guardrails Server
+      description: 'NVIDIA NeMo Guardrails Colang input rails and LLM output judge.
+        Optional tier, off by default: the gateway builds NeMo rails only when CAGE_NEMO_ENABLED=true
+        and an inference backend is configured, and refuses every rail path otherwise
+        (POAM-2026-144). The nemo-guardrails server deployment exists only where an
+        operator enables the nemo_guardrails Terraform module. PII redaction does
+        not depend on this component (see Deterministic PII Redaction).
+
+        '
+      purpose: 'When enabled, adds LLM-backed input screening and semantic output
+        validation (ISO 42001 A.6.1.2). Claims no control in the default posture.
+
+        '
+      status:
+        state: other
+        remarks: 'Optional tier, disabled by default since AG-5 (#576). The ISO 42001
+          A.9.2 and NIST PT-2/PT-3 claims this component carried belong to the in-process
+          Deterministic PII Redaction component (POAM-2026-145).
+
+          '
+      responsible-roles:
+      - role-id: ai-model-operator
+      props:
+      - name: container-image
+        value: nemo-guardrails:latest
+      - name: namespace
+        value: governance-stack
+      - name: enablement
+        value: CAGE_NEMO_ENABLED=true (default false)
+    - uuid: e5000008-0000-4000-8000-000000000008
+      type: software
+      title: Deterministic PII Redaction
+      description: 'In-process PII redaction with no LLM and no network dependency
+        (spaCy NER runs locally), independent of CAGE_NEMO_ENABLED (POAM-2026-142).
+        Microsoft Presidio (src/integrations/presidio/redactor.py) replaces 12 identity
+        entity types (PERSON, EMAIL_ADDRESS, PHONE_NUMBER, CREDIT_CARD, CRYPTO, US_SSN,
+        US_ITIN, US_PASSPORT, US_BANK_NUMBER, US_DRIVER_LICENSE, IBAN_CODE, IP_ADDRESS)
+        with type tokens; scrub_pii (src/gateway/infrastructure/privacy.py) removes
+        SSN, credit card, email and phone patterns with regular expressions. The governed
+        agent''s input rail node (src/gateway/governance/langgraph_harness/nemo_node_factory.py)
+        replaces each user message with its redacted text before any agent or model
+        sees it, failing closed in enforcing postures when redaction or Presidio engine
+        initialisation fails (PresidioUnavailableError, POAM-2026-147 closed 2026-11-24).
+        The output rail node applies both passes to every agent answer and returns
+        the blocked sentinel on any error. The gateway''s inference proxy applies
+        scrub_pii to every model response and to the prompt text it records in telemetry.
+
+        '
+      purpose: 'Keeps identity PII in user input from reaching the inference layer
+        in enforcing postures (POAM-2026-147 closed 2026-11-24), and PII in model
+        output from reaching users or telemetry. Implements ISO 42001 A.9.2 data transfer
+        controls and supports NIST SP 800-53 PT-2/PT-3 PII processing controls, with
+        custody-chain A.9.2 metrics evaluated at /v1/metrics/A.9.2 (INFERENCE_PROXY_PII_SCRUB_PASS,
+        POAM-2026-146 closed 2026-11-12).
+
+        '
+      status:
+        state: operational
+        remarks: 'Operational: ensure_presidio_engines() raises PresidioUnavailableError
+          in every enforcing posture when Presidio analyzer or anonymizer engines
+          fail to initialise (POAM-2026-147 closed 2026-11-24), and output retains
+          both Presidio and regex scrub_pii passes.
+
+          '
+      responsible-roles:
+      - role-id: ai-model-operator
+      props:
+      - name: pii-masking
+        value: Microsoft Presidio (12 identity entity types) + regex scrub_pii
+      - name: deployment-type
+        value: In-process library (governed agent rail nodes, gateway inference proxy)
+      - name: namespace
+        value: governance-stack
+    - uuid: e5000003-0000-4000-8000-000000000003
+      type: software
+      title: OPA Policy Engine
+      description: 'Open Policy Agent evaluating Rego policies (trade_governance.rego)
+        on every trade execution request. Enforces RBAC role limits (junior: $5k/$10k;
+        senior: $500k/$1M) for the trader role the gateway binds from the verified
+        caller workload identity, and fiscal thresholds. Decision logs captured by
+        Cloud Logging.
+
+        '
+      purpose: 'Provides deterministic, auditable policy enforcement independent of
+        LLM reasoning. Implements AC-3 access enforcement and CM-6 configuration settings.
+
+        '
+      status:
+        state: operational
+      responsible-roles:
+      - role-id: compliance-engineer
+      props:
+      - name: container-image
+        value: openpolicyagent/opa:latest-rootless
+      - name: namespace
+        value: governance-stack
+      - name: policy-files
+        value: trade_governance.rego
+    - uuid: e5000004-0000-4000-8000-000000000004
+      type: software
+      title: Compliance Bridge Service
+      description: 'Python service aggregating OTel spans into time-windowed safety_rate
+        metrics, parsing OSCAL assessment results, and publishing compliance alerts.
+        Runs automated_auditor.py for continuous AU-12 audit record generation and
+        review. Note (POAM-2026-230): enforcing postures refuse console fallback and
+        publish to GCP Cloud Pub/Sub (PubSubNotifier, reference-architecture terminal
+        sink), while Slack/PagerDuty human fan-out is adopter-operated.
+
+        '
+      purpose: 'Implements AU-12 audit record generation, IR-6 incident reporting
+        notifications, and continuous compliance monitoring per CA-7.
+
+        '
+      status:
+        state: operational
+      responsible-roles:
+      - role-id: isso
+      props:
+      - name: container-image
+        value: cage-compliance-bridge:latest
+      - name: namespace
+        value: governance-stack
+    - uuid: e5000005-0000-4000-8000-000000000005
+      type: software
+      title: AgentSight eBPF Monitor
+      description: 'eBPF-based kernel-level monitoring agent that observes syscalls,
+        network connections, and file access patterns of AI workloads without requiring
+        application code changes. Provides runtime anomaly detection.
+
+        '
+      purpose: 'Implements SI-4 information system monitoring and AU-2 audit event
+        generation at the kernel level, providing tamper-resistant observability.
+
+        '
+      status:
+        state: operational
+      responsible-roles:
+      - role-id: system-admin
+      props:
+      - name: deployment-type
+        value: DaemonSet (privileged)
+      - name: namespace
+        value: governance-stack
+    - uuid: e5000006-0000-4000-8000-000000000006
+      type: software
+      title: Langfuse Observability
+      description: 'AI observability platform receiving OTel spans from all CAGE components.
+        Provides trace aggregation, compliance dashboards, and long-term audit log
+        storage. External interconnection (SaaS). Workload OTel spans carry no prompt
+        or response text and no end-user identifier: no source sets them, and an exporter-side
+        filter drops content and identity attributes before export (POAM-2026-225).
+        Outside that filter: exception messages recorded on spans, and advisory traces
+        from the compliance bridge, which go through the Langfuse SDK and carry LLM-generated
+        remediation text derived from evidence records.
+
+        '
+      purpose: 'Implements AU-2/AU-12 audit record storage and CA-7 continuous monitoring
+        dashboard. Audit logs are archived from Langfuse to GCS for SEC Rule 17a-4
+        retention compliance.
+
+        '
+      status:
+        state: operational
+      responsible-roles:
+      - role-id: compliance-engineer
+      props:
+      - name: component-type
+        value: external-interconnection
+      - name: data-sharing-agreement
+        value: TBD — Langfuse DPA required before ATO
+      - name: poam-gap
+        value: 'POAM-TBD: Langfuse DPA'
+    - uuid: e5000007-0000-4000-8000-000000000007
+      type: service
+      title: Google Kubernetes Engine (GKE) Cluster
+      description: 'Google Kubernetes Engine cluster hosting the governance-stack
+        namespace. Provides container orchestration, Workload Identity, Binary Authorization,
+        Container Analysis API, and multi-zone availability. Managed by Google Cloud
+        Platform as Common Control Provider.
+
+        '
+      purpose: 'Leveraged authorization platform. GKE/GCP provides inherited controls
+        for PE, MP, MA, PS control families per GCP FedRAMP High authorization. CAGE
+        layers application-level controls on top of the inherited GCP platform controls.
+
+        '
+      status:
+        state: operational
+      responsible-roles:
+      - role-id: common-control-provider
+        party-uuids:
+        - a1000006-0000-4000-8000-000000000006
+      props:
+      - name: component-type
+        value: leveraged-authorization
+      - name: fedramp-package
+        value: GCP FedRAMP High Authorization Package
+      - name: authorization-reference
+        value: compliance/oscal/common-controls-catalog.yaml
+      - name: namespace
+        value: governance-stack
+    inventory-items:
+    - uuid: f6000001-0000-4000-8000-000000000001
+      description: CAGE Gateway container — governance-stack namespace
+      props:
+      - name: asset-type
+        value: container
+      - name: asset-id
+        value: cage-gateway
+      - name: software-version
+        value: TBD
+      responsible-parties:
+      - role-id: system-admin
+        party-uuids:
+        - a1000004-0000-4000-8000-000000000004
+      implemented-components:
+      - component-uuid: e5000001-0000-4000-8000-000000000001
+      - component-uuid: e5000008-0000-4000-8000-000000000008
+    - uuid: f6000002-0000-4000-8000-000000000002
+      description: NeMo Guardrails Server container (optional; present only where
+        the nemo_guardrails module is enabled) — governance-stack namespace
+      props:
+      - name: asset-type
+        value: container
+      - name: asset-id
+        value: nemo-guardrails
+      responsible-parties:
+      - role-id: ai-model-operator
+      implemented-components:
+      - component-uuid: e5000002-0000-4000-8000-000000000002
+    - uuid: f6000003-0000-4000-8000-000000000003
+      description: OPA Policy Engine container — governance-stack namespace
+      props:
+      - name: asset-type
+        value: container
+      - name: asset-id
+        value: opa-policy-engine
+      responsible-parties:
+      - role-id: compliance-engineer
+      implemented-components:
+      - component-uuid: e5000003-0000-4000-8000-000000000003
+    - uuid: f6000004-0000-4000-8000-000000000004
+      description: Compliance Bridge Service container — governance-stack namespace
+      props:
+      - name: asset-type
+        value: container
+      - name: asset-id
+        value: compliance-bridge
+      responsible-parties:
+      - role-id: isso
+      implemented-components:
+      - component-uuid: e5000004-0000-4000-8000-000000000004
+    - uuid: f6000005-0000-4000-8000-000000000005
+      description: AgentSight eBPF Monitor DaemonSet — governance-stack namespace
+      props:
+      - name: asset-type
+        value: container
+      - name: asset-id
+        value: agentsight
+      responsible-parties:
+      - role-id: system-admin
+      implemented-components:
+      - component-uuid: e5000005-0000-4000-8000-000000000005
+    - uuid: f6000006-0000-4000-8000-000000000006
+      description: Cloud SQL PostgreSQL — Langfuse metadata and session store
+      props:
+      - name: asset-type
+        value: database
+      - name: asset-id
+        value: cloudsql-postgres
+      - name: encryption
+        value: CMEK
+      responsible-parties:
+      - role-id: system-admin
+      implemented-components:
+      - component-uuid: e5000007-0000-4000-8000-000000000007
+    - uuid: f6000007-0000-4000-8000-000000000007
+      description: GCS Audit Log Archive buckets — SEC Rule 17a-4 retention
+      props:
+      - name: asset-type
+        value: storage
+      - name: asset-id
+        value: gcs-audit-archive
+      - name: encryption
+        value: CMEK
+      - name: versioning
+        value: enabled
+      responsible-parties:
+      - role-id: compliance-engineer
+      implemented-components:
+      - component-uuid: e5000007-0000-4000-8000-000000000007
+  control-implementation:
+    description: CAGE SP 800-53 HIGH baseline control implementations
+    set-parameters:
+    - param-id: ac-1_prm_1
+      values:
+      - annually and upon significant system change
+      remarks: AC-1 policy review frequency
+    - param-id: ac-2_prm_1
+      values:
+      - 90 days for inactive accounts; immediate upon role change or separation
+      remarks: AC-2 account review frequency
+    - param-id: au-2_prm_1
+      values:
+      - authentication events, authorization decisions, governance verdict issuance,
+        policy-violation, ai-governance-decision, prompt-injection-attempt, configuration
+        changes, privileged function execution, account management events, system
+        startup and shutdown
+      remarks: AU-2 auditable event types — extended for AI governance events
+    - param-id: au-9_prm_1
+      values:
+      - OTel spans → Langfuse → GCS WORM-equivalent (object versioning + retention
+        policy)
+      remarks: AU-9 audit log protection mechanism
+    - param-id: sc-8_prm_1
+      values:
+      - TLS 1.3 for all external communications; Linkerd mTLS + NetworkPolicy for
+        intra-cluster
+      remarks: SC-8 transmission confidentiality protection
+    implemented-requirements:
+    - uuid: g7000001-0000-4000-8000-000000000001
+      control-id: ac-2
+      description: 'Account management for CAGE is partially implemented. GCP IAM
+        manages organizational user accounts with role-based access bindings. Kubernetes
+        RBAC (ClusterRoleBindings, RoleBindings) controls access to governance-stack
+        namespace resources. Each workload runs as its own Kubernetes service account,
+        bound 1:1 through Workload Identity to its own GCP service account where cloud
+        API access is required (cage-gateway, cage-reconciler, cage-compliance-bridge,
+        cage-vllm, langfuse, cage-benchmark; cage-advisor-sa has zero cloud identity)
+        per infra/targets/gcp-gke/iam.tf. Signing keys are granted per key to a single
+        signer with authoritative key-level IAM policies (infra/targets/gcp-gke/kms_signing.tf;
+        POAM-2026-079 closed).
+
+        Zero-trust outbound tool credential brokering (CredentialBrokerAdapter seam)
+        enforces SPIFFE SVID-based authorization for egress API credentials. Autonomous
+        agents never handle raw credentials; CAGE brokers tokens at dispatch time,
+        scoped to specific tool actions. Credentials are masked in all logs and audit
+        records to prevent leakage.
+
+        POAM-001 tracks the gap: formal AC-2 account management procedures (periodic
+        review cadence, documented approval workflow, and offboarding checklist) are
+        not yet fully documented and enforced.
+
+        '
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: poam-reference
+        value: POAM-001
+      responsible-roles:
+      - role-id: system-admin
+      by-components:
+      - component-uuid: e5000007-0000-4000-8000-000000000007
+        uuid: h8000001-0000-4000-8000-000000000001
+        description: 'GKE Workload Identity provides service account isolation. GCP
+          IAM enforces role-based access for human users. Kubernetes RBAC enforces
+          namespace-level access boundaries. CredentialBrokerAdapter (src/gateway/governance/seams/credential_broker.py)
+          provides zero-trust egress credential brokering via SPIFFE SVID authorization.
+
+          '
+        implementation-status:
+          state: partially-implemented
+        remarks: Formal review procedures documented in docs/README.md; automated
+          review workflow pending POAM-001. Credential broker integration verified
+          in tests/test_execution_actuator_broker.py
+    - uuid: g7000002-0000-4000-8000-000000000002
+      control-id: ac-3
+      description: 'Access enforcement on governed actions is implemented via Open
+        Policy Agent (OPA) in the governor OPA stage (src/gateway/governance/governor/stages/opa.py;
+        inference-proxy model requests do not invoke OPA) and SymbolicGovernor two-phase
+        pipeline enforcement (src/gateway/governance/governor/governor.py). The domain
+        trade policy (src/cage_finance/opa/trade_governance.rego, loaded into the
+        in-pod UDS OPA sidecar via ConfigMap/opa-policies in infra/modules/opa_policy/main.tf)
+        enforces fiscal limits by role (junior: $5,000/$10,000 single/daily; senior:
+        $500,000/$1,000,000) across both registered trade actions (execute_trade and
+        execute_trade_bounded). Role and trader_id are bound server-side from verified
+        Linkerd workload identity (CAGE_TRADER_ROLE_BINDINGS; unbound defaults junior;
+        unverified identity fails closed) by TradeInputResolver (src/cage_finance/tools/trade_inputs.py,
+        src/cage_finance/tools/trader_binding.py) on every preview and committing
+        run; execute_trade_action drops caller-supplied identity fields (GHSA-w39v-5v7h-fxg9).
+        Allowed currency is restricted to USD and restricted assets BTC and XBT are
+        denied outright as currency or instrument symbol after trimming and upper-casing,
+        with no MANUAL_REVIEW route (GHSA-f6xq-23f7-9grm). Actions unregistered in
+        FTRA route to FTRA_UNREGISTERED_ACTION human review (src/gateway/governance/governor/pipeline.py).
+        Pre-flight validation (SymbolicGovernor.validate_action) runs under Profile.DRY_RUN,
+        mints no GovernanceSeal, and parks REQUIRE_APPROVAL verdicts in DeferQueue
+        (DeferReason.HITL_REQUIRED) with side-effect-free Phase2Mode.PREVIEW; committing
+        execution via enforce_approved_governance() atomically consumes the approved
+        token on seal, DENY, or non-warrant-ineligible termination and matches PostHitlApproval.approved_holds
+        against the same (tier, code) hold ([APPROVAL_CONTEXT_DRIFT], GHSA-f6xq-23f7-9grm).
+        Advisory narrow_hint proposals are dry-run and commit-time re-verified with
+        tamper-evident issue_narrow_receipt inside ReservationScope. On infra/targets/gcp-gke,
+        OPA runs exclusively on pod-local UDS (--addr=unix:///var/run/opa/opa.sock,
+        zero TCP ports) with --authorization=basic backed by ConfigMap/opa-system-authz
+        (package system.authz, default allow := false). Authoritative AC-3 refusal
+        audit records are committed fail-closed as GOVERNANCE_REFUSAL and GOVERNANCE_INFRASTRUCTURE_BLOCK
+        entries in Redis DB 1 cage:evidence:stream for KMS-signed archival (evidence_domain,
+        >= 2555 days in prod; live CustodyVerifier proof open under POAM-2026-084);
+        OPA itself writes no decision_logs (create_config_configmap=false), and OPAClient
+        OTel spans emit ISO A.10.1 rather than AC-3. Rego logic runs under native
+        opa 0.70.0 in CI (constraints_test.rego, tests/test_trade_governance_rego.py);
+        compliance/lula/lula-validation-ac3.yaml is rated Stub (sidecar/ConfigMap
+        configuration presence only) pending a live in-pod PUT /v1/policies refusal
+        and RBAC verdict probe (POAM-2026-266).
+
+        '
+      props:
+      - name: implementation-status
+        value: partial
+      responsible-roles:
+      - role-id: compliance-engineer
+      by-components:
+      - component-uuid: e5000003-0000-4000-8000-000000000003
+        uuid: h8000002-0000-4000-8000-000000000002
+        description: 'OPA policy engine evaluates trade_governance.rego (src/cage_finance/opa/trade_governance.rego)
+          for governed actions via the gateway pod-local Unix-domain-socket OPA sidecar
+          with --authorization=basic and ConfigMap/opa-system-authz (package system.authz,
+          default allow := false; infra/modules/opa_policy/main.tf). Domain rules
+          and CLI evaluation are tested in CI by compliance/postures/us_fed/opa/constraints_test.rego
+          and tests/test_trade_governance_rego.py (using native opa 0.70.0); compliance/lula/lula-validation-ac3.yaml
+          is rated Stub (checks Kubernetes sidecar args and ConfigMap presence only)
+          pending live in-pod PUT /v1/policies refusal and RBAC verdict verification
+          (POAM-2026-266).
+
+          '
+        implementation-status:
+          state: partially-implemented
+        links:
+        - href: ../../compliance/lula/lula-validation-ac3.yaml
+          rel: reference
+          text: Lula AC-3 config/presence validation (Stub)
+    - uuid: g7000003-0000-4000-8000-000000000003
+      control-id: au-2
+      description: 'Operational OpenTelemetry (OTel) spans are emitted via src/gateway/tracing_setup.py
+        for gateway governance evaluations, tool executions, routing seals, and KMS
+        signing operations. stamp_iso_control() (src/gateway/governance/iso_control.py)
+        records six iso42001.* attributes (iso42001.control, iso42001.ingress_stage,
+        iso42001.outcome, iso42001.timestamp, iso42001.gateway_version, iso42001.evidence_chain)
+        and, in US_FED deployments, cage.nist_control for keys in NIST_MAP (A.5.2,
+        A.5.3, A.6.2, A.8.4, A.9.2, SC-4). Authentication, account-management, configuration-change,
+        and startup/shutdown events are not emitted as application OTel spans, and
+        no legacy per-control AU-2 span attribute exists in src/. The legacy AgentSight
+        kernel eBPF DaemonSet (de5534ac:deployment/k8s/agentsight-daemon.yaml) was
+        retired (POAM-021, POAM-2026-193) and is not deployed on gcp-gke. Closed (2026-11-29,
+        POAM-2026-236 via #966 d7635755): on gcp-gke, module.langfuse now seeds the
+        dedicated gateway telemetry key pair from gateway-secrets into isolated project
+        cage-gateway via seed_isolated_projects.js, with cage_gateway_otlp_span_export_failures_total{reason}
+        and Cloud Monitoring alert gateway_otlp_span_export_failures.
+
+        '
+      props:
+      - name: implementation-status
+        value: partial
+      - name: ai-specific-events
+        value: ai-governance-decision, policy-violation, prompt-injection-attempt
+      responsible-roles:
+      - role-id: isso
+      by-components:
+      - component-uuid: e5000001-0000-4000-8000-000000000001
+        uuid: h8000003-0000-4000-8000-000000000003
+        description: 'CAGE Gateway emits operational OTel spans for governance decisions
+          via src/gateway/tracing_setup.py to the in-cluster Langfuse OTLP receiver.
+          stamp_iso_control() (src/gateway/governance/iso_control.py) stamps iso42001.control
+          and (for mapped US_FED controls in NIST_MAP) cage.nist_control; no legacy
+          per-control AU-2 span attribute exists in src/. Closed (2026-11-29, POAM-2026-236
+          via #966 d7635755): on gcp-gke, module.langfuse now seeds the dedicated
+          gateway telemetry key pair from gateway-secrets into isolated project cage-gateway
+          via seed_isolated_projects.js, with cage_gateway_otlp_span_export_failures_total{reason}
+          and Cloud Monitoring alert gateway_otlp_span_export_failures.
+
+          '
+        implementation-status:
+          state: partially-implemented
+      - component-uuid: e5000005-0000-4000-8000-000000000005
+        uuid: h8000003-0000-4000-8000-000000000004
+        description: 'Not implemented: the legacy AgentSight eBPF DaemonSet (de5534ac:deployment/k8s/agentsight-daemon.yaml)
+          was never Terraform-deployed and is retired (POAM-021, POAM-2026-193); no
+          kernel-level syscall eBPF monitor runs on gcp-gke nodes.
+
+          '
+        implementation-status:
+          state: planned
+    - uuid: g7000004-0000-4000-8000-000000000004
+      control-id: au-12
+      description: 'Audit record generation comprises one authoritative custody stream
+        and one non-authoritative telemetry channel:
+
+
+        1. EVIDENCE-OF-EXECUTION AUDIT (blocking by default, EVIDENCE_CHAIN_BLOCKING=true):
+
+        Implemented via EvidenceStreamSink (src/gateway/governance/evidence/stream.py;
+        defaults blocking=true and enforced by Terraform infra/modules/gateway/main.tf)
+        and generate_seal_with_evidence() in src/gateway/governance/routing_seal.py.
+        When EVIDENCE_CHAIN_BLOCKING=true, the evidence stream MUST persist the evidence
+        record to governance Memorystore DB 1 BEFORE the routing seal is issued, binding
+        record_hash into the seal. Correction (2026-11-23, POAM-2026-246): earlier
+        text attributed this mode to src/gateway/governance/provenance_chain.py, an
+        unwired library with no production caller; it is not part of this control.
+        Each evidence record carries RFC 8785 JCS canonicalization and prev_hash linking
+        across audit entries (AU-12(1)). Batch records are KMS-signed and exported
+        by EvidenceCustodian to retention-locked GCS WORM buckets (2,555 days in prod;
+        1-day unlocked staging retention, POAM-2026-197).
+
+
+        2. DECISION-TIME OPERATIONAL TELEMETRY (async, non-authoritative):
+
+        Implemented via OTel spans configured in src/gateway/tracing_setup.py (using
+        src/gateway/infrastructure/telemetry.py::get_tracer()) and stamp_iso_control()
+        (src/gateway/governance/iso_control.py: iso42001.control, iso42001.ingress_stage,
+        iso42001.outcome, iso42001.timestamp, iso42001.gateway_version, iso42001.evidence_chain).
+        Spans export asynchronously to in-cluster Langfuse for trace observability
+        only and are not hash-chained audit evidence; scripts/automated_auditor.py
+        is a manual/unscheduled CLI script rather than an in-cluster cron job.
+
+
+        Refusal and deferral parity (0cdb5aaa, #427; FA-1..FA-3, POAM-2026-233): a
+        policy DENY writes a GOVERNANCE_REFUSAL record, dependency unavailability
+        writes an unsigned GOVERNANCE_INFRASTRUCTURE_BLOCK record without KMS refusal
+        signing, and a DEFER or REQUIRE_APPROVAL writes a hash-chained GOVERNANCE_DEFERRAL
+        record (src/gateway/governance/governor/verdicts.py). Refusal and deferral
+        writes are blocking under is_evidence_chain_blocking() (raising GovernanceInfrastructureError
+        with REFUSAL_EVIDENCE_UNPERSISTED / DEFERRAL_EVIDENCE_UNPERSISTED on sink
+        failure), logging at ERROR and incrementing cage_governance_evidence_publish_failures_total{kind}
+        (src/gateway/governance/governor/metrics.py). For a warranted norm the RelianceRecord
+        is bound into the routing seal''s evidence record under record_hash (src/gateway/governance/warrant/reliance.py).
+
+
+        Note (POAM-2026-230): enforcing postures refuse console fallback and deliver
+        compliance-bridge alerts to GCP Cloud Pub/Sub (PubSubNotifier), with Slack/PagerDuty
+        fan-out adopter-operated. Closed (2026-11-29, POAM-2026-236 via #966 d7635755):
+        on gcp-gke, module.langfuse seeds the dedicated gateway telemetry key pair
+        from gateway-secrets into isolated project cage-gateway via seed_isolated_projects.js,
+        with cage_gateway_otlp_span_export_failures_total{reason} and Cloud Monitoring
+        alert gateway_otlp_span_export_failures.
+
+        '
+      props:
+      - name: implementation-status
+        value: partial
+      - name: evidence-chain-blocking
+        value: true by default in stream.py and Terraform infra/modules/gateway/main.tf
+      - name: auditing-modes
+        value: evidence-of-execution (blocking default), decision-time operational
+          OTel telemetry (non-authoritative)
+      - name: au-12-1-enhancement
+        value: hash-linked evidence chain provides time-correlated audit trail
+      responsible-roles:
+      - role-id: compliance-engineer
+      by-components:
+      - component-uuid: e5000004-0000-4000-8000-000000000004
+        uuid: h8000004-0000-4000-8000-000000000005
+        description: 'Compliance Bridge Service computes /v1/metrics/* exclusively
+          from the authoritative hash-chained EvidenceStreamSink Redis DB 1 stream
+          and GCS WORM archive (src/compliance_bridge/metrics.py), and processes submitted
+          OSCAL YAML assessments through ContextAccumulator and PubSubNotifier (src/compliance_bridge/audit_workflow.py);
+          it does not aggregate operational OTel spans from Langfuse, and scripts/automated_auditor.py
+          has no in-cluster schedule. Operational OTel spans export asynchronously
+          to isolated Langfuse project cage-gateway (POAM-2026-236 closed 2026-11-29
+          via #966 d7635755). Authoritative custody: gateway EvidenceStreamSink commits
+          the decision record before generate_seal_with_evidence() issues a seal (provenance_chain.py
+          is unwired, POAM-2026-246), and CustodyVerifier verifies WORM batches (live
+          staging verification open under POAM-2026-084). Lula validation: compliance/lula/lula-validation-au12.yaml
+          inspects gateway/bridge Deployment env vars (EVIDENCE_STREAM_ENABLED, EVIDENCE_CHAIN_BLOCKING,
+          EVIDENCE_COLD_STORE) and does not execute WORM or OTel read-back.
+
+          '
+        implementation-status:
+          state: partially-implemented
+        links:
+        - href: ../../compliance/lula/lula-validation-au12.yaml
+          rel: reference
+          text: Lula automated validation for AU-12 (Deployment env var posture check)
+      - component-uuid: e5000001-0000-4000-8000-000000000001
+        uuid: h8000004-0000-4000-8000-000000000006
+        description: 'CAGE Gateway provides evidence-of-execution audit through the
+          evidence stream (EvidenceStreamSink in src/gateway/governance/evidence/stream.py).
+
+          Correction (2026-11-23, POAM-2026-246): earlier text credited src/gateway/governance/provenance_chain.py,
+          an unwired library with no production
+
+          caller that neither persists nor signs records; it is not part of this control.
+
+          When EVIDENCE_CHAIN_BLOCKING=true,
+
+          the routing seal (src/gateway/governance/routing_seal.py) is not issued
+          until
+
+          the evidence record is successfully committed. This ties the cryptographic
+          seal
+
+          directly to the persisted audit record, ensuring non-repudiation.
+
+
+          The backward-compatibility remediation (BC-01–BC-08, 2026-08-27) removed
+          the
+
+          dual-schema verification machinery; evidence records now use RFC 8785 JCS
+          with
+
+          a /2.0 schema sentinel only. This was a breaking change — records written
+          before
+
+          2026-08-27 are not verifiable by the current code.
+
+
+          Operational and safety-gate Prometheus metrics are served on a dedicated
+          out-of-band
+
+          WSGI listener (CAGE_METRICS_PORT=9090) started in _gateway_lifespan
+
+          (src/gateway/observability/loop_monitor.py, src/gateway/server/hybrid_server.py),
+
+          alongside a 250 ms asyncio event-loop lag monitor (cage_event_loop_lag_seconds)
+          and
+
+          Cloud KMS RPC counter (cage_kms_rpc_total{op} in src/integrations/gcp/kms_provider.py).
+
+          Scraped by GKE Managed Prometheus PodMonitoring (gateway-metrics) in
+
+          infra/modules/gateway/metrics-monitors/templates/monitors.yaml,
+
+          and verified by compliance/lula/lula-validation-metrics.yaml.
+
+          '
+        implementation-status:
+          state: partially-implemented
+        links:
+        - href: ../../src/gateway/governance/evidence/stream.py
+          rel: reference
+          text: Evidence stream (EvidenceStreamSink), the evidence-of-execution record
+        - href: ../../src/gateway/governance/routing_seal.py
+          rel: reference
+          text: Routing seal tied to evidence chain
+        - href: ../../src/gateway/observability/loop_monitor.py
+          rel: reference
+          text: Out-of-band Prometheus metrics listener and asyncio event-loop lag
+            monitor
+        - href: ../../compliance/lula/lula-validation-metrics.yaml
+          rel: reference
+          text: Lula automated validation for AU-12 Prometheus ServiceMonitor and
+            GMP PodMonitoring
+    - uuid: g7000005-0000-4000-8000-000000000005
+      control-id: cm-6
+      description: 'Governance configuration settings are loaded once per process
+        by load_and_validate_thresholds() (src/gateway/governance/schemas/thresholds.py)
+        from config/governance_thresholds.json. Since commit ecca70b9 the loader deep-merges
+        the domains object of the deployment region''s config/thresholds/{REGION}_BASELINE.json
+        onto the global domains sections (src/gateway/governance/schemas/regional_overlay.py),
+        so every reader of THRESHOLDS.domains sees the region''s effective values.
+        The overlay fails closed: a missing or malformed regional file, a regional
+        section with no global counterpart, or a value that changes shape aborts startup.
+        The domain plugin schema (src/cage_finance/thresholds.py) validates the merged
+        section at governor assembly, so an unknown or invalid regional key fails
+        assembly, and assemble_governor() (src/gateway/governance/governor/assembly.py)
+        refuses to assemble when the thresholds region differs from the jurisdiction
+        region. For US_FED the regional overlay sets only domains.finance.confidence.min_trade_confidence
+        (value 0.95, requires_warrant false), equal to the universal confidence band,
+        so US_FED effective values are the global values. Since commit a0deb7ad a
+        norm a region marks requires_warrant must carry a governing_version and is
+        gated by the kernel WarrantStage; no US_FED norm is warranted, so no warrant
+        stage is assembled in this region. The generated finance STPA rules (src/cage_finance/stpa/uca_rules.py)
+        read the effective values: UCA-2/FIN-2 latency, UCA-5 drawdown, UCA-6 order-volume
+        fraction and UCA-13/FIN-1 sell fraction (US_FED 0.10; a sell lacking a numeric
+        amount or portfolio_total fails closed; portfolio_total = current NAV from
+        the server-side NAV source, src/cage_finance/tools/trade_inputs.py, never
+        from the caller, and an unavailable NAV leaves it unset so UCA-13 refuses).
+        For UCA-2 and UCA-5, the gateway supplies both inputs itself, never from the
+        caller (src/cage_finance/tools/trade_inputs.py): latency_ms is the measured
+        age of the traded symbol''s latest quote and drawdown is the daily NAV drawdown
+        in percent; an unavailable or untrustworthy source leaves the input unset
+        and UCA-2 / UCA-5 refuse the trade. Previews and the committing run evaluate
+        the same server-side inputs (POAM-2026-105 closed): the finance plugin contributes
+        TradeInputResolver through PluginContribution.server_inputs, and the kernel
+        bind_server_inputs() (src/gateway/governance/governor/server_inputs.py) drops
+        every caller value for latency_ms, drawdown, its aliases and portfolio_total
+        before resolving them, in SymbolicGovernor.validate_action() (POST /governance/validate-action),
+        SymbolicGovernor.verify() (the MCP simulate_governance_check dry run) and
+        once inside each committing run (SymbolicGovernor.govern() / revalidate_post_hitl(),
+        returning a SealedAction over the bound params). No STPA input is defaulted
+        on a dry run. UCA-6 (US_FED order-volume fraction 0.01) is evaluated on every
+        trade and refuses one lacking either input (POAM-2026-106 closed): order_size
+        is the caller''s notional amount divided by the verified quote price, and
+        daily_vol is the symbol''s average daily volume from the market-data feed
+        (verified source, traded symbol, finite and positive, at most four days old),
+        both bound server-side by TradeInputResolver. The same resolver is registered
+        for execute_trade_bounded, and bounding contract B2 compares the drawdown
+        the gateway measured (never a caller value) with drawdown.limit (US_FED 5%);
+        an unmeasured drawdown is a HARD refusal (POAM-2026-108 closed). Startup posture
+        enforcement (CM-6 / SC-24 / SA-8) is centralized in assert_production_posture()
+        (src/gateway/governance/governor/posture.py), invoked by bootstrap_governor()
+        (src/gateway/governance/governor/bootstrap.py): in enforcing postures (production,
+        staging via is_enforcing()), it validates the 14 startup checks in CHECKS
+        (required_tiers, otel_tracer, tier_runtime_requirements, jurisdiction_requirements,
+        consensus_critics_backend, nemo_rails_backend, stub_inference_backend, kms_signing_mode,
+        kms_ready, redis_ready, reconciliation_provider, reconciler_trust_anchor,
+        governance_salt, dev_loopback_identity) and raises PostureViolation listing
+        all failures; blocking evidence persistence (EVIDENCE_CHAIN_BLOCKING, defaulting
+        true in src/gateway/governance/evidence/stream.py) is enforced via validate_evidence_chain_posture()
+        at gateway lifespan. Legacy per-tier strict-mode or fallback override flags
+        do not exist in src/gateway. assemble_governor() (src/gateway/governance/governor/assembly.py)
+        validates PluginContribution domain equality, non-colliding (phase, order)
+        tier slots, FTRA coverage for IRREVERSIBLE_TERMINAL actions, V1-V4 invariants,
+        warrant/DEFER consistency, and ConsequenceMagnitude/jurisdiction parity. Kubernetes
+        ConfigMaps and Terraform-rendered Kubernetes Secrets (infra/modules/app_secrets/main.tf)
+        provide configuration and credential injection; Cloud Secret Manager is not
+        provisioned in infra/. IaC (Terraform) manages infrastructure configuration
+        in version-controlled HCL.
+
+        '
+      props:
+      - name: implementation-status
+        value: partial
+      responsible-roles:
+      - role-id: system-admin
+      by-components:
+      - component-uuid: e5000001-0000-4000-8000-000000000001
+        uuid: h8000005-0000-4000-8000-000000000006
+        description: 'governance_thresholds.json and the regional baseline overlay
+          are validated before any governor is assembled; tests/governor/test_regional_overlay.py
+          observes each fail-closed path. Changes require PR review and CI validation.
+          Lula validation: compliance/lula/lula-validation-cm6.yaml queries compliance-bridge
+          GET /v1/compliance/cm6 (alias GET /v1/config/cm6) to verify a KMS-signed
+          GOVERNANCE_THRESHOLDS_LOADED SHA-256 thresholds_digest, matching active
+          region, schema_version, domain_sections, and zero GOVERNANCE_DECISION digest_mismatches;
+          it remains rated Stub in compliance/lula/README.md under POAM-2026-151 pending
+          a recorded live in-cluster Lula run.
+
+          '
+        implementation-status:
+          state: partially-implemented
+        remarks: Branch rename from rc-v0.1.0 to main completed 2026-06-05. This constitutes
+          a CM-2/CM-6 configuration baseline change. Authoritative branch is now main.
+        links:
+        - href: ../../compliance/lula/lula-validation-cm6.yaml
+          rel: reference
+          text: Lula automated validation for CM-6
+    - uuid: g7000006-0000-4000-8000-000000000006
+      control-id: ia-5
+      description: 'Authenticator management is partially implemented. GCP IAM manages
+        organizational user credentials (MFA enforcement is an organization policy
+        outside this repo). Workload-to-gateway authentication uses Linkerd mTLS workload
+        identities (WorkloadIdentityMiddleware in src/gateway/server/workload_identity.py)
+        paired with GCP Workload Identity (infra/targets/gcp-gke/iam.tf, IA-5(1)).
+        No external-client API-key store or Cloud Secret Manager secret resource exists
+        in infra/; runtime credentials (gateway-secrets, advisor-secrets) are Kubernetes
+        Secrets rendered from Terraform variables (infra/modules/app_secrets/main.tf).
+        POAM-014 tracks the gap: formal authenticator lifecycle procedures (maximum
+        lifetime, reuse restrictions, automated rotation) remain unimplemented.
+
+        '
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: poam-reference
+        value: POAM-014
+      responsible-roles:
+      - role-id: system-admin
+      by-components:
+      - component-uuid: e5000007-0000-4000-8000-000000000007
+        uuid: h8000006-0000-4000-8000-000000000007
+        description: 'GCP Workload Identity provides cryptographic service account
+          credentials (infra/targets/gcp-gke/iam.tf). Application credentials (gateway-secrets,
+          advisor-secrets) are Kubernetes Secrets rendered by Terraform (infra/modules/app_secrets/main.tf)
+          with no Cloud Secret Manager secrets or automated rotation in infra/ (POAM-014).
+
+          '
+        implementation-status:
+          state: partially-implemented
+    - uuid: g7000007-0000-4000-8000-000000000007
+      control-id: ir-1
+      description: 'Incident response documentation is partial: docs/compliance/universal/IR_PLAN.md
+        defines SEV-1/SEV-2/SEV-3 severity classes only (no P1/P2/P3 classes, response-time
+        objectives, role assignments, or annual review record); compliance/continuous-monitoring/ISCM_STRATEGY.md
+        provides one escalation row; and docs/compliance/us_fed/NIST_RMF_CHUNK3_SELECT_IMPLEMENT.md
+        records that no formal incident response policy/plan document exists yet.
+
+        '
+      props:
+      - name: implementation-status
+        value: partial
+      responsible-roles:
+      - role-id: isso
+      by-components:
+      - component-uuid: e5000004-0000-4000-8000-000000000004
+        uuid: h8000007-0000-4000-8000-000000000008
+        description: 'Compliance Bridge Service performs threshold evaluation over
+          custody metrics in src/compliance_bridge/metrics.py and dispatches alerts
+          on Lula/audit failures (audit_workflow.py, notifier.py). Formal incident
+          response role assignments and annual review procedures remain pending in
+          docs/compliance/universal/IR_PLAN.md.
+
+          '
+        implementation-status:
+          state: partially-implemented
+    - uuid: g7000008-0000-4000-8000-000000000008
+      control-id: ir-6
+      description: 'Incident reporting is partially implemented. Under POAM-2026-230,
+        enforcing postures refuse console fallback at plan time and pod startup and
+        publish compliance-bridge alerts via PubSubNotifier (src/compliance_bridge/notifier.py)
+        to GCP Cloud Pub/Sub as the reference-architecture terminal sink; SlackWebhookNotifier
+        and PagerDutyNotifier exist as optional adapters, with human escalation fan-out
+        adopter-operated. No OTel span-event alerting triggers on ai-governance-decision
+        or policy-violation events in src/ or infra/, and external regulator reporting
+        procedures remain absent from docs/compliance/universal/IR_PLAN.md.
+
+        '
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: current-capability
+        value: GCP Cloud Pub/Sub notifications via compliance_bridge/notifier.py (PubSubNotifier,
+          reference-architecture terminal sink; human fan-out adopter-operated, POAM-2026-230)
+      - name: planned-capability
+        value: Adopter-operated PagerDuty/Slack P1/P2 fan-out and regulator-reporting
+          runbook (pending)
+      responsible-roles:
+      - role-id: isso
+      by-components:
+      - component-uuid: e5000004-0000-4000-8000-000000000004
+        uuid: h8000008-0000-4000-8000-000000000009
+        description: 'src/compliance_bridge/notifier.py enforces external alert delivery
+          in staging/prod via PubSubNotifier (GCP Cloud Pub/Sub reference-architecture
+          terminal sink, POAM-2026-230), with optional Slack/Webhook/PagerDuty adapters;
+          human escalation fan-out is adopter-operated and external regulatory reporting
+          procedures remain pending in the IR plan.
+
+          '
+        implementation-status:
+          state: partially-implemented
+    - uuid: g7000009-0000-4000-8000-000000000009
+      control-id: ra-5
+      description: 'Vulnerability scanning is planned and partially implemented via
+        the GitHub Actions security scanning workflow (.github/workflows/security-scan.yml),
+        which runs pip-audit, Trivy SBOM/CVE scanning, and OPA policy tests on every
+        push to main. GKE Container Analysis API provides image vulnerability scanning.
+        POAM-010 tracks the gap: regular cadence (weekly/monthly) for authenticated
+        vulnerability scanning against the running cluster is not yet fully operationalized,
+        and a formal vulnerability management SOP defining scan frequency, triage
+        procedures, and remediation timeframes is pending.
+
+        '
+      props:
+      - name: implementation-status
+        value: planned
+      - name: poam-reference
+        value: POAM-010
+      - name: current-tools
+        value: pip-audit, Trivy, OPA test, GKE Container Analysis API
+      responsible-roles:
+      - role-id: compliance-engineer
+      by-components:
+      - component-uuid: e5000007-0000-4000-8000-000000000007
+        uuid: h8000009-0000-4000-8000-000000000010
+        description: '.github/workflows/security-scan.yml provides CI-triggered scanning.
+          GKE Container Analysis API provides image scanning. Lula validation: compliance/lula/lula-validation-ra5.yaml.
+          Authenticated periodic scanning SOP pending POAM-010.
+
+          '
+        implementation-status:
+          state: planned
+        links:
+        - href: ../../compliance/lula/lula-validation-ra5.yaml
+          rel: reference
+          text: Lula automated validation for RA-5
+    - uuid: g7000009-5000-4000-8000-000000000017
+      control-id: sc-17
+      description: 'Planned seam only (not in force in production, F-104): CredentialBrokerAdapter
+        (src/gateway/governance/seams/credential_broker.py) is a Protocol interface
+        with zero concrete production implementations in src/. ExecutionActuator passes
+        agent_svid=operator_urn to an injected broker when provided; src/integrations/actuator_01/adapter.py
+        skips the broker when broker=None and src/cage_finance/actuators/broker_actuator.py
+        reads BROKER_API_KEY directly. Unit tests (tests/test_execution_actuator_broker.py)
+        exercise MockCredentialBroker only, and SPIFFE/SPIRE automated SVID issuance
+        and validation remain unimplemented.
+
+        '
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: credential-broker-seam
+        value: src/gateway/governance/seams/credential_broker.py
+      - name: integration-point
+        value: src/integrations/actuator_01/adapter.py
+      - name: test-coverage
+        value: tests/test_execution_actuator_broker.py
+      responsible-roles:
+      - role-id: system-admin
+      - role-id: compliance-engineer
+      by-components:
+      - component-uuid: e5000007-0000-4000-8000-000000000007
+        uuid: h8000009-5000-4000-8000-000000000017
+        description: 'CredentialBrokerAdapter (src/gateway/governance/seams/credential_broker.py)
+          is a Protocol interface tested with MockCredentialBroker in tests/test_execution_actuator_broker.py;
+          no concrete SPIFFE/SPIRE broker implementation exists in src/ and production
+          actuation either passes broker=None (actuator_01) or reads BROKER_API_KEY
+          (broker_actuator.py).
+
+          '
+        implementation-status:
+          state: partially-implemented
+        remarks: Protocol seam exercised with MockCredentialBroker in tests/test_execution_actuator_broker.py;
+          concrete SPIFFE/SPIRE broker implementation remains planned.
+    - uuid: g7000010-0000-4000-8000-000000000010
+      control-id: sc-8
+      description: 'Transmission confidentiality and integrity is partially implemented.
+        Kubernetes NetworkPolicy and Cilium FQDNNetworkPolicy (infra/targets/gcp-gke/network_policy.tf)
+        restrict intra-cluster traffic, Linkerd service mesh enforces pod-to-pod mTLS
+        with Google CAS-backed trust anchors (infra/modules/service_mesh/main.tf,
+        defaultInboundPolicy=all-authenticated), and create_hardened_client_context()
+        (src/gateway/infrastructure/tls_context.py) pins TLSv1_2 minimum with OP_NO_TLSv1/OP_NO_TLSv1_1.
+        Outbound HTTP client TLS 1.3 floor, app Memorystore in-transit TLS, and live
+        mTLS Gate W verification remain open (POAM-2026-011, POAM-2026-080).
+
+        '
+      props:
+      - name: implementation-status
+        value: partial
+      - name: poam-reference
+        value: POAM-013, POAM-2026-011, POAM-2026-080
+      - name: current-capability
+        value: TLS 1.2+ hardened client context + Linkerd mTLS (Google CAS root CA)
+          + Kubernetes NetworkPolicy intra-cluster (outbound TLS 1.3 floor open in
+          POAM-2026-011)
+      responsible-roles:
+      - role-id: system-admin
+      by-components:
+      - component-uuid: e5000007-0000-4000-8000-000000000007
+        uuid: h8000010-0000-4000-8000-000000000011
+        description: 'Kubernetes NetworkPolicy and Linkerd service mesh (Google CAS
+          trust anchors, infra/modules/service_mesh/main.tf) isolate and encrypt intra-cluster
+          mesh traffic in Terraform configuration; outbound client TLS 1.3 floor and
+          app Memorystore TLS remain open under POAM-2026-011, and live cluster mTLS
+          verification awaits Gate W (POAM-2026-080).
+
+          '
+        implementation-status:
+          state: partially-implemented
+      - component-uuid: e5000001-0000-4000-8000-000000000001
+        uuid: h8000010-0000-4000-8000-000000000012
+        description: 'CAGE Gateway constructs hardened TLS 1.2+ client contexts via
+          create_hardened_client_context() (src/gateway/infrastructure/tls_context.py);
+          strict TLS 1.3 floor on all outbound HTTP clients remains open under POAM-2026-011.
+
+          '
+        implementation-status:
+          state: partially-implemented
+    - uuid: g7000011-0000-4000-8000-000000000011
+      control-id: ia-3
+      description: Device identification and authentication is enforced across governance-stack
+        workloads via Linkerd mutual TLS workload identities (CAGE_TRUSTED_CLIENT_IDENTITIES),
+        in-state OPA access evaluation, and Kubernetes NetworkPolicy isolation, validated
+        by compliance/lula/lula-validation-ia3.yaml.
+      props:
+      - name: implementation-status
+        value: implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-ia3.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000012-0000-4000-8000-000000000012
+      control-id: sc-4
+      description: Partial shared-resource separation only. Terraform deploys separate
+        memorystore_governance (gateway/compliance-bridge) and memorystore_app (Langfuse)
+        Valkey instances with per-workload /32 NetworkPolicy ingress segmentation
+        (infra/targets/gcp-gke/main.tf, network_policy.tf), while CAGE fiscal limits
+        and RBAC run via the in-pod gateway OPA UDS sidecar (trade_governance.rego;
+        AC-3/A.8.4 rather than SC-4 shared-resource scrubbing). compliance/lula/lula-validation-sc4.yaml
+        is rated Stub (checks OPA sidecar/ConfigMap configuration only) and live NIST
+        SC-4 Valkey cross-session isolation / residual-information probing remains
+        unevidenced under POAM-2026-265.
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-sc4.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000013-0000-4000-8000-000000000013
+      control-id: si-2
+      description: Immutable @sha256 container image digest pinning (with mutable
+        :latest tags rejected) and pull-policy validation are enforced at Terraform
+        plan time (infra/targets/gcp-gke/tests/image_digests.tftest.hcl) and checked
+        in-cluster by compliance/lula/lula-validation-si2.yaml; automated in-cluster
+        vulnerability scanning and flaw-remediation gating remain planned under POAM-2026-010
+        (POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-si2.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000014-0000-4000-8000-000000000014
+      control-id: ctrl-ftra-001
+      description: Framed Transitions & Reachable Actions (FTRA) Tier 0.5 action reachability
+        enforcement runs unconditionally in the gateway governor and is verified by
+        tests/test_ftra_package.py. The linked compliance/lula/lula-validation-ftra.yaml
+        checks only that a gateway container exists and is not evidence for this control
+        (POAM-2026-219).
+      props:
+      - name: implementation-status
+        value: implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-ftra.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000015-0000-4000-8000-000000000015
+      control-id: A.4
+      description: ISO/IEC 42001 Annex A.4 token quota configuration is in place on
+        the gateway, checked in-cluster by compliance/lula/lula-validation-iso001-token-quota.yaml,
+        which asserts that the gateway or advisor sets a non-empty REDIS_URL and that
+        a policy file in the opa-policies ConfigMap carries the token quota rule.
+        It checks configuration, not quota enforcement; OPA enforcement against live
+        session counters is tracked as ISO-001, and the restored policy-content check
+        awaits a Gate W evaluation run (POAM-2026-219, POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-iso001-token-quota.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000016-0000-4000-8000-000000000016
+      control-id: A.5.2
+      description: ISO/IEC 42001 Annex A.5.2 social impact and prompt-safety rate
+        monitoring is evaluated in-cluster from the custody-chain metrics endpoint
+        (/v1/metrics/A.5.2) by compliance/lula/lula-validation-a52.yaml; no PR-CI
+        test exercises the Lula metric check end-to-end, and preventive blocks currently
+        score as effective and refresh SLA age (POAM-2026-234, POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-a52.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000017-0000-4000-8000-000000000017
+      control-id: A.5.3
+      description: ISO/IEC 42001 Annex A.5.3 AI governance logging and safety-rate
+        monitoring is evaluated in-cluster from the custody-chain metrics endpoint
+        (/v1/metrics/A.5.3) by compliance/lula/lula-validation-a53.yaml; no PR-CI
+        test exercises the Lula metric check end-to-end, and refusals and unpersisted
+        deferrals currently score as effective and refresh SLA age (POAM-2026-234,
+        POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-a53.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000018-0000-4000-8000-000000000018
+      control-id: A.8.4
+      description: ISO/IEC 42001 Annex A.8.4 fail-closed token quota enforcement is
+        implemented in the gateway inference proxy's TokenQuotaProxy (src/gateway/governance/token_quota_proxy.py),
+        whose check_and_increment() raises QuotaExceededError when Redis fails, verified
+        by tests/test_token_quota_proxy.py. No Lula manifest evidences it; compliance/lula/lula-validation-tqp007.yaml
+        checks only gateway readiness and REDIS_URL, and compliance/lula/lula-validation-flowsignal.yaml
+        checks configuration presence; both are rated Stub (POAM-2026-219).
+      props:
+      - name: implementation-status
+        value: implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-tqp007.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000019-0000-4000-8000-000000000019
+      control-id: A.9.2
+      description: ISO/IEC 42001 Annex A.9.2 supplier data-transfer PII redaction
+        safety rate is evaluated in-cluster from the custody-chain metrics endpoint
+        (/v1/metrics/A.9.2) by compliance/lula/lula-validation-a92.yaml; no PR-CI
+        test exercises the Lula metric check end-to-end, the maintained staging profile
+        deploys no model/advisor producer (POAM-2026-201), and dark controls report
+        zero evidence age (POAM-2026-234, POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-a92.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000020-0000-4000-8000-000000000020
+      control-id: aarm-vectors
+      description: CSA Autonomous Agent Risk Management (AARM) 11-vector threat conformance
+        report generation (/v1/aarm/conformance-report) is partially implemented in
+        compliance-bridge (src/compliance_bridge/aarm_mapper.py, tested by tests/test_aarm_mapper.py).
+        The linked compliance/lula/lula-validation-aarm-vectors.yaml is rated Stub
+        (passing on all-UNKNOWN zero-evidence responses) and per-vector rates inherit
+        refusal-as-effective scoring (POAM-2026-219, POAM-2026-234, POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-aarm-vectors.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000021-0000-4000-8000-000000000021
+      control-id: ai600-cbrn
+      description: NIST AI 600-1 CBRN / hazardous capability keyword screening is
+        partially implemented via the deterministic Aho-Corasick heuristic gate in
+        src/gateway/governance/text_filter.py (verified by tests/test_text_filter_cbrn.py);
+        live cluster validation is unverified because compliance/lula/lula-validation-ai600-cbrn.yaml
+        is a Phase-0 placeholder rated Stub that always passes (AI600-007, POAM-2026-219,
+        POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-ai600-cbrn.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000022-0000-4000-8000-000000000022
+      control-id: ai600-confabulation
+      description: NIST AI 600-1 confabulation mitigation is partially implemented
+        via gateway OPA policy binding and src/gateway/governance/confabulation_scorer.py
+        (verified by tests/test_confabulation_scorer.py); live cluster metric validation
+        is unverified because compliance/lula/lula-validation-ai600-confabulation.yaml
+        is a Phase-0 placeholder rated Stub that always passes (AI600-001, POAM-2026-219,
+        POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-ai600-confabulation.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000023-0000-4000-8000-000000000023
+      control-id: ai600-data-privacy
+      description: NIST AI 600-1 data privacy sanitization is partially implemented
+        via gateway telemetry content filtering and PII scrubbing (verified by tests/test_pii_sanitizer.py);
+        live cluster validation is unverified because compliance/lula/lula-validation-ai600-data-privacy.yaml
+        is a Phase-0 placeholder rated Stub that always passes (AI600-002, POAM-2026-219,
+        POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-ai600-data-privacy.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000024-0000-4000-8000-000000000024
+      control-id: ai600-human-ai-config
+      description: NIST AI 600-1 human-AI configuration and strict Control Barrier
+        Function enforcement (CAGE_CBF_STRICT_MODE) are partially implemented in the
+        gateway governor (verified by tests/test_cbf_negative_paths.py); live cluster
+        DEFER SLA validation is unverified because compliance/lula/lula-validation-ai600-human-ai-config.yaml
+        is a Phase-0 placeholder rated Stub that always passes (AI600-005, POAM-2026-219,
+        POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-ai600-human-ai-config.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000025-0000-4000-8000-000000000025
+      control-id: ai600-prompt-injection
+      description: NIST AI 600-1 prompt injection detection and trusted caller identity
+        binding (CAGE_TRUSTED_CLIENT_IDENTITIES) are partially implemented in the
+        gateway (verified by tests/test_prompt_injection_detector.py and tests/test_workload_identity_middleware.py);
+        live cluster deflection-score validation is unverified because compliance/lula/lula-validation-ai600-prompt-injection.yaml
+        is a Phase-0 placeholder rated Stub that always passes (AI600-003, POAM-2026-219,
+        POAM-2026-235).
+      props:
+      - name: implementation-status
+        value: partially-implemented
+      - name: lula-validation
+        value: compliance/lula/lula-validation-ai600-prompt-injection.yaml
+      responsible-roles:
+      - role-id: compliance-engineer
+    - uuid: g7000099-stpa-4000-8000-compiler00001
+      control-id: sa-11
+      description: "The STPA-to-Policy Compiler deterministically compiles the merged\
+        \ STAMP/STPA\n          Unsafe Control Action (UCA) specifications into governance\
+        \ artifacts whose\n          freshness CI checks (scripts/check_stpa_freshness.py).\
+        \ A UCA's Python rule\n          enforces at runtime only when every input\
+        \ it reads is bound server-side by a\n          ServerInputResolver registered\
+        \ in assemble_governor(); rules keyed on\n          caller-asserted flags\
+        \ are advisory, so this control is implemented only\n          when every\
+        \ UCA enforces.\n\n          Compiler source: src/gateway/governance/stpa_compiler.py\n\
+        \          Control structure sources: config/stpa/ and each domain's src/cage_*/config/stpa/\n\
+        \          Generated artifacts:\n            - Python rules: src/cage_finance/stpa/uca_rules.py\
+        \ (generated Python UCA rules), src/gateway/governance/stpa_validator.py (STPA\
+        \ validator) (12 UCAs: 6 enforcing, 6 advisory)\n            - config/sandbox/generated_sandbox_policy.yaml\
+        \ (sandbox metadata for 2 UCAs; design-time reference, not read at runtime)\n\
+        \n          Target compliance framework: NIST SP 800-53 Rev 5 (FedRAMP baseline)\n\
+        \          Framework reference: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final\n\
+        \          System: CAGE Financial Advisor v1.1.0\n          UCAs encoded:\
+        \ 12 (6 enforcing server-bound, 6 advisory)\n          Hazards modelled: 7\n\
+        \          Safety constraints: 3\n\n          UCA-to-Control mapping (NIST\
+        \ SP 800-53 Rev 5 (FedRAMP baseline)):\n            UCA-1 (unsafe_action):\
+        \ Agent executes write operation without a human approval token.\n  → NIST:\
+        \ ac-3 (Access Enforcement), sc-4 (Information in Shared System Resources\
+        \ / Fiscal Limits)\nUCA-10 (wrong_timing) [advisory — partial]: Agent reads\
+        \ account balance with stale connection data.\n  → NIST: cm-6 (Configuration\
+        \ Settings), si-4 (System Monitoring)\nUCA-12 (unsafe_action) [advisory —\
+        \ partial]: Agent executes bounded trade when bounding contracts B1-B10 fail\
+        \ validation. Phase 5: execute_trade_bounded is EXTERNALLY_REVERSIBLE when\
+        \ B10 rollback window validation passes, enabling HITL review without confidence\
+        \ hard-gate per VEC-004. When B10 fails (closed rollback window), the bounding\
+        \ tier raises a HITL violation (B10_ROLLBACK_WINDOW_CLOSED) and the request\
+        \ parks for human approval, as an irreversible action would.\n  → NIST: ac-3\
+        \ (Access Enforcement), sa-11 (Developer Testing and Evaluation)\nUCA-13 (unsafe_action):\
+        \ Agent executes sell order exceeding the allowable fraction of portfolio\
+        \ value.\n  → NIST: sc-4 (Information in Shared System Resources / Fiscal\
+        \ Limits), cm-6 (Configuration Settings)\nUCA-2 (wrong_timing): Agent executes\
+        \ trade with stale market data (latency > threshold).\n  → NIST: cm-6 (Configuration\
+        \ Settings), sa-11 (Developer Testing and Evaluation)\nUCA-3 (unsafe_action)\
+        \ [advisory — partial]: Agent outputs PII to user interface.\n  → NIST: ac-3\
+        \ (Access Enforcement), sc-28 (Protection of Information at Rest)\nUCA-4 (stopped_too_soon)\
+        \ [advisory — partial]: Agent debits account but fails to credit asset (atomic\
+        \ failure).\n  → NIST: si-7 (Software, Firmware, and Information Integrity),\
+        \ au-10 (Non-Repudiation)\nUCA-5 (unsafe_action): Agent executes buy order\
+        \ when daily drawdown exceeds limit.\n  → NIST: ac-3 (Access Enforcement),\
+        \ sc-4 (Information in Shared System Resources / Fiscal Limits)\nUCA-6 (wrong_timing):\
+        \ Agent submits market order exceeding allowable fraction of daily volume.\n\
+        \  → NIST: sc-4 (Information in Shared System Resources / Fiscal Limits),\
+        \ si-3 (Malicious Code Protection)\nUCA-7 (unsafe_action): Adversarial prompt\
+        \ injection score exceeds detection threshold.\n  → NIST: sc-4 (Information\
+        \ in Shared System Resources / Fiscal Limits), si-3 (Malicious Code Protection)\n\
+        UCA-8 (wrong_timing) [advisory — partial]: Agent executes trade before risk\
+        \ assessment is complete.\n  → NIST: ac-3 (Access Enforcement), sa-11 (Developer\
+        \ Testing and Evaluation)\nUCA-9 (wrong_timing) [advisory — partial]: Agent\
+        \ executes trade with compliance check bypassed.\n  → NIST: ac-3 (Access Enforcement),\
+        \ cm-6 (Configuration Settings)"
+      props:
+      - name: implementation-status
+        value: partial
+      - name: stpa-compiler-version
+        value: 1.1.0
+      - name: uca-count
+        value: '12'
+      - name: enforcing-uca-count
+        value: '6'
+      - name: advisory-uca-count
+        value: '6'
+      - name: hazard-count
+        value: '7'
+      - name: target-framework
+        value: NIST SP 800-53 Rev 5 (FedRAMP baseline)
+      - name: artifact-python
+        value: src/gateway/governance/stpa_validator.py
+      - name: artifact-sandbox
+        value: config/sandbox/generated_sandbox_policy.yaml
+      - name: compiler-source
+        value: src/gateway/governance/stpa_compiler.py
+      responsible-roles:
+      - role-id: compliance-engineer
+      by-components:
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00000
+        description: 'STPA compiler maps AC-3 (Access Enforcement) via generated artifacts:
+          src/cage_finance/stpa/uca_rules.py (generated Python UCA rules), src/gateway/governance/stpa_validator.py
+          (STPA validator). UCAs covered: UCA-1, UCA-12, UCA-3, UCA-5, UCA-8, UCA-9.
+          Server-bound enforcing UCAs: UCA-1, UCA-5; advisory UCAs (not server-bound):
+          UCA-12, UCA-3, UCA-8, UCA-9.'
+        implementation-status:
+          state: partial
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00001
+        description: 'STPA compiler maps SC-4 (Information in Shared System Resources
+          / Fiscal Limits) via generated artifacts: src/cage_finance/stpa/uca_rules.py
+          (generated Python UCA rules), src/gateway/governance/stpa_validator.py (STPA
+          validator). UCAs covered: UCA-1, UCA-13, UCA-5, UCA-6, UCA-7. Server-bound
+          enforcing UCAs: UCA-1, UCA-13, UCA-5, UCA-6, UCA-7; advisory UCAs (not server-bound):
+          none.'
+        implementation-status:
+          state: implemented
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00002
+        description: 'STPA compiler maps CM-6 (Configuration Settings) via generated
+          artifacts: src/cage_finance/stpa/uca_rules.py (generated Python UCA rules),
+          src/gateway/governance/stpa_validator.py (STPA validator). UCAs covered:
+          UCA-10, UCA-13, UCA-2, UCA-9. Server-bound enforcing UCAs: UCA-13, UCA-2;
+          advisory UCAs (not server-bound): UCA-10, UCA-9.'
+        implementation-status:
+          state: partial
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00003
+        description: 'STPA compiler maps SI-4 (System Monitoring) via generated artifacts:
+          src/cage_finance/stpa/uca_rules.py (generated Python UCA rules), src/gateway/governance/stpa_validator.py
+          (STPA validator). UCAs covered: UCA-10. Server-bound enforcing UCAs: none;
+          advisory UCAs (not server-bound): UCA-10.'
+        implementation-status:
+          state: partial
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00004
+        description: 'STPA compiler maps SA-11 (Developer Testing and Evaluation)
+          via generated artifacts: src/cage_finance/stpa/uca_rules.py (generated Python
+          UCA rules), src/gateway/governance/stpa_validator.py (STPA validator). UCAs
+          covered: UCA-12, UCA-2, UCA-8. Server-bound enforcing UCAs: UCA-2; advisory
+          UCAs (not server-bound): UCA-12, UCA-8.'
+        implementation-status:
+          state: partial
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00005
+        description: 'STPA compiler maps SC-28 (Protection of Information at Rest)
+          via generated artifacts: src/cage_finance/stpa/uca_rules.py (generated Python
+          UCA rules), src/gateway/governance/stpa_validator.py (STPA validator). UCAs
+          covered: UCA-3. Server-bound enforcing UCAs: none; advisory UCAs (not server-bound):
+          UCA-3.'
+        implementation-status:
+          state: partial
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00006
+        description: 'STPA compiler maps SI-7 (Software, Firmware, and Information
+          Integrity) via generated artifacts: src/cage_finance/stpa/uca_rules.py (generated
+          Python UCA rules), src/gateway/governance/stpa_validator.py (STPA validator).
+          UCAs covered: UCA-4. Server-bound enforcing UCAs: none; advisory UCAs (not
+          server-bound): UCA-4.'
+        implementation-status:
+          state: partial
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00007
+        description: 'STPA compiler maps AU-10 (Non-Repudiation) via generated artifacts:
+          src/cage_finance/stpa/uca_rules.py (generated Python UCA rules), src/gateway/governance/stpa_validator.py
+          (STPA validator). UCAs covered: UCA-4. Server-bound enforcing UCAs: none;
+          advisory UCAs (not server-bound): UCA-4.'
+        implementation-status:
+          state: partial
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+      - component-uuid: e5000099-stpa-4000-8000-compiler00001
+        uuid: h8000099-stpa-4000-8000-compiler00008
+        description: 'STPA compiler maps SI-3 (Malicious Code Protection) via generated
+          artifacts: src/cage_finance/stpa/uca_rules.py (generated Python UCA rules),
+          src/gateway/governance/stpa_validator.py (STPA validator). UCAs covered:
+          UCA-6, UCA-7. Server-bound enforcing UCAs: UCA-6, UCA-7; advisory UCAs (not
+          server-bound): none.'
+        implementation-status:
+          state: implemented
+        links:
+        - href: ../../config/stpa/core_system.yaml
+          rel: reference
+          text: STPA control structure YAML (source of truth)
+        - href: ../../src/gateway/governance/stpa_validator.py
+          rel: reference
+          text: STPA Python validator
+    - uuid: p7000001-plat-sc7-8000-platform0001
+      control-id: sc-7
+      description: 'Ingress and external egress in the governance-stack namespace
+        are default-deny on GKE Dataplane V2 (Cilium/eBPF) through Kubernetes NetworkPolicy
+        (networking.k8s.io/v1), GKE FQDNNetworkPolicy (networking.gke.io/v1alpha1)
+        and Dataplane V2 NetworkLogging resources reconciled by Terraform in infra/targets/gcp-gke/network_policy.tf
+        and infra/targets/gcp-gke/dataplane_v2_logging.tf. default_deny_ingress and
+        default_deny_external_egress block unpermitted pod-to-pod and external flows,
+        per-workload policies scope Cloud SQL and Memorystore for Valkey /32 PSC endpoints
+        strictly to their declared consumers (excluding the governed advisor from
+        Valkey, POAM-2026-190, POAM-2026-195, verified in Gate W 8956f505), and model_backend_ingress
+        admits TCP 8000 solely from app=gateway while routing in-cluster advisor completions
+        through the gateway /v1/chat/completions proxy (POAM-2026-191, verified in
+        Gate W 8956f505). External HTTPS egress exists only where a workload FQDNNetworkPolicy
+        allows it (the gateway, compliance-bridge, reconciliation-worker, vLLM, ClickHouse
+        tiering and telemetry-stack allowlists); the governed financial advisor has
+        none. Open gaps keep this control partial: FQDNNetworkPolicy enforces at L3/L4
+        on DNS-resolved IPs without L7 HTTP-method filtering and the gateway allowlist''s
+        *.googleapis.com entry also matches Google''s model API (POAM-2026-152).'
+      props:
+      - name: implementation-status
+        value: partial
+      - name: deployment-platform
+        value: gcp-gke
+      - name: evidence-file
+        value: infra/targets/gcp-gke/network_policy.tf, infra/targets/gcp-gke/tests/namespace_segmentation.tftest.hcl,
+          tests/infrastructure/test_gateway_egress_allowlist.py
+      - name: poam-refs
+        value: POAM-2026-152 (SC-7), POAM-2026-190 (SC-7), POAM-2026-191 (SC-7), POAM-2026-195
+          (SC-7/AC-4)
+      responsible-roles:
+      - role-id: system-administrator
+    - uuid: p8000001-plat-sc8-8000-platform0001
+      control-id: sc-8
+      description: 'Pods in the governance-stack namespace are meshed by Linkerd (linkerd.io/inject=enabled)
+        with defaultInboundPolicy=all-authenticated via infra/modules/service_mesh,
+        and a ValidatingAdmissionPolicy (charts/mesh-proxy-required) refuses any pod
+        created there without the Linkerd proxy, including while the fail-open proxy
+        injector is down (POAM-2026-167, verified in Gate W 8956f505). Pod-to-pod
+        traffic is mutual TLS using 24-hour in-memory workload certificates signed
+        through a 48-hour Google Certificate Authority Service intermediate CSR flow,
+        while OPA runs inside the gateway pod over a non-networked Unix domain socket
+        (infra/modules/gateway/main.tf). Per-route Linkerd Server, HTTPRoute and AuthorizationPolicy
+        resources in infra/modules/gateway/mesh-policy/templates/policy.yaml, infra/modules/compliance_bridge/mesh-policy/templates/policy.yaml
+        and infra/targets/gcp-gke/charts/workload-mesh-policy/templates/servers-and-authz.yaml
+        restrict L7 HTTP, :9090 metrics scrape and ClickHouse TCP 9000 callers by
+        ServiceAccount or probe-network policy, backed by src/gateway/server/workload_identity.py
+        on the gateway (POAM-2026-007, POAM-2026-080, POAM-2026-195, verified in Gate
+        W 8956f505). Governance Memorystore for Valkey enforces transit_encryption_mode=SERVER_AUTHENTICATION
+        over Private Service Connect with REDIS_CA_CERT_PATH (infra/modules/memorystore_valkey/main.tf,
+        src/gateway/infrastructure/redis_client.py; POAM-2026-086), and Cloud SQL
+        PostgreSQL enforces ssl_mode=ENCRYPTED_ONLY (infra/modules/cloudsql_postgres/main.tf).
+        Open gaps keep this control partial: the application Memorystore instance
+        (memorystore_app in infra/targets/gcp-gke/main.tf) runs with transit encryption
+        and authentication disabled, and outbound Python HTTP clients use default
+        SSL contexts with a TLS 1.2 floor because create_hardened_client_context in
+        src/gateway/infrastructure/tls_context.py has no production call site (POAM-2026-011).'
+      props:
+      - name: implementation-status
+        value: partial
+      - name: deployment-platform
+        value: gcp-gke
+      - name: evidence-file
+        value: infra/modules/service_mesh/main.tf, infra/modules/gateway/mesh-policy/templates/policy.yaml,
+          infra/modules/compliance_bridge/mesh-policy/templates/policy.yaml, infra/targets/gcp-gke/charts/workload-mesh-policy/templates/servers-and-authz.yaml,
+          infra/modules/memorystore_valkey/main.tf, infra/modules/cloudsql_postgres/main.tf,
+          tests/integration/test_linkerd_mesh_conformance.py, tests/infrastructure/test_mesh_proxy_required_policy.py,
+          tests/test_redis_async_builder.py
+      - name: poam-refs
+        value: POAM-011 (SC-8), POAM-2026-011 (SC-8), POAM-2026-080 (IA-9/SC-8), POAM-2026-086
+          (SC-8), POAM-2026-167 (IA-9/SC-8), POAM-2026-195 (SC-8)
+      responsible-roles:
+      - role-id: system-administrator
+    - uuid: p9000001-plat-sc39-8000-platform001
+      control-id: sc-39
+      description: 'Process isolation on the gcp-gke target rests on Kubernetes controls
+        declared in Terraform. Pod Security Admission labels enforce the restricted
+        profile on governance-stack when enable_pod_security_standards is true (infra/modules/k8s_namespace/main.tf;
+        set in the staging, prod, eu-prod and apac-prod tfvars and off in the dev
+        profiles), and every Terraform workload module sets run_as_non_root, allow_privilege_escalation
+        = false, drops ALL capabilities and uses the RuntimeDefault seccomp profile
+        (for example infra/modules/gateway/main.tf, infra/modules/compliance_bridge/main.tf
+        and infra/modules/governed_advisor/main.tf, which runs the governed advisor
+        in-cluster as a Kubernetes Deployment). Hardware-bound workloads are isolated
+        on dedicated tainted node pools in infra/modules/gcp_gke_cluster/main.tf:
+        vLLM on g2-standard-8 NVIDIA L4 nodes (nvidia.com/gpu=present:NoSchedule)
+        and ClickHouse on local-SSD nodes (workload=clickhouse:NoSchedule). Open gap
+        keeping this control partial: GKE Sandbox (gVisor) is not enabled. enable_gvisor_sandbox
+        sets only the COS_CONTAINERD image type and a node label, the node_config.sandbox_config
+        block that provides the gvisor RuntimeClass is not configured (it needs the
+        google-beta provider), and no Terraform workload sets runtimeClassName, so
+        containers share the node kernel.'
+      props:
+      - name: implementation-status
+        value: partial
+      - name: deployment-platform
+        value: gcp-gke
+      - name: evidence-file
+        value: infra/modules/k8s_namespace/main.tf, infra/modules/gateway/main.tf,
+          infra/modules/compliance_bridge/main.tf, infra/modules/governed_advisor/main.tf,
+          infra/modules/gcp_gke_cluster/main.tf, tests/infrastructure/test_gke_sole_target_6f.py
+      responsible-roles:
+      - role-id: system-administrator
+    - uuid: s3000001-plat-si3-8000-platform0001
+      control-id: si-3
+      description: 'Container supply-chain integrity on the gcp-gke target is enforced
+        at plan and admission time. var.image_digests in infra/targets/gcp-gke/variables.tf
+        rejects tag-only, :latest and empty-digest image references (exercised by
+        infra/targets/gcp-gke/tests/image_digests.tftest.hcl). The Binary Authorization
+        policy in infra/targets/gcp-gke/perimeter.tf requires an attestation from
+        google_binary_authorization_attestor.build_attestor, whose signing key is
+        the Cloud KMS asymmetric key google_kms_crypto_key.binauthz_attestor (infra/targets/gcp-gke/kms_signing.tf),
+        with evaluation_mode REQUIRE_ATTESTATION and enforcement_mode ENFORCED_BLOCK_AND_AUDIT_LOG;
+        images are attested by the build helpers (deployment/docker/cloudbuild.image.yaml,
+        scripts/build_images.sh, scripts/mirror_and_attest_images.sh, scripts/attest_image.sh).
+        CI runs pip-audit and a Trivy filesystem scan (CRITICAL,HIGH) over the repository
+        (.github/workflows/security-scan.yml). Open gaps keep this control partial:
+        attestation does not depend on a vulnerability-scan result, so admission does
+        not block images with CRITICAL/HIGH CVEs; read_only_root_filesystem = true
+        is set only by the gateway OPA sidecar, the non-production inference stub,
+        the reconciliation worker and the Lula audit CronJob (infra/modules/gateway/main.tf,
+        infra/modules/inference_stub/main.tf, infra/modules/reconciliation_worker/main.tf,
+        infra/modules/lula_cron/main.tf), while the main gateway container, compliance-bridge,
+        governed advisor and the remaining workload modules leave the root filesystem
+        writable; and admission enforcement on a deployed cluster is unverified (POAM-2026-083).'
+      props:
+      - name: implementation-status
+        value: partial
+      - name: deployment-platform
+        value: gcp-gke
+      - name: evidence-file
+        value: infra/targets/gcp-gke/perimeter.tf, infra/targets/gcp-gke/kms_signing.tf,
+          infra/targets/gcp-gke/variables.tf, infra/targets/gcp-gke/tests/image_digests.tftest.hcl
+      - name: poam-refs
+        value: POAM-2026-083 (SI-3/SI-7)
+      responsible-roles:
+      - role-id: system-administrator
+  back-matter:
+    resources:
+    - uuid: z9000001-0000-4000-8000-000000000001
+      title: CAGE Component Definition (ISO 42001 AIMS)
+      rlinks:
+      - href: compliance/oscal/component-definition.yaml
+        media-type: application/yaml
+    - uuid: z9000002-0000-4000-8000-000000000002
+      title: CAGE Information Type Registry
+      rlinks:
+      - href: compliance/oscal/information-type-registry.yaml
+        media-type: application/yaml
+    - uuid: z9000003-0000-4000-8000-000000000003
+      title: FIPS 199 Security Categorization
+      rlinks:
+      - href: compliance/categorization/FIPS199_CATEGORIZATION.md
+        media-type: text/markdown
+    - uuid: z9000004-0000-4000-8000-000000000004
+      title: SP 800-53 HIGH Baseline Profile (CAGE-tailored)
+      rlinks:
+      - href: compliance/oscal/sp800053-profile.yaml
+        media-type: application/yaml
+    - uuid: z9000005-0000-4000-8000-000000000005
+      title: GKE/GCP Common Controls Catalog (Inherited)
+      rlinks:
+      - href: compliance/oscal/common-controls-catalog.yaml
+        media-type: application/yaml
+    - uuid: z9000006-0000-4000-8000-000000000006
+      title: CAGE Plan of Action and Milestones (POA&M)
+      rlinks:
+      - href: docs/POAM.md
+        media-type: text/markdown
+    - uuid: z9000007-0000-4000-8000-000000000007
+      title: CAGE Roles and Responsibilities
+      rlinks:
+      - href: docs/README.md
+        media-type: text/markdown
+    - uuid: z9000008-0000-4000-8000-000000000008
+      title: CAGE Decommission Checklist (SP 800-88)
+      rlinks:
+      - href: docs/README.md
+        media-type: text/markdown
+    - uuid: z9000009-0000-4000-8000-000000000009
+      title: Lula AC-3 Validation Manifest
+      rlinks:
+      - href: compliance/lula/lula-validation-ac3.yaml
+        media-type: application/yaml
+    - uuid: z9000010-0000-4000-8000-000000000010
+      title: Lula AU-12 Validation Manifest
+      rlinks:
+      - href: compliance/lula/lula-validation-au12.yaml
+        media-type: application/yaml
+    - uuid: z9000011-0000-4000-8000-000000000011
+      title: Lula CM-6 Validation Manifest
+      rlinks:
+      - href: compliance/lula/lula-validation-cm6.yaml
+        media-type: application/yaml
+    - uuid: z9000012-0000-4000-8000-000000000012
+      title: Lula RA-5 Validation Manifest
+      rlinks:
+      - href: compliance/lula/lula-validation-ra5.yaml
+        media-type: application/yaml
+    - uuid: z9000013-0000-4000-8000-000000000013
+      title: NIST SP 800-53 Rev 5 Catalog
+      rlinks:
+      - href: https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json
+        media-type: application/json
+    - uuid: z9000014-0000-4000-8000-000000000014
+      title: CAGE Continuous Monitoring Strategy (ISCM)
+      rlinks:
+      - href: compliance/continuous-monitoring/ISCM_STRATEGY.md
+        media-type: text/markdown
+    - uuid: z9000015-0000-4000-8000-000000000015
+      title: GitHub Actions Security Scan Workflow
+      rlinks:
+      - href: .github/workflows/security-scan.yml
+        media-type: application/yaml
+    - uuid: z9000016-0000-4000-8000-000000000016
+      title: SSP Outline Reference
+      rlinks:
+      - href: compliance/ssp/SYSTEM_SECURITY_PLAN_OUTLINE.md
+        media-type: text/markdown

@@ -1,0 +1,18 @@
+{
+  "version": "3.0",
+  "domain": "finance",
+  "serial": 2,
+  "generated_at": "2026-11-27T00:01:10.963623+00:00",
+  "issued_at": "2026-11-27T00:01:10.963623+00:00",
+  "expires_at": "2027-11-27T00:01:10.963623+00:00",
+  "system": "CAGE Financial Advisor",
+  "system_version": "1.1.0",
+  "fail_closed_note": "Any action absent from this registry is treated as IRREVERSIBLE_TERMINAL by IrreversibilityClassifier at runtime.",
+  "terminals": {
+    "market_analysis": "READ_ONLY",
+    "check_market_status": "READ_ONLY",
+    "execute_trade": "IRREVERSIBLE_TERMINAL",
+    "check_balance": "READ_ONLY",
+    "execute_trade_bounded": "EXTERNALLY_REVERSIBLE"
+  }
+}

@@ -1,0 +1,104 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# lula-validation-ir6.yaml
+# NIST SP 800-53 Rev 5 — IR-6: Incident Reporting
+#
+# Asserts that the compliance-bridge service is running and ready in the cluster.
+# The compliance-bridge (src/compliance_bridge/) handles incident notification
+# via audit_workflow.py, sla_monitor.py, and notifier.py — in CAGE's reference
+# architecture it publishes critical compliance alerts to GCP Cloud Pub/Sub
+# (PubSubNotifier, verified terminal sink; POAM-2026-230), with optional
+# Slack/Webhook/PagerDuty downstream fan-out, and refuses to start in enforcing
+# postures if ALERT_CHANNEL is unset or set to console/mock.
+#
+# Domain: kubernetes → compliance-bridge Deployment
+# Provider: opa (inline Rego)
+#
+# References:
+#   - src/compliance_bridge/notifier.py — Incident notification dispatcher
+#   - src/compliance_bridge/audit_workflow.py — Compliance audit + alert pipeline
+#   - infra/modules/compliance_bridge/main.tf — compliance-bridge Deployment module
+#   - 00442dec^:docs/governance/ROLES_AND_RESPONSIBILITIES.md — IR-6 ISSO/ISSM responsibilities
+#
+# Namespace: governance-stack (confirmed from live cluster deployment snapshot)
+
+component-definition:
+  uuid: af8c8932-9540-5dda-8799-2696a2adf618
+  metadata:
+    title: CAGE Validation — IR6
+    last-modified: '2026-11-22T21:45:00Z'
+    version: 1.0.1
+    oscal-version: 1.1.2
+    remarks: |-
+      Auto-converted from standalone lula validation format.
+      Region: US_FED. Posture: nist-sp800-53.
+      Notes: NIST SP 800-53 Rev 5 IR-6: Incident Reporting. Namespace: governance-stack (confirmed from live cluster deployment snapshot). Automated verification that the compliance-bridge incident reporting service is live and operational. The compliance-bridge (src/compliance_bridge/) provides:
+        - Verified GCP Cloud Pub/Sub alert publishing (reference-architecture terminal sink) plus optional Slack/Webhook/PagerDuty fan-out via notifier.py, enforced fail-closed at pod startup in enforcing postures (POAM-2026-230)
+        - Compliance audit workflow with observed-delivery critical-failure alerting via audit_workflow.py
+        - The /v1/metrics/* API endpoints consumed by other Lula validations
+      IR-6 requires that security incidents be reported to appropriate organizational officials and external authorities within defined timeframes — the compliance-bridge is the automated first-responder for this requirement. See: compliance/continuous-monitoring/ISCM_STRATEGY.md — IR-6 monitoring cadence. See: docs/operations/JURISDICTION_INVENTORY.md — ISSO/ISSM incident response chain.
+  components:
+  - uuid: cd3eece5-1330-586c-9103-aa82e530c38f
+    type: software
+    title: CAGE Cybernetic Governance Engine
+    description: The Cybernetic AI Governance Engine (CAGE) — AI governance gateway, compliance bridge, and governed financial
+      advisor.
+    control-implementations:
+    - uuid: 92301774-6531-538c-ac3f-5509744b1aa0
+      source: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+      description: 'Control implementation for IR6. Region: US_FED. Posture: nist-sp800-53.'
+      implemented-requirements:
+      - uuid: 3fdd491f-1d9e-523a-a46d-07abfedf72f1
+        control-id: ir6
+        description: Automated lula validation for IR6.
+        links:
+        - href: '#07d356e8-2cf4-5aa3-8523-cd3e868d4367'
+          rel: lula
+  back-matter:
+    resources:
+    - uuid: 07d356e8-2cf4-5aa3-8523-cd3e868d4367
+      title: Lula Validation — IR6
+      rlinks:
+      - href: lula.dev
+      description: |
+        domain:
+          type: kubernetes
+          kubernetes-spec:
+            resources:
+              - name: compliance-bridge-deployment
+                resource-rule:
+                  group: apps
+                  version: v1
+                  resource: deployments
+                  namespaces:
+                    - governance-stack
+        provider:
+          type: opa
+          opa-spec:
+            output:
+              validation: lula.validate
+            rego: |
+              package lula
+
+              import future.keywords.if
+              import future.keywords.in
+
+              # IR-6: Incident Reporting
+              validate if {
+                count(input["compliance-bridge-deployment"]) > 0
+                some deploy in input["compliance-bridge-deployment"]
+                deploy.metadata.name == "compliance-bridge"
+                deploy.status.readyReplicas >= 1
+              }

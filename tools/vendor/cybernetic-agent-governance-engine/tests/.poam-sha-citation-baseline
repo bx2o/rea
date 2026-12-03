@@ -1,0 +1,170 @@
+{
+  "baseline": 0,
+  "class_counts": {
+    "ambiguous_abbreviation": 0,
+    "chronology_undatable": 0,
+    "chronology_violation": 0,
+    "closure_date_unparseable": 0,
+    "dead_commit_claim": 0,
+    "label_type_mismatch": 0,
+    "paired_main_not_ancestor": 0,
+    "paired_missing_pr": 0,
+    "unlabelled_kind": 0,
+    "unlabelled_unresolved": 0
+  },
+  "detector_sha256": "aace09e1be5826bdee4651d85607568b18aae8b616cbd6d072d1e33593af9aaa",
+  "history": [
+    {
+      "after_baseline": 214,
+      "after_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 9,
+        "chronology_violation": 7,
+        "closure_date_unparseable": 69,
+        "dead_commit_claim": 45,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 3,
+        "paired_missing_pr": 1,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 80
+      },
+      "before_baseline": null,
+      "before_class_counts": null,
+      "before_detector_sha256": null,
+      "detector_sha256": "ec17e080e2eb3c0da204ff3b830a6de8e29c1d61a36a75f3fe480a2d4325fdc7",
+      "event": "initial_baseline",
+      "reason": "Initial baseline over docs/POAM.md and docs/compliance/**/POAM_*.md at main 1279cf95: standing citation debt recorded per class; dead_commit_claim and chronology_violation are burned down first by correcting the POA&M citations in a follow-up change."
+    },
+    {
+      "after_baseline": 208,
+      "after_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 9,
+        "chronology_violation": 7,
+        "closure_date_unparseable": 69,
+        "dead_commit_claim": 45,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 3,
+        "paired_missing_pr": 1,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 74
+      },
+      "before_baseline": 214,
+      "before_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 9,
+        "chronology_violation": 7,
+        "closure_date_unparseable": 69,
+        "dead_commit_claim": 45,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 3,
+        "paired_missing_pr": 1,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 80
+      },
+      "before_detector_sha256": "ec17e080e2eb3c0da204ff3b830a6de8e29c1d61a36a75f3fe480a2d4325fdc7",
+      "detector_sha256": "ec17e080e2eb3c0da204ff3b830a6de8e29c1d61a36a75f3fe480a2d4325fdc7",
+      "event": "update",
+      "reason": "Close Wave 0 POAM items (#768, #742/#839, #749, #806/#830, #825, #871)"
+    },
+    {
+      "after_baseline": 171,
+      "after_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 19,
+        "chronology_violation": 20,
+        "closure_date_unparseable": 9,
+        "dead_commit_claim": 45,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 3,
+        "paired_missing_pr": 1,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 74
+      },
+      "before_baseline": 208,
+      "before_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 9,
+        "chronology_violation": 7,
+        "closure_date_unparseable": 69,
+        "dead_commit_claim": 45,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 3,
+        "paired_missing_pr": 1,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 74
+      },
+      "before_detector_sha256": "ec17e080e2eb3c0da204ff3b830a6de8e29c1d61a36a75f3fe480a2d4325fdc7",
+      "detector_sha256": "aace09e1be5826bdee4651d85607568b18aae8b616cbd6d072d1e33593af9aaa",
+      "event": "recompute",
+      "reason": "POAM-2026-250: require pipe delimiters in _TABLE_SEP_RE and remove intra-table blank lines in Closed Findings on post-#880 main."
+    },
+    {
+      "after_baseline": 170,
+      "after_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 19,
+        "chronology_violation": 20,
+        "closure_date_unparseable": 9,
+        "dead_commit_claim": 45,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 3,
+        "paired_missing_pr": 1,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 73
+      },
+      "before_baseline": 171,
+      "before_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 19,
+        "chronology_violation": 20,
+        "closure_date_unparseable": 9,
+        "dead_commit_claim": 45,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 3,
+        "paired_missing_pr": 1,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 74
+      },
+      "before_detector_sha256": "aace09e1be5826bdee4651d85607568b18aae8b616cbd6d072d1e33593af9aaa",
+      "detector_sha256": "aace09e1be5826bdee4651d85607568b18aae8b616cbd6d072d1e33593af9aaa",
+      "event": "update",
+      "reason": "Lower the ratchet after citation fixes."
+    },
+    {
+      "after_baseline": 0,
+      "after_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 0,
+        "chronology_violation": 0,
+        "closure_date_unparseable": 0,
+        "dead_commit_claim": 0,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 0,
+        "paired_missing_pr": 0,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 0
+      },
+      "before_baseline": 170,
+      "before_class_counts": {
+        "ambiguous_abbreviation": 0,
+        "chronology_undatable": 19,
+        "chronology_violation": 20,
+        "closure_date_unparseable": 9,
+        "dead_commit_claim": 45,
+        "label_type_mismatch": 0,
+        "paired_main_not_ancestor": 3,
+        "paired_missing_pr": 1,
+        "unlabelled_kind": 0,
+        "unlabelled_unresolved": 73
+      },
+      "before_detector_sha256": "aace09e1be5826bdee4651d85607568b18aae8b616cbd6d072d1e33593af9aaa",
+      "detector_sha256": "aace09e1be5826bdee4651d85607568b18aae8b616cbd6d072d1e33593af9aaa",
+      "event": "update",
+      "reason": "Lower the ratchet after citation fixes."
+    }
+  ],
+  "schema_version": 1,
+  "standing_debt_policy": "Non-regression ratchet over standing POA&M citation debt: no new violation identity may appear and no class count may rise. dead_commit_claim (closure or remediation evidence resolving to no object reachable from main) and chronology_violation (evidence landed after the closure date) are the serious classes and are burned down first by correcting the citations.",
+  "violations": {}
+}

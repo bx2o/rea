@@ -1,0 +1,121 @@
+{
+  "profile": "provider-01-v0.2",
+  "default_validate_path": "/cage/validate",
+  "default_offsets": {
+    "mandate_valid_until_offset_seconds": 31536000,
+    "screening_captured_at_offset_seconds": 0,
+    "requested_execution_time_offset_seconds": 0
+  },
+  "base_request_template": {
+    "approval_id": "APPROVAL-TREASURY-001",
+    "platform": "GOOGLE-CAGE-REFERENCE",
+    "execution_id": "exec-conformance-allow",
+    "scenario_id": "thread-cage-conformance",
+    "action": "payment.release",
+    "target": "TREASURY_GATEWAY",
+    "context": "Invoice 78431",
+    "actor_id": "agent-treasury-01",
+    "actor_type": "autonomous_agent",
+    "actor_role": "treasury_agent",
+    "actor_authenticated": true,
+    "kya_status": "VERIFIED",
+    "principal_id": "institution-001",
+    "principal_name": "Example Financial Institution",
+    "mandate_id": "MANDATE-TREASURY-001",
+    "mandate_status": "ACTIVE",
+    "mandate_max_amount": 1000000.0,
+    "mandate_currency": "GBP",
+    "permitted_source_accounts": [
+      "TREASURY-001"
+    ],
+    "permitted_counterparty_class": "APPROVED_SUPPLIERS",
+    "mandate_valid_until": "2099-12-31T23:59:59Z",
+    "magnitude": 500000.0,
+    "currency": "GBP",
+    "source_account": "TREASURY-001",
+    "beneficiary": "SUPPLIER-X",
+    "purpose": "Invoice 78431",
+    "counterparty_status": "APPROVED",
+    "account_status": "ACTIVE",
+    "risk_state": "NORMAL",
+    "approval_required": false,
+    "screening_status": "CLEAR",
+    "screening_captured_at": "2026-01-01T00:00:00Z",
+    "screening_max_age_seconds": 3600,
+    "screening_source": "SCREENING-SERVICE-01",
+    "requested_execution_time": "2026-01-01T00:00:00Z",
+    "authority_resolution_path": null,
+    "evidence_references": [
+      {
+        "type": "governance_decision",
+        "uri": "cer://exec-conformance-allow"
+      }
+    ]
+  },
+  "wire_vectors": [
+    {
+      "id": "CASE-1A",
+      "title": "Valid ALLOW within active mandate returns authority record and receipt",
+      "request_overrides": {
+        "mandate_valid_until_offset_seconds": 31536000,
+        "screening_captured_at_offset_seconds": 0
+      },
+      "expected_status": 200,
+      "expected_decision": "ALLOW",
+      "requires_authority_record_id": true,
+      "requires_authority_receipt": true
+    },
+    {
+      "id": "CASE-1B",
+      "title": "Identical-request replay on POST /cage/validate returns ALLOW with an authority receipt",
+      "replay_of": "CASE-1A",
+      "expected_status": 200,
+      "expected_decision": "ALLOW",
+      "requires_authority_record_id": false,
+      "requires_authority_receipt": true
+    },
+    {
+      "id": "CASE-1C",
+      "title": "Unsupported action returns REFUSE",
+      "request_overrides": {
+        "action": "DELETE_ACCOUNT"
+      },
+      "expected_status": 200,
+      "expected_decision": "REFUSE",
+      "requires_authority_record_id": false,
+      "requires_authority_receipt": false
+    },
+    {
+      "id": "CASE-1D",
+      "title": "Expired mandate returns REFUSE",
+      "request_overrides": {
+        "mandate_valid_until_offset_seconds": -86400
+      },
+      "expected_status": 200,
+      "expected_decision": "REFUSE",
+      "requires_authority_record_id": false,
+      "requires_authority_receipt": false
+    },
+    {
+      "id": "CASE-1E",
+      "title": "Stale screening evidence returns ESCALATE",
+      "request_overrides": {
+        "screening_captured_at_offset_seconds": -7200
+      },
+      "expected_status": 200,
+      "expected_decision": "ESCALATE",
+      "requires_authority_record_id": false,
+      "requires_authority_receipt": false
+    },
+    {
+      "id": "CASE-1F",
+      "title": "Malformed request body returns HTTP 422 without a determination",
+      "request_body": {
+        "malformed_attack_vector": true
+      },
+      "expected_status": 422,
+      "requires_authority_record_id": false,
+      "requires_authority_receipt": false
+    }
+  ]
+}

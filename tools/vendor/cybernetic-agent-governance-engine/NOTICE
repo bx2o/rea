@@ -1,0 +1,126 @@
+Cybernetic AI Governance Engine (CAGE)
+Copyright 2026 Google LLC
+Copyright 2026 Cybernetic Agent Governance Engine Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+Third-Party Source Code Adapted or Vendored Into This Repository
+
+---
+
+LalaSkye / no-direct-bind — Copyright (c) LalaSkye contributors. Apache License 2.0.
+  Source: https://github.com/LalaSkye/no-direct-bind/commit/7fe9ff99636798accd5e04136991e1d3d3079417
+  Note: proof/model.py (BFS state-space enumerator) and the NoDirectBind TLA+
+  safety invariant in proof/LangGraphHarness.tla were adapted from NoDirectBind.
+  Modifications: Extended for CAGE 8-tier governance architecture with Gap 1/2/3/4 sub-proofs.
+
+---
+
+Simran Pabla / agent-integrity — Copyright 2026 Simran Pabla. Apache License 2.0.
+  Source: https://github.com/SimranPabla/agent-integrity
+  Location: third_party/agent-integrity/
+  Note: Vendored verification engine and conformance test fixtures used by
+  the Tier-6 / Provider 06 integration (src/integrations/provider_06/).
+
+---
+
+Titusz Pan and Anders Rundgren / jcs — Copyright 2006-2019 WebPKI.org. Apache License 2.0.
+  Source: https://github.com/titusz/jcs
+  Location: src/gateway/governance/vendor/jcs/, packages/cage-client/src/cage_client/_jcs/
+  Note: Vendored RFC 8785 JSON Canonicalization Scheme (JCS) reference implementation
+  used for deterministic hash-chain, routing seal, and client envelope serialization.
+
+---
+
+Envoy Project / envoy — Copyright (c) 2016-2024 Envoy Project Authors. Apache License 2.0.
+  Source: https://github.com/envoyproxy/envoy
+  Location: src/gateway/protos/envoy/
+  Note: Vendored protobuf interface definitions for external authorization (ext_authz)
+  used by CAGE AgentGatewayAdapter.
+
+---
+
+Third-Party Software Used as External Dependencies
+
+The following third-party software is used as a dependency of this project. No source code
+from these packages has been copied into this repository.
+
+---
+
+NVIDIA NeMo Guardrails
+Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
+License: Apache License 2.0
+Source: https://github.com/NVIDIA/NeMo-Guardrails
+
+Note: CAGE authors original Colang (.co) policy files for use with the
+NeMo Guardrails runtime. These files contain no NVIDIA-authored content.
+
+---
+
+LangChain-core
+Copyright (c) 2023 LangChain, Inc.
+License: MIT License
+Source: https://github.com/langchain-ai/langchain
+
+Note: src/gateway/governance/nemo/vllm_client.py subclasses BaseChatModel
+following LangChain's documented extension pattern (API conformance only;
+no LangChain source code is copied).
+
+---
+
+LangGraph
+Copyright (c) 2023 LangChain, Inc.
+License: MIT License
+Source: https://github.com/langchain-ai/langgraph
+
+---
+
+Microsoft Presidio
+Copyright (c) Microsoft Corporation.
+License: MIT License
+Source: https://github.com/microsoft/presidio
+Packages used: presidio-analyzer, presidio-anonymizer
+
+---
+
+LiteLLM
+Copyright (c) 2023 BerriAI
+License: MIT License
+Source: https://github.com/BerriAI/litellm
+
+---
+
+Original CAGE Interoperability Adapters & Trademark Notice
+
+1. Sandbox Supervisor & Out-of-Band Quarantine Wire Contracts:
+   CAGE authors 100% original sandbox policy YAML generators (src/gateway/governance/stpa_compiler.py),
+   downstream execution and quarantine wire adapters (src/integrations/actuator_02/,
+   src/integrations/actuator_03/), and an independent HTTP PolicyProvider plugin
+   (contrib/openshell-provider-cage/). No NVIDIA OpenShell, NVIDIA Sentry, or NVIDIA DOCA
+   source code, header files, protobuf definitions, or binary libraries are copied,
+   linked, or distributed in this repository.
+
+2. Open Cybersecurity Schema Framework (OCSF):
+   CAGE's telemetry ingestor (src/integrations/actuator_02/ocsf_ingestor.py) validates
+   events conforming to the open-source OCSF v1.1.0 schema specification (Apache License 2.0).
+
+3. Trademarks & Non-Affiliation:
+   NVIDIA, OpenShell, NeMo, BlueField, and DOCA are trademarks and/or registered trademarks
+   of NVIDIA Corporation in the U.S. and other countries. CrowdStrike and Falcon are
+   trademarks of CrowdStrike, Inc. Any references to third-party product names in partner
+   documentation are strictly nominative and descriptive of over-the-wire interoperability.
+   CAGE is an independent open-source project and is not affiliated with, sponsored by,
+   or endorsed by NVIDIA Corporation or CrowdStrike, Inc.
+

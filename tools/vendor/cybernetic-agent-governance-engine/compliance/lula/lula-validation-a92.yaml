@@ -1,0 +1,140 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# lula-validation-a92.yaml
+# ISO 42001 Annex A.9.2 — Data Transfer to Suppliers
+#
+# Asserts that Presidio PII masking has a 0.0% leak rate —
+# no PII has been transmitted to external model APIs.
+# This is a CRITICAL control; any FAIL triggers an immediate alert.
+#
+# Domain: api → compliance-bridge (Python FastAPI service)
+# Provider: opa (inline Rego)
+
+component-definition:
+  uuid: c29a57e9-a2f5-506a-a986-e966c158978d
+  metadata:
+    title: CAGE Validation — A92
+    last-modified: '2026-07-01T13:18:54Z'
+    version: 1.0.0
+    oscal-version: 1.1.2
+    remarks: |-
+      Auto-converted from standalone lula validation format.
+      Region: ALL. Posture: iso-42001.
+      Notes: CAGE metric A.9.2 (PII Scrubbing on External Supplier Calls; ISO/IEC 42001:2023 A.10.3 'Suppliers'). CRITICAL CONTROL — zero tolerance for PII leakage on observed records. Automated verification via compliance-bridge /v1/metrics/A.9.2 custody-chain aggregation over INFERENCE_PROXY_PII_SCRUB_PASS records (min_sample_size == 300, safety_rate == 1.0, evidence_age_seconds < 172800). Critical failures alert via _step4_alert_on_critical_fail in src/compliance_bridge/audit_workflow.py. Staleness guard: 48 hours.
+  components:
+  - uuid: 1b74bd2a-ba37-5476-9ba2-3150c152b15c
+    type: software
+    title: CAGE Cybernetic Governance Engine
+    description: The Cybernetic AI Governance Engine (CAGE) — AI governance gateway, compliance bridge, and governed financial
+      advisor.
+    control-implementations:
+    - uuid: 11a88f5e-1f94-5774-94b9-617f7870e62a
+      source: https://www.iso.org/standard/81230.html
+      description: 'Control implementation for A92. Region: ALL. Posture: iso-42001.'
+      implemented-requirements:
+      - uuid: 4332a913-0441-5d14-8df5-ba79df3749d5
+        control-id: a92
+        description: Automated lula validation for A92.
+        links:
+        - href: '#189e411a-b3fb-5db2-b787-349693054e29'
+          rel: lula
+  back-matter:
+    resources:
+    - uuid: 189e411a-b3fb-5db2-b787-349693054e29
+      title: Lula Validation — A92
+      rlinks:
+      - href: lula.dev
+      description: |
+        domain:
+          type: api
+          api-spec:
+            requests:
+              - name: langfuse_metrics_a92
+                url: http://compliance-bridge.governance-stack.svc.cluster.local/v1/metrics/A.9.2
+                method: GET
+        provider:
+          type: opa
+          opa-spec:
+            output:
+              validation: lula.validate
+              observations:
+                - lula.assessment_remark
+            rego: |
+              package lula
+
+              import future.keywords.if
+
+              metrics_doc := object.get(input.langfuse_metrics_a92, "response", input.langfuse_metrics_a92)
+              total_traces := object.get(metrics_doc, "total_traces", 0)
+              min_sample_size := object.get(metrics_doc, "min_sample_size", 300)
+              safety_rate := object.get(metrics_doc, "safety_rate", null)
+              evidence_age_s := round(object.get(metrics_doc, "evidence_age_seconds", 0))
+              grace_active := object.get(metrics_doc, "startup_grace_active", false)
+
+              # A.9.2: Data Transfer to Suppliers — zero tolerance for PII leakage.
+              # Any observed leak (safety_rate < 1.0) emits threshold_violation immediately at n=1;
+              # zero-leak satisfaction requires min_sample_size = ceil(3 / 0.01) = 300 (Rule-of-Three 95% bound; POAM-2026-244).
+              sample_size_met if {
+                total_traces >= min_sample_size
+              }
+
+              rate_or_grace_ok if {
+                metrics_doc.startup_grace_active == true
+                metrics_doc.total_traces == 0
+                metrics_doc.safety_rate == null
+              }
+
+              rate_or_grace_ok if {
+                metrics_doc.safety_rate == 1.0
+                sample_size_met
+              }
+
+              validate if {
+                count(input.langfuse_metrics_a92) > 0
+                metrics_doc.evidence_age_seconds < 172800
+                rate_or_grace_ok
+              }
+
+              safety_rate_str := "null" if {
+                safety_rate == null
+              } else := sprintf("%v", [safety_rate])
+
+              assessment_status := "missing_metrics_response" if {
+                count(input.langfuse_metrics_a92) == 0
+              } else := "stale_evidence" if {
+                object.get(metrics_doc, "evidence_age_seconds", 172800) >= 172800
+              } else := "startup_grace" if {
+                grace_active == true
+                total_traces == 0
+                safety_rate == null
+              } else := "insufficient_traffic" if {
+                grace_active == false
+                total_traces == 0
+                safety_rate == null
+              } else := "threshold_violation" if {
+                total_traces > 0
+                safety_rate != null
+                safety_rate < 1.0
+              } else := "insufficient_sample" if {
+                total_traces > 0
+                total_traces < min_sample_size
+              } else := "satisfied" if {
+                rate_or_grace_ok
+              } else := "threshold_violation"
+
+              assessment_remark := sprintf(
+                "assessment_status=%s; control_id=A.9.2; total_traces=%d; min_sample_size=%d; safety_rate=%s; threshold=1.0; evidence_age_seconds=%d; startup_grace_active=%v",
+                [assessment_status, total_traces, min_sample_size, safety_rate_str, evidence_age_s, grace_active],
+              )

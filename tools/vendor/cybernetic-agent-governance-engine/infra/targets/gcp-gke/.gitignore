@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.backup
+tfplan
+tfplan.*
+*.tfplan
+*.tfplan.json
+
+# Sensitive & per-build rendered files
+*.auto.tfvars
+image_digests.*.tfvars.json
+secrets/
+*.key
+*.pem
+
+# OS
+.DS_Store

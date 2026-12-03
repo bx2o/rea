@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "description": "Reviewed SHA-256 pin of the Provider 06 protected runtime and schema files. A change to any protected byte must update this manifest in the same PR (an explicit re-attestation) and regenerate the conformance artifact. Each re-pin lists the paths that diverge from upstreamBaseCommit and why; the Provider 06 partner is informed of every re-pin.",
+  "upstreamBaseCommit": "364e91b8164584062b434d72ee31719fa75d1a7b",
+  "repins": [
+    {
+      "sequence": 1,
+      "date": "2026-10-06",
+      "paths": [
+        "src/integrations/provider_06/adapter.py",
+        "src/integrations/provider_06/mock_endpoint.py"
+      ],
+      "previousSha256": {
+        "src/integrations/provider_06/adapter.py": "868027e8ef3212c5313b59603d90cb2cf5c21c229c89105e3360c66089367f9c",
+        "src/integrations/provider_06/mock_endpoint.py": "8eda880da72c5bea03b16bcd938abfc00aa29bbf2041ec181ddb6ca4601d9b64"
+      },
+      "reason": "ruff format (no behavior change) for both files; mock_endpoint.py also defines its module logger before the test-key-pair ImportError fallback that logs, fixing a NameError on that path."
+    },
+    {
+      "sequence": 2,
+      "date": "2026-10-11",
+      "paths": [
+        "src/integrations/provider_06/adapter.py"
+      ],
+      "previousSha256": {
+        "src/integrations/provider_06/adapter.py": "e89bbe7cfb39b18c989f14189a0373d299e2caafd5736583e0fdceb75940bc9e"
+      },
+      "reason": "Phase 2 sidecar contract alignment: add POST /v1/verify-release over UDS/HTTP, HMAC-SHA256 request authentication, mandatory FileJWKSClient receipt verification, signed refusal preservation (REVIEW, BLOCKED, RELEASE_REFUSED), non-200 technical failure handling, and exact returned-byte dispatch."
+    },
+    {
+      "sequence": 3,
+      "date": "2026-10-14",
+      "paths": [
+        "src/integrations/provider_06/adapter.py"
+      ],
+      "previousSha256": {
+        "src/integrations/provider_06/adapter.py": "1a77d1f9493b65b485e6d086b49ac5ad39cfee773f80bc5347851e8e71673e01"
+      },
+      "reason": "Enforce strict_v2=True on verify_receipt_digest and verify_receipt_signature in _verify_v1_receipt so POST /v1/verify-release rejects legacy Phase 1 unsigned-body receipt signatures."
+    },
+    {
+      "sequence": 4,
+      "date": "2026-10-15",
+      "paths": [
+        "src/integrations/provider_06/adapter.py"
+      ],
+      "previousSha256": {
+        "src/integrations/provider_06/adapter.py": "d45681d32dedce17dc26951d2b2cf1a81c8a4df9e9107b16c874aad5e88b218f"
+      },
+      "reason": "Rebase the narrow verify-release Content-Type and client/timestamp/signature wire-header corrections onto PR #481 while preserving its strict_v2 receipt digest/signature validation. HMAC framing, public schemas, trust anchors, legacy headers and dispatch behavior are unchanged. This re-attestation does not establish full adapter admission or deployment readiness."
+    },
+    {
+      "sequence": 5,
+      "date": "2026-11-16",
+      "paths": [
+        "src/integrations/provider_06/adapter.py"
+      ],
+      "previousSha256": {
+        "src/integrations/provider_06/adapter.py": "a7377dbdde9afe1f25e21f878ebbd96e6916a3a077b35d50233d6b213d6fca7d"
+      },
+      "reason": "submit_evidence fails closed: a receipt whose signed envelopeDigest is missing or differs from the submitted evidence_hash is refused, and no seal is returned when no out-of-band key manifest is configured (matching /v1/verify-release). Wire contract, schemas and trust anchors are unchanged."
+    },
+    {
+      "sequence": 6,
+      "date": "2026-11-19",
+      "paths": [
+        "src/integrations/provider_06/adapter.py"
+      ],
+      "previousSha256": {
+        "src/integrations/provider_06/adapter.py": "9c73efd19f8955c6da03726926b46cde74b784770011f949e5b007c6735aae7e"
+      },
+      "reason": "Fail closed on missing, malformed, or timezone-naive receipt expiresAt in _verify_receipt (now >= expires_at) and require CAGE_AGENT_INTEGRITY_HMAC_SECRET on /v1/verify-release in enforcing postures. Wire contract, schemas, and sidecar CLI conformance scenarios are unchanged."
+    }
+  ],
+  "protectedFiles": {
+    "src/integrations/provider_06/adapter.py": "3f06e6c70167595050c01b97cf80ddd467ddf92b289d0940b86a474eff97ea4c",
+    "src/integrations/provider_06/mock_endpoint.py": "236e8646b603a79b4a6016a5d963b39cb23b696942a200de33c985384f55283d",
+    "third_party/agent-integrity/schemas/integrity-envelope.schema.json": "ea5e92b16d54403bbfa2a18e27d065442d20033184e24caa589145666a58c328",
+    "third_party/agent-integrity/schemas/integrity-receipt.schema.json": "cf328f2476c1f5b6a47c52c4680fef853a2b4738c655c78e5fed4150c5110379"
+  }
+}

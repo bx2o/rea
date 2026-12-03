@@ -1,0 +1,128 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# lula-validation-sc4.yaml
+# CAGE Internal Config Check Mapped to SC-4 (Stub under POAM-2026-260)
+#
+# Asserts Kubernetes Deployment/ConfigMap configuration only: gateway runs the
+# OPA Unix-socket sidecar with --authorization=basic and ISO 42001 labels and
+# Rego files are present on ConfigMap/opa-policies and ConfigMap/opa-system-authz.
+# Does NOT verify NIST SP 800-53 SC-4 (Information in Shared System Resources),
+# Valkey governance vs memorystore_app separation, or zero cross-session residue;
+# genuine SC-4 shared-resource isolation verification is tracked in POAM-2026-265.
+#
+# References:
+#   - infra/modules/opa_policy/main.tf — ISO 42001-labelled OPA ConfigMaps
+#   - infra/modules/gateway/main.tf — Gateway UDS OPA sidecar
+#   - src/cage_finance/opa/trade_governance.rego — Fiscal/RBAC Rego rules
+#   - infra/targets/gcp-gke/main.tf — Separate memorystore_governance & memorystore_app
+
+component-definition:
+  uuid: c69e1b4c-8d52-5a8b-8e3b-9736eb9fbe23
+  metadata:
+    title: CAGE Validation — SC4
+    last-modified: '2026-11-29T00:00:00Z'
+    version: 1.2.0
+    oscal-version: 1.1.2
+    remarks: |-
+      Region: US_FED. Posture: nist-sp800-53.
+      Notes: Configuration-only OPA sidecar/ConfigMap presence check (Rated Stub in compliance/lula/README.md under POAM-2026-260; does NOT evidence NIST SP 800-53 SC-4 Information in Shared System Resources). Checks Deployment/gateway OPA UDS sidecar args and opa-policies/opa-system-authz ConfigMap presence in governance-stack; live Valkey cross-session isolation and shared-resource residual-information verification remain tracked in POAM-2026-265. See: infra/modules/opa_policy/main.tf. See: src/cage_finance/opa/trade_governance.rego.
+  components:
+  - uuid: 3c6ec14f-85af-5735-8a1b-dacc49e1abdc
+    type: software
+    title: CAGE Cybernetic Governance Engine
+    description: The Cybernetic AI Governance Engine (CAGE) — AI governance gateway, compliance bridge, and governed financial
+      advisor.
+    control-implementations:
+    - uuid: 71af40e7-a7a8-570a-a320-3c4154bea03a
+      source: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+      description: 'Control implementation for SC4. Region: US_FED. Posture: nist-sp800-53.'
+      implemented-requirements:
+      - uuid: 57b3f09d-e367-5c5c-9876-82f5d837d78b
+        control-id: sc4
+        description: Automated lula validation for SC4.
+        links:
+        - href: '#9b6f9b2e-f19d-54a8-bd5f-47f1fbed0a22'
+          rel: lula
+  back-matter:
+    resources:
+    - uuid: 9b6f9b2e-f19d-54a8-bd5f-47f1fbed0a22
+      title: Lula Validation — SC4
+      rlinks:
+      - href: lula.dev
+      description: |
+        domain:
+          type: kubernetes
+          kubernetes-spec:
+            resources:
+              - name: gateway-deployment
+                resource-rule:
+                  group: apps
+                  version: v1
+                  resource: deployments
+                  namespaces:
+                    - governance-stack
+              - name: opa-configmaps
+                resource-rule:
+                  group: ""
+                  version: v1
+                  resource: configmaps
+                  namespaces:
+                    - governance-stack
+        provider:
+          type: opa
+          opa-spec:
+            output:
+              validation: lula.validate
+            rego: |
+              package lula
+
+              import future.keywords.if
+              import future.keywords.in
+
+              # SC-4: Information in Shared Resources — Session Isolation & Fiscal Limits via OPA UDS Sidecar
+              gateway_opa_sidecar_ready if {
+                some deploy in input["gateway-deployment"]
+                deploy.metadata.name == "gateway"
+                deploy.status.readyReplicas >= 1
+                some opa in object.get(deploy.spec.template.spec, "initContainers", [])
+                opa.name == "opa"
+                opa.restartPolicy == "Always"
+                "--addr=unix:///var/run/opa/opa.sock" in opa.args
+                "--authorization=basic" in opa.args
+              }
+
+              session_isolation_policy_loaded if {
+                some cm in input["opa-configmaps"]
+                cm.metadata.name == "opa-policies"
+                cm.metadata.labels["compliance.iso42001/enabled"] == "true"
+                some policy_name, policy_rego in cm.data
+                endswith(policy_name, ".rego")
+                policy_rego != ""
+              }
+
+              system_authz_immutable if {
+                some cm in input["opa-configmaps"]
+                cm.metadata.name == "opa-system-authz"
+                cm.metadata.labels["compliance.iso42001/enabled"] == "true"
+                contains(cm.data["system_authz.rego"], "package system.authz")
+              }
+
+              validate if {
+                count(input["gateway-deployment"]) > 0
+                count(input["opa-configmaps"]) > 0
+                gateway_opa_sidecar_ready
+                session_isolation_policy_loaded
+                system_authz_immutable
+              }

@@ -1,0 +1,396 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""
+GatewayClient — async HTTP client for the governed inference gateway.
+
+Governance previews (``POST /governance/validate-action``) and committing tool
+executions (``POST /tools/execute``) go through the installed ``cage-client``
+wheel via :meth:`GatewayClient.sdk_client`. ``CageClient`` resolves the
+gateway's signing key out of band by ``kid`` from
+``GET /governance/.well-known/jwks.json`` and verifies each envelope or commit
+outcome's signature, freshness, and subject binding before routing.
+
+Uses a lazy singleton pattern so the underlying httpx.AsyncClient is
+created only on the first call, not at import time.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+import random
+from collections.abc import Awaitable, Callable, Mapping
+from typing import Any
+
+import httpx
+from cage_client import CageClient
+from opentelemetry.propagate import inject as otel_inject
+
+from src.gateway.governance.seams.state_commitment import (
+    StateCommitmentError,
+    StateCommitmentLinkage,
+    StateCommitmentReceipt,
+)
+from src.governed_financial_advisor.graph.annotations import side_effect_node
+from src.governed_financial_advisor.models.principal import principal_header_value
+
+logger = logging.getLogger("infrastructure.gateway_client")
+
+_GATEWAY_URL_DEFAULT = "http://localhost:8080"
+_MAX_RETRY_ATTEMPTS = 3
+_RETRY_BASE_SECONDS = 0.2
+_RETRY_CAP_SECONDS = 2.0
+
+#: Canonical advisory decisions returned by ``POST /governance/policy-precheck``.
+_POLICY_PRECHECK_DECISIONS = frozenset({"ALLOW", "DENY", "MANUAL_REVIEW"})
+
+
+def _retry_delay_seconds(response: httpx.Response, attempt: int) -> float:
+    """Compute bounded full-jitter backoff delay, honoring Retry-After when present."""
+    cap = float(
+        os.environ.get("CAGE_GATEWAY_RETRY_CAP_SECONDS", str(_RETRY_CAP_SECONDS))
+    )
+    base = float(
+        os.environ.get("CAGE_GATEWAY_RETRY_BASE_SECONDS", str(_RETRY_BASE_SECONDS))
+    )
+    jitter_delay = random.uniform(0.0, min(cap, base * (2**attempt)))  # nosec B311  # non-cryptographic retry backoff jitter
+    raw_retry_after = response.headers.get("Retry-After")
+    if raw_retry_after:
+        try:
+            parsed = float(raw_retry_after)
+            if parsed > 0:
+                return min(cap, max(parsed, jitter_delay))
+        except ValueError:
+            pass
+    return jitter_delay
+
+
+async def _post_with_retries(
+    send_fn: Callable[[], Awaitable[httpx.Response]],
+    *,
+    retry_statuses: frozenset[int],
+    max_attempts: int = _MAX_RETRY_ATTEMPTS,
+) -> httpx.Response:
+    """Execute ``send_fn`` up to ``max_attempts`` times on transient HTTP status codes."""
+    response = await send_fn()
+    for attempt in range(max_attempts - 1):
+        if response.status_code not in retry_statuses:
+            return response
+        delay = _retry_delay_seconds(response, attempt)
+        logger.warning(
+            "Gateway returned HTTP %d (attempt %d/%d); retrying in %.3fs",
+            response.status_code,
+            attempt + 1,
+            max_attempts,
+            delay,
+        )
+        await asyncio.sleep(delay)
+        response = await send_fn()
+    return response
+
+
+class _GatewayHttpTransport(httpx.AsyncBaseTransport):
+    """Forward ``CageClient`` requests through ``GatewayClient._http`` with advisor headers.
+
+    Each request executes once with no HTTP 429 or 503 retry loop so rate-limit
+    and availability responses surface directly through ``CageClient`` as
+    ``GovernanceDecision.UNAVAILABLE`` / ``GatewayUnavailableError``.
+    """
+
+    def __init__(self, owner: GatewayClient, http: httpx.AsyncClient) -> None:
+        self._owner = owner
+        self._http = http
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        headers = {
+            name.lower(): value
+            for name, value in request.headers.items()
+            if name.lower() not in {"host", "content-length"}
+        }
+        for name, value in self._owner._build_headers().items():
+            headers[name.lower()] = value
+        path = request.url.raw_path.decode("ascii")
+        ext_timeout = request.extensions.get("timeout")
+        timeout = (
+            float(ext_timeout["read"])
+            if isinstance(ext_timeout, Mapping)
+            and isinstance(ext_timeout.get("read"), (int, float))
+            else 60.0
+        )
+        if request.method == "POST":
+            return await self._http.post(
+                path, content=request.content, headers=headers, timeout=timeout
+            )
+        return await self._http.request(
+            request.method, path, headers=headers, timeout=timeout
+        )
+
+
+class GatewayClient:
+    """Singleton async HTTP client that calls the governance gateway."""
+
+    _instance: GatewayClient | None = None
+    #: The SDK client and the advisor ``httpx`` client it sends through.
+    _sdk: CageClient | None
+    _sdk_http: httpx.AsyncClient | None
+
+    def __new__(cls) -> GatewayClient:
+        if cls._instance is None:
+            instance = super().__new__(cls)
+            instance._http: httpx.AsyncClient | None = None  # type: ignore[misc, has-type]  # non-self attribute assignment in __new__; type annotation on non-self attr
+            instance._base_url: str = os.environ.get(  # type: ignore[misc, has-type, attr-defined]  # non-self attribute + has-type false positive
+                "GATEWAY_URL", _GATEWAY_URL_DEFAULT
+            )
+            instance._sdk = None
+            instance._sdk_http = None
+            cls._instance = instance
+        return cls._instance
+
+    async def _ensure_client(self) -> httpx.AsyncClient:
+        """Lazily create the underlying AsyncClient."""
+        if self._http is None or self._http.is_closed:  # type: ignore[has-type]  # _http type is determined by __new__; mypy cannot track non-self attribute types
+            self._http = httpx.AsyncClient(
+                base_url=self._base_url,  # type: ignore[attr-defined]
+                timeout=60.0,
+            )
+        return self._http
+
+    async def _ensure_sdk(self, http: httpx.AsyncClient, timeout: float) -> CageClient:
+        """Return the ``CageClient`` that sends through ``http``.
+
+        Rebuilt when ``http`` changes, so its JWKS cache never outlives the
+        connection it was fetched over.
+        """
+        if self._sdk is not None and self._sdk_http is http:
+            return self._sdk
+        if self._sdk is not None:
+            await self._sdk.aclose()
+        base = httpx.URL(self._base_url)  # type: ignore[attr-defined]
+        sdk = CageClient(
+            gateway_url=f"{base.scheme}://{base.netloc.decode('ascii')}",
+            timeout_s=timeout,
+            http_transport=_GatewayHttpTransport(self, http),
+        )
+        self._sdk = sdk
+        self._sdk_http = http
+        return sdk
+
+    async def sdk_client(self, timeout: float = 60.0) -> CageClient:
+        """Return the singleton's :class:`CageClient` bound to its active HTTP transport."""
+        return await self._ensure_sdk(await self._ensure_client(), timeout)
+
+    def _build_headers(self) -> dict[str, str]:
+        """Construct outbound request headers with W3C trace context and x-cage-principal.
+
+        ``x-cage-principal`` carries the end-user principal, sanitized once by
+        :func:`principal_header_value`. ``x-cage-principal-verified`` records
+        whether the advisor verified the principal against an out-of-band OIDC
+        trust anchor (``"true"``) or accepted a caller assertion in a
+        permissive posture (``"false"``).
+        """
+        from src.governed_financial_advisor.utils.context import (
+            principal_verified_context,
+            user_context,
+        )
+
+        headers: dict[str, str] = {"Content-Type": "application/json"}
+        otel_inject(headers)
+        principal = principal_header_value(user_context.get())
+        verified = principal_verified_context.get()
+        if principal:
+            headers["x-cage-principal"] = principal
+            headers["x-cage-principal-verified"] = "true" if verified else "false"
+        return headers
+
+    @side_effect_node(kind="api_call", external_system="gateway_api")
+    async def chat(
+        self,
+        message: str,
+        model: str = "default",
+        **extra: Any,
+    ) -> str:
+        """Send a chat message to the gateway and return the response text.
+
+        Args:
+            message: The user message to send.
+            model:   The model identifier to request.
+            **extra: Additional JSON fields forwarded in the request body.
+
+        Returns:
+            The assistant response as a plain string.
+
+        Raises:
+            httpx.HTTPStatusError: on 4xx / 5xx responses.
+        """
+        client = await self._ensure_client()
+        payload = {
+            "model": model,
+            "messages": [{"role": "user", "content": message}],
+            **extra,
+        }
+        response = await client.post(
+            "/v1/chat/completions",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        response.raise_for_status()
+        data = response.json()
+        choices = data.get("choices", [])
+        if choices:
+            return choices[0].get("message", {}).get("content", "")
+        return data.get("response", "")
+
+    async def get_policy_version(self, timeout: float = 10.0) -> str:
+        """Queries the Hybrid Gateway's discovery engine for the valid active baseline signature."""
+        client = await self._ensure_client()
+        response = await client.get(
+            "/governance/policy-version",
+            headers=self._build_headers(),
+            timeout=timeout,
+        )
+        response.raise_for_status()
+        return response.json()["active_hash"]
+
+    @side_effect_node(kind="api_call", external_system="gateway_api")
+    async def evaluate_policy_dry_run(
+        self,
+        action: str,
+        params: Mapping[str, Any] | None = None,
+        timeout: float = 5.0,
+    ) -> str:
+        """Run a side-effect-free OPA policy pre-check via the gateway (D-195-3).
+
+        Calls ``POST /governance/policy-precheck`` so the advisor never holds
+        ``OPA_URL`` or opens a direct network connection to OPA; the gateway
+        binds server-authoritative inputs, evaluates the active domain's Rego
+        policy over its in-pod Unix socket, and returns an unsigned advisory
+        decision (``ALLOW``, ``DENY``, or ``MANUAL_REVIEW``). Any transport,
+        HTTP, or schema failure fails closed to ``"DENY"``.
+        """
+        clean_action = action.strip() if isinstance(action, str) else ""
+        if not clean_action:
+            return "DENY"
+        clean_params = (
+            {k: v for k, v in params.items() if k != "action"}
+            if isinstance(params, Mapping)
+            else {}
+        )
+        try:
+            client = await self._ensure_client()
+            headers = self._build_headers()
+            payload = {"action": clean_action, "params": clean_params}
+
+            async def _post() -> httpx.Response:
+                return await client.post(
+                    "/governance/policy-precheck",
+                    json=payload,
+                    headers=headers,
+                    timeout=timeout,
+                )
+
+            response = await _post_with_retries(
+                _post, retry_statuses=frozenset({429, 503})
+            )
+            response.raise_for_status()
+            body = response.json()
+            if not isinstance(body, dict) or body.get("dry_run") is not True:
+                logger.warning(
+                    "policy-precheck returned malformed body for action=%s: %r",
+                    clean_action,
+                    body,
+                )
+                return "DENY"
+            decision = body.get("decision")
+            if isinstance(decision, str):
+                normalized = decision.strip().upper()
+                if normalized in _POLICY_PRECHECK_DECISIONS:
+                    return normalized
+            logger.warning(
+                "policy-precheck returned unknown decision for action=%s: %r",
+                clean_action,
+                decision,
+            )
+            return "DENY"
+        except Exception as exc:
+            logger.error(
+                "Gateway policy-precheck failed for action=%s; failing closed: %s",
+                clean_action,
+                exc,
+            )
+            return "DENY"
+
+    @side_effect_node(kind="api_call", external_system="gateway_api")
+    async def commit_state(
+        self,
+        snapshot: Mapping[str, Any],
+        *,
+        linkage: StateCommitmentLinkage,
+        timeout: float = 10.0,
+    ) -> StateCommitmentReceipt:
+        """Commit a state snapshot via ``POST /governance/state-commitments``.
+
+        Implements :class:`~src.gateway.governance.seams.state_commitment.StateCommitter`.
+        The gateway sanitizes, canonicalizes and hashes the snapshot and
+        appends the sanitized preimage to its evidence chain; the advisor keeps
+        no copy and holds no storage identity. The caller is authenticated by
+        its Linkerd mTLS workload identity, injected by the mesh proxy.
+
+        Args:
+            snapshot: JSON-native agent-state snapshot.
+            linkage: The attestation step the snapshot belongs to.
+            timeout: HTTP timeout in seconds.
+
+        Returns:
+            The validated gateway receipt (``stateHash`` + evidence linkage).
+
+        Raises:
+            StateCommitmentError: On any transport error, non-200 response, or
+                malformed receipt. The caller must not emit the step.
+        """
+        client = await self._ensure_client()
+        headers = self._build_headers()
+        try:
+            response = await client.post(
+                "/governance/state-commitments",
+                json={"snapshot": dict(snapshot), "linkage": linkage.to_dict()},
+                headers=headers,
+                timeout=timeout,
+            )
+        except httpx.HTTPError as exc:
+            raise StateCommitmentError(
+                f"state commitment transport error: {exc}"
+            ) from exc
+        if response.status_code != 200:
+            raise StateCommitmentError(
+                f"gateway refused state commitment: HTTP {response.status_code}"
+            )
+        try:
+            body = response.json()
+        except ValueError as exc:
+            raise StateCommitmentError("gateway returned a non-JSON receipt") from exc
+        if not isinstance(body, dict):
+            raise StateCommitmentError("gateway returned a non-object receipt")
+        return StateCommitmentReceipt.from_dict(body)
+
+    async def close(self) -> None:
+        """Close the underlying HTTP client and release resources."""
+        if self._sdk is not None:
+            await self._sdk.aclose()
+            self._sdk = None
+            self._sdk_http = None
+        if self._http and not self._http.is_closed:
+            await self._http.aclose()
+            logger.info("GatewayClient: HTTP client closed")

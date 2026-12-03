@@ -1,0 +1,158 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# lula-validation-au12.yaml
+# NIST SP 800-53 Rev 5 — AU-12: Audit Record Generation & AU-12(1) Time-Correlated Trail
+#
+# Validates deployment readiness and configuration for governance audit generation:
+#   1. Gateway deployment is ready with EVIDENCE_STREAM_ENABLED="true" and
+#      EVIDENCE_CHAIN_BLOCKING="true".
+#   2. Compliance-bridge deployment is ready with EVIDENCE_COLD_STORE in {"gcs", "s3"},
+#      non-empty EVIDENCE_COLD_STORE_BUCKET, EVIDENCE_STREAM_ENABLED="true", and
+#      OSCAL_REQUIRE_VERIFIED_CUSTODY="true".
+#   (Live /v1/evidence/verify WORM custody read-back proof is tracked in POAM-2026-084.)
+#
+# Operational LLM trace telemetry is intentionally excluded (R-2, F-84).
+#
+# Domain: kubernetes → Gateway Deployment + Compliance Bridge Deployment
+# Provider: opa (inline Rego)
+#
+# References:
+#   - infra/modules/gateway/main.tf — EVIDENCE_STREAM_ENABLED + EVIDENCE_CHAIN_BLOCKING
+#   - infra/modules/compliance_bridge/main.tf — EVIDENCE_COLD_STORE + OSCAL_REQUIRE_VERIFIED_CUSTODY
+#   - src/gateway/governance/evidence/stream.py — Redis Stream hash-chain commit
+#   - src/gateway/governance/evidence/cold_store.py — KMS-signed batch WORM export
+#   - docs/POAM.md — POAM-2026-084 (live /v1/evidence/verify WORM custody proof)
+
+component-definition:
+  uuid: cf25a83a-cdbb-5eb4-a4dd-8a3812a4a76e
+  metadata:
+    title: CAGE Validation — AU12 (Blocking Evidence & Custody Config Readiness)
+    last-modified: '2026-11-30T00:00:00Z'
+    version: 3.1.0
+    oscal-version: 1.1.2
+    remarks: |
+      Region: US_FED. Posture: nist-sp800-53.
+
+      Notes: NIST SP 800-53 Rev 5 AU-12 (Audit Record Generation) and AU-12(1)
+      (System-Wide/Time-Correlated Audit Trail). Validates Deployment readiness and
+      configuration: gateway enforces EVIDENCE_STREAM_ENABLED=true and
+      EVIDENCE_CHAIN_BLOCKING=true, and compliance-bridge enforces
+      EVIDENCE_COLD_STORE in {"gcs", "s3"}, non-empty EVIDENCE_COLD_STORE_BUCKET,
+      EVIDENCE_STREAM_ENABLED=true, and OSCAL_REQUIRE_VERIFIED_CUSTODY=true.
+      Live /v1/evidence/verify WORM custody read-back proof is tracked separately in POAM-2026-084.
+      Operational trace telemetry is excluded per R-2 / F-84.
+  components:
+  - uuid: ce18ebc3-50f2-550a-9fbc-503d5114c06f
+    type: software
+    title: CAGE Cybernetic Governance Engine
+    description: |
+      The Cybernetic AI Governance Engine (CAGE) — AI governance gateway and
+      compliance bridge deployment configuration for hash-chained evidence generation.
+    control-implementations:
+    - uuid: 257ab77e-1020-5595-a07b-a8ae59511c0d
+      source: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+      description: |
+        Control implementation for AU-12 and AU-12(1).
+        Region: US_FED. Posture: nist-sp800-53.
+      implemented-requirements:
+      - uuid: 4405db85-a4ec-513f-bc34-161e9935bf04
+        control-id: au-12
+        description: |
+          Automated lula validation for AU-12. Verifies gateway blocking evidence
+          stream config and compliance-bridge durable cold-store custody config.
+        links:
+        - href: '#7a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d'
+          rel: lula
+          text: Blocking evidence chain and cold-store config readiness validation
+      - uuid: 8b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e
+        control-id: au-12.1
+        description: |
+          AU-12(1) System-Wide/Time-Correlated Audit Trail enhancement.
+          Hash-linked RFC 8785 JCS evidence records in src/gateway/governance/evidence/stream.py
+          bind timestamp_utc, request_id, previous_hash, decision, and enforcement_tier.
+        links:
+        - href: '#7a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d'
+          rel: lula
+          text: Hash-linked evidence config readiness validation
+  back-matter:
+    resources:
+    - uuid: 7a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d
+      title: Lula Validation — AU-12 Blocking Evidence & Cold-Store Config Readiness
+      rlinks:
+      - href: lula.dev
+      description: |
+        domain:
+          type: kubernetes
+          kubernetes-spec:
+            resources:
+              - name: cage-deployments
+                resource-rule:
+                  group: apps
+                  version: v1
+                  resource: deployments
+                  namespaces:
+                    - governance-stack
+        provider:
+          type: opa
+          opa-spec:
+            output:
+              validation: lula.validate
+            rego: |
+              package lula
+
+              import future.keywords.if
+              import future.keywords.in
+
+              env_equals(container, key, expected) if {
+                some env in container.env
+                env.name == key
+                env.value == expected
+              }
+
+              env_non_empty(container, key) if {
+                some env in container.env
+                env.name == key
+                env.value != ""
+              }
+
+              gateway_blocking_evidence_ready if {
+                some deploy in input["cage-deployments"]
+                deploy.metadata.name == "gateway"
+                deploy.status.readyReplicas >= 1
+                some container in deploy.spec.template.spec.containers
+                container.name == "gateway"
+                env_equals(container, "EVIDENCE_STREAM_ENABLED", "true")
+                env_equals(container, "EVIDENCE_CHAIN_BLOCKING", "true")
+              }
+
+              bridge_cold_store_ready if {
+                some deploy in input["cage-deployments"]
+                deploy.metadata.name == "compliance-bridge"
+                deploy.status.readyReplicas >= 1
+                some container in deploy.spec.template.spec.containers
+                some env in container.env
+                env.name == "EVIDENCE_COLD_STORE"
+                env.value in {"gcs", "s3"}
+                env_non_empty(container, "EVIDENCE_COLD_STORE_BUCKET")
+                env_equals(container, "EVIDENCE_STREAM_ENABLED", "true")
+                env_equals(container, "OSCAL_REQUIRE_VERIFIED_CUSTODY", "true")
+              }
+
+              validate if {
+                count(input["cage-deployments"]) > 0
+                gateway_blocking_evidence_ready
+                bridge_cold_store_ready
+              }
+
