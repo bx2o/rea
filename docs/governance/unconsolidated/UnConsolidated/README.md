@@ -227,9 +227,19 @@ Un-consolidation is a deterministic projection of its sources, so it is regenera
 | `uc-03-registry/master-registry-unconsolidated.md` | Registry schema + aggregate distribution + v5.0 roster reconciliation | `.stremiium/registry/master-registry.json`, `registry/schema/`; v5.0 §2 |
 | `uc-04-execution/execution-model-unconsolidated.md` | T0–T80 prompt ledger + status vocabulary + v5.0 Two-Phase engine & T1.0–T8.0 program index | `.stremiium/execution/EXECUTION_STATUS.md`, `t0-t80-ledger.json`; v5.0 §5, §6, §16, appendix |
 | `uc-05-evidence/evidence-protocol-unconsolidated.md` | Four-bucket evidence protocol + ledger JSON schema + REA pipeline & audit-trace template | `task/PROGRAM_BRIEF.md` §5–6; v5.0 §3, §15 |
+| `uc-06-session-os/README.md` | Index + load order for the session operating system | `.stremiium/` (all) |
+| `uc-06-session-os/00-identity-and-mandate.md` | SC-MASTER-001 identity, mandate, 15 responsibilities, KPIs, orchestration subagents | `.stremiium/agents/sparkling-curious.agent.md` §0–§2 |
+| `uc-06-session-os/01-modes-and-gates.md` | Ask/Plan/Code semantics, artefact ownership, mode gates, complexity scoring, human-authorisation gates, model routing, loop bounds | `governance/rules/github-copilot-workspace.md`; `workflows/sparkling-curious-workflows.md`; `config/agents/*.json` |
+| `uc-06-session-os/02-authority-escalation-conflict.md` | 5 authority tiers, veto surfaces, escalation ladder + SLAs, arbitration protocol, red-team discipline, crisis taxonomy, exit procedures | `governance/rules/agent-authority-framework.md`; `council-governance-framework.md`; `inter-agent-workflows/*`; `org-governance/*` |
+| `uc-06-session-os/03-council-roster.md` | The 16 councils — mandate, authority type, veto, SLA, KPIs, dependencies, departments; primary-council routing guide; count/drift register | `config/councils/*`; `config/council-department-mapping.json`; `registry/master-registry.json` |
+| `uc-06-session-os/04-staff-line-and-archetypes.md` | 16 CRD coordinators + interception gates, executive node, 4 meta-councils, 10 archetypes + The Librarian, 56 SUB agents, registry model, ID/lifecycle law, permission model, registry defects | `agents/coordinators/*`; `agents/meta-councils/*`; `agents/executive/*`; `config/subagents/`; `registry/master-registry.json`; `config/agents/*.json` |
+| `uc-06-session-os/05-skills-and-workflows.md` | 319-skill library + clusters + Tier-A load-bearing set, 4 algorithms, 10 SC workflows, 3 inter-agent systems, 18 decision frameworks, 20 playbooks, 2 canonical DAGs, 53 CI/CD workflows, captain prompt standard | `skills/`; `workflows/**`; `templates/council-captain-standard.md` |
+| `uc-06-session-os/06-policies-and-evidence.md` | Security baseline, secrets management, SA regulatory gates, security posture, incident response, git safety, 13 control-plane policies, SESS state model, canonical state surfaces, evidence protocol + ledger schema + strategic filter | `policies/**`; `config/agents/*.json`; `governance/state-architecture.md`; `uc-04-execution/`; `uc-05-evidence/` |
+| `uc-06-session-os/07-session-binding-rules.md` | **The operative clause set** — operating loop, delegation discipline, evidence discipline, hard gates, record discipline, communication discipline, session tool-surface mapping, 17-entry contradiction register, standing checklist | atoms 00–06 of this folder |
+| `uc-06-session-os/08-session-system-prompt.md` | The whole session operating system as one load-ready instruction document | atoms 00–07 of this folder |
 
-**Index integrity note.** This folder contains **10 files** (the nine content documents
-enumerated above plus the `uc-01-organisation/README.md` tier index).
+**Index integrity note.** This folder contains **19 files** (the nine content documents
+enumerated above, the `uc-01-organisation/README.md` tier index, and the nine `uc-06-session-os/` documents).
 
 ---
 
@@ -238,6 +248,7 @@ enumerated above plus the `uc-01-organisation/README.md` tier index).
 ```
 README.md  →  uc-00-master-orchestrator  →  uc-01-organisation (tier 1 → 2 → 3)
            →  uc-02-coordinators  →  uc-03-registry  →  uc-04-execution  →  uc-05-evidence
+           →  uc-06-session-os (00 → 08)
 ```
 
 - **New to the system?** Read `00-` then `01-`.
@@ -245,3 +256,4 @@ README.md  →  uc-00-master-orchestrator  →  uc-01-organisation (tier 1 → 2
 - **Maintaining a prompt?** Read `02-` then `03-`.
 - **Auditing a claim?** Read `05-` first.
 - **Tracking a task?** Read `04-`.
+- **Operating a session under the whole OS?** Read `uc-06-session-os/` — `08-` is the single load-ready prompt; `07-` is the clause set to execute against.
