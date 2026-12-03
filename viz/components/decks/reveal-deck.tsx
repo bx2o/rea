@@ -269,6 +269,8 @@ export function RevealDeck({ file, title, deckId, onClose }: RevealDeckProps) {
   const onCloseRef = useRef(onClose);
 
   const helpId = deckId ? `deck-help-${deckId}` : "deck-help";
+  /** Two-digit deck key drives the four layered scene treatments in globals.css. */
+  const deckKey = /^deck-(\d+)/.exec(deckId ?? "")?.[1] ?? "01";
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -540,6 +542,7 @@ export function RevealDeck({ file, title, deckId, onClose }: RevealDeckProps) {
       ref={overlayRef}
       id={deckId ? `deck-overlay-${deckId}` : undefined}
       className={`stunning-deck deck-player fixed inset-0 z-50 flex flex-col overflow-hidden ${motionStill ? "stunning-still" : ""}`}
+      data-deck={deckKey}
       style={{
         background:
           "radial-gradient(120% 85% at 50% -10%, hsl(var(--primary) / 0.18), transparent 55%), radial-gradient(85% 65% at 100% 105%, hsl(var(--st-gold-500) / 0.10), transparent 62%), hsl(var(--background))",
@@ -549,6 +552,31 @@ export function RevealDeck({ file, title, deckId, onClose }: RevealDeckProps) {
       aria-label={`Learning deck: ${title}`}
       onKeyDown={handleKeyDown}
     >
+      {/*
+       * Scene primitives (CORE-01): one feTurbulence grain filter consumed by
+       * the CSS pseudo-element on every slide, plus the deck-01 blueprint
+       * pattern. Both are decorative and aria-hidden; the slide SVG charts
+       * carry their own role/aria-label/title/desc.
+       */}
+      <svg
+        aria-hidden="true"
+        className="stunning-scene-defs"
+        width="0"
+        height="0"
+        focusable="false"
+      >
+        <defs>
+          <filter id="stunning-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <pattern id="stunning-blueprint" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" style={{ stroke: "hsl(var(--border) / 0.4)" }} strokeWidth="1" />
+            <circle cx="0" cy="0" r="1" style={{ fill: "hsl(var(--zone-docs) / 0.35)" }} />
+          </pattern>
+        </defs>
+      </svg>
+
       {/* Deck chrome — visible controls are real buttons (VIZ-014 §8.5). */}
       <header className="stunning-chrome-top relative z-30 flex shrink-0 items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
@@ -754,8 +782,17 @@ export function RevealDeck({ file, title, deckId, onClose }: RevealDeckProps) {
           style={{ boxShadow: "0 2rem 5rem hsl(var(--foreground) / 0.18)" }}
         >
           <div aria-hidden="true" className="stunning-accent absolute inset-x-0 top-0 z-20 h-[3px]" />
+          <svg
+            aria-hidden="true"
+            className="stunning-scene-pattern"
+            viewBox="0 0 1280 720"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <rect width="1280" height="720" style={{ fill: "url(#stunning-blueprint)", opacity: 0.35 }} />
+          </svg>
           {markdown !== null ? (
-            <div ref={revealRootRef} className="reveal h-full w-full">
+            <div ref={revealRootRef} className="reveal h-full w-full" data-deck={deckKey}>
               <div className="slides" data-separator={SLIDE_SEPARATOR} />
             </div>
           ) : error !== null ? (

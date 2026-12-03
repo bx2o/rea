@@ -884,6 +884,11 @@ export default function OverviewPage() {
             aria-label="Repository totals"
             className="col-span-12 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4 lg:col-span-4"
           >
+            {/* CONT-01: explain the live dashboard vs frozen deck-01 figures. */}
+            <p className="col-span-full -mb-2 text-xs text-muted-foreground">
+              Snapshot baseline: as of commit <code className="font-mono">b474113</code> (2026-11-18)
+              — deck 01 is frozen there; live git shows current HEAD.
+            </p>
             <StatCard
               label="Files"
               value={stats.totalFiles}

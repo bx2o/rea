@@ -1,8 +1,9 @@
 ---
 doc_type: orchestration_plan
-version: 1.0
+version: 1.1
 authority: Sparkling Curious (SC-MASTER-001)
 last_updated: 2026-10-16
+evidence_review: 2026-12-03 (wave status tokens added; no execution claim upgraded)
 ---
 
 # ORCHESTRATION PLAN — SA NeoBank Reverse-Engineering Programme
@@ -76,13 +77,27 @@ plus cross-cutting and tooling agents.
 
 ```text
 WAVE 0  Foundation            (SC)      architecture + governance + REA setup   [done]
-WAVE 1  Entity research       (AGT-*)   per-entity, all departments
-WAVE 2  Department synthesis  (AGT-*)   cross-bank, in research/departments/
-WAVE 3  Competitors           (AGT-*)   fan-engagement + crypto
-WAVE 4  Tooling               (AGT-C11) REA business toolkit
-WAVE 5  Consolidation         (SC+AGT)  per-entity journey/breakdown + charts
-WAVE 6  Audit & commit        (SC)      source index, ledger, git commits
+WAVE 1  Entity research       (AGT-*)   per-entity, all departments             [partial]
+WAVE 2  Department synthesis  (AGT-*)   cross-bank, in research/departments/    [partial]
+WAVE 3  Competitors           (AGT-*)   fan-engagement + crypto                 [partial]
+WAVE 4  Tooling               (AGT-C11) REA business toolkit                    [not-started]
+WAVE 5  Consolidation         (SC+AGT)  per-entity journey/breakdown + charts   [partial]
+WAVE 6  Audit & commit        (SC)      source index, ledger, git commits       [partial]
 ```
+
+Status tokens follow `.stremiium/execution/EXECUTION_STATUS.md` (`not-started / in-progress / executed / partial / blocked`). They are **evidence-based only**: no wave is upgraded to `executed` on plan text or stale task reports. Evidence key: `SEEN` = physical artefact inspected; `MISSING` = path absent on disk.
+
+| Wave | Token | Physical evidence supporting the token | Gap / named next step |
+|---|---|---|---|
+| W0 | `[done]` | Retained from the original plan; governance/architecture tree `SEEN` | No change in this review |
+| W1 | `[partial]` | `SEEN`: 30 entity folders across 6 groups under `docs/research/dossiers/dossiers/` (12 + 3 + 4 + 3 + 2 + 6) and 17 `evidence-ledger.json` files | Planned output roots `research/banks/`, `research/neobanks-sa/`, `research/crypto-trading/` are `MISSING`; canonical location is `docs/research/dossiers/`. Owner C16/C13/C03: record canonical-path substitution, do not duplicate |
+| W2 | `[partial]` | `SEEN`: 5 cross-bank department files under `docs/research/synthesis/synthesis/departments/` (customer, marketing, partnerships, people, security) + 8 cross-cutting files | Planned `research/departments/` root `MISSING`. Owner C03: map canonical path |
+| W3 | `[partial]` | `SEEN`: 11 competitor/crypto entity folders under `docs/research/dossiers/dossiers/04-…`, `05-…`, `06-…` (Luno, VALR, Flex.one, EasyEquities, eBucks, Sorare, Socios/Chiliz, Polymarket, FanDuel, Fanatics, Gate.io) | Planned `research/competitors/` root `MISSING`; no competitor synthesis artefact `SEEN`. Owner C07/C13 |
+| W4 | `[not-started]` | `MISSING`: `tools/rea-business-toolkit/`; no toolkit deliverable `SEEN`. Root `rea/` toolchain is installed (`rea/dist/`, `rea/node_modules/`, `tools/evidence/rea-doctor.json`) but is a separate fact | Owner C11: build/attach toolkit or relabel wave `blocked` with a named dependency. REA install contradiction CRD-EXEC-001 queued to `crd-research-ops` |
+| W5 | `[partial]` | `SEEN`: 15 `*-journey.md` files under `docs/deliverables/summaries/summaries/` and 1 chart `docs/deliverables/charts/charts/pricing-fee-matrix.csv` | Planned roots `deliverables/summaries/` and `deliverables/charts/` are `MISSING` (canonical under `docs/`). Only 1 chart vs planned Mermaid/DOT/SVG/CSV set. Owner SC + C03 |
+| W6 | `[partial]` | `SEEN`: `docs/research/source-library/source-library/INDEX.md`; git history (71 commits, HEAD `2b542325`); ledger hygiene artefacts in `execution/` | Audit is incomplete: C01/C12/C16 ratifications and XC-001–005 arbitrations are `OPEN`; full secret/PII sweep `OPEN` (owner C12). Owner SC: close those items before `executed` |
+
+`LIMITATION`: "partial" means a deliverable exists at a canonical path, not that the wave's stated root or gate is satisfied. No plan line was rewritten to hide a missing path; contradictions are recorded in `execution/results/COUNCIL-ROLLUP.md` §Contradiction Register.
 
 ## 6. SLA & Gates (SAOS)
 

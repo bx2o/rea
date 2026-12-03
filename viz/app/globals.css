@@ -64,6 +64,17 @@
     --ring: 157 100% 23%;             /* #007749 */
     --radius: 0.5rem;
 
+    /* Modular type scale (CORE-02 / design-direction spec). Every slide
+     * heading, body line, caption and data label resolves through these
+     * tokens; the /styleguide route renders the same ladder. */
+    --fs-display: 56px;
+    --fs-h1: 40px;
+    --fs-h2: 30px;
+    --fs-h3: 22px;
+    --fs-body: 17px;
+    --fs-caption: 13px;
+    --fs-data: 15px;
+
     /* Highlight / selected (VIZ-017 D1) — ZAR gold, used ONLY for selected nodes,
      * active timeline entries and the hero accent arc. Never body text, never a
      * broad surface. Text ON gold is near-black (10.4:1). */
@@ -274,7 +285,8 @@
   }
 }
 
-/* Space Grotesk headings with a ZAR-gold accent underline. */
+/* Space Grotesk headings on the modular type scale, with a ZAR-gold accent
+ * underline kept strictly as an accent (never body text). */
 .deck-player .reveal .slides section h1,
 .deck-player .reveal .slides section h2,
 .deck-player .reveal .slides section h3 {
@@ -282,6 +294,33 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   color: hsl(var(--primary));
+}
+.deck-player .reveal .slides section h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.deck-player .reveal .slides section h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.deck-player .reveal .slides section h3 {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.deck-player .reveal .slides section p {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.deck-player .reveal .slides section figcaption {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: hsl(var(--muted-foreground));
 }
 .deck-player .reveal .slides section h1::after,
 .deck-player .reveal .slides section h2::after {
@@ -299,7 +338,8 @@
   width: 100%;
   border-collapse: collapse;
   border-radius: var(--radius);
-  font-size: 0.9em;
+  font-size: var(--fs-data);
+  line-height: 1.3;
 }
 .deck-player .reveal .slides section th,
 .deck-player .reveal .slides section td {
@@ -540,12 +580,138 @@
     inset 0 1px 0 hsl(var(--card-foreground) / 0.06);
 }
 
+/* ------------------------------------------------- layered scene (CORE-01) --
+ * Four distinct, token-only slide scenes selected by data-deck on the deck
+ * overlay (01 blueprint · 02 command radial · 03 knowledge dots · 04
+ * architecture grid). All layers are radial/linear gradients over --card so
+ * the data SVGs keep their contrast. The feTurbulence grain filter is defined
+ * once in reveal-deck.tsx as #stunning-grain; the pseudo-element below is its
+ * only consumer. Decorative only — no animation, no pointer events.
+ * -------------------------------------------------------------------------- */
+.stunning-deck .reveal .slides section {
+  background-color: hsl(var(--card) / 0.95);
+  background-image: radial-gradient(
+    ellipse at 20% 10%,
+    hsl(var(--primary) / 0.06),
+    transparent 60%
+  );
+  background-repeat: no-repeat;
+}
+.stunning-deck .reveal .slides section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: hsl(var(--card-foreground));
+  filter: url(#stunning-grain);
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+}
+.stunning-deck .reveal .slides section > * {
+  position: relative;
+  z-index: 1;
+}
+/* 01 — technical blueprint: 40px grid + a faint diagonal survey line. */
+.stunning-deck[data-deck="01"] .reveal .slides section {
+  background-image: radial-gradient(
+      ellipse at 18% 8%,
+      hsl(var(--zone-docs) / 0.09),
+      transparent 58%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      hsl(var(--border) / 0.38) 0 1px,
+      transparent 1px 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      hsl(var(--border) / 0.38) 0 1px,
+      transparent 1px 40px
+    );
+  background-size: auto, 40px 40px, 40px 40px;
+}
+/* 02 — command centre: concentric range rings from the top centre. */
+.stunning-deck[data-deck="02"] .reveal .slides section {
+  background-image: radial-gradient(
+      circle at 50% 12%,
+      hsl(var(--primary) / 0.10) 0 1px,
+      transparent 2px 56px
+    ),
+    radial-gradient(ellipse at 50% 8%, hsl(var(--highlight) / 0.06), transparent 62%);
+  background-size: 100% 100%, auto;
+}
+/* 03 — knowledge network: a regular dot lattice in the stremiium hue. */
+.stunning-deck[data-deck="03"] .reveal .slides section {
+  background-image: radial-gradient(
+      circle,
+      hsl(var(--zone-stremiium) / 0.16) 0 1.2px,
+      transparent 1.6px
+    ),
+    radial-gradient(ellipse at 82% 12%, hsl(var(--zone-prompts) / 0.07), transparent 60%);
+  background-size: 28px 28px, auto;
+}
+/* 04 — architecture grid: heavier slab lines + a gold survey datum. */
+.stunning-deck[data-deck="04"] .reveal .slides section {
+  background-image: linear-gradient(
+      90deg,
+      transparent 0 calc(50% - 1px),
+      hsl(var(--highlight) / 0.12) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      hsl(var(--border) / 0.42) 0 1px,
+      transparent 1px 56px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      hsl(var(--border) / 0.42) 0 1px,
+      transparent 1px 56px
+    );
+  background-size: auto, 56px 56px, 56px 56px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stunning-deck .reveal .slides section::after {
+    filter: none;
+    opacity: 0.02;
+  }
+}
+
+/* Decorative scene primitives — hidden from the a11y tree and pointer input. */
+.stunning-deck .stunning-scene-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.stunning-deck .stunning-scene-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.stunning-deck[data-deck="01"] .stunning-scene-pattern {
+  display: block;
+}
+
 /* Floating glass command bar with the progress ring. */
 .stunning-deck .stunning-bar {
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.35));
   backdrop-filter: blur(calc(var(--glass-blur) * 1.35));
   box-shadow: 0 0.9rem 2.6rem hsl(var(--foreground) / 0.26),
-    inset 0 1px 0 hsl(var(--glass-highlight) / 0.2);
+    inset 0 1px 0 hsl(var(--glass-highlight) / 0.2),
+    inset 0 0 0 1px hsl(var(--glass-highlight) / 0.06);
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+.stunning-deck .stunning-bar:hover {
+  border-color: hsl(var(--primary) / 0.35);
+  box-shadow: 0 1.1rem 3rem hsl(var(--foreground) / 0.3),
+    inset 0 1px 0 hsl(var(--glass-highlight) / 0.3);
 }
 @supports not (backdrop-filter: blur(1px)) {
   .stunning-deck .stunning-bar,
@@ -572,6 +738,11 @@
 .stunning-deck .stunning-ring-value {
   filter: drop-shadow(0 0 0.35rem hsl(var(--primary) / 0.65));
   transition: stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stunning-deck .stunning-ring-value {
+    transition: none;
+  }
 }
 .stunning-deck .stunning-help {
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.35));
@@ -609,6 +780,15 @@
     .stunning-tool:hover
     .stunning-tool-icon {
     transform: translateY(-1px) scale(1.08);
+  }
+  /* 80ms fragment stagger — never applied under reduced motion or the switch. */
+  html:not([data-reduced-motion="on"])
+    .stunning-deck:not(.stunning-still)
+    .reveal
+    .slides
+    section
+    .fragment:nth-child(2n) {
+    transition-delay: 80ms;
   }
 }
 

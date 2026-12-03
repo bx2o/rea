@@ -5,8 +5,9 @@
 **Model lock:** `auto` (Kilo Code Auto Free, provider/model `kilo-auto/free`) — no substitution  
 **Execution date:** 2026-11-17  
 **Owner:** Sparkling Curious (SC-MASTER-001) delegation layer  
-**Ledger file:** `artifacts/neobank/execution/EXECUTION_LEDGER.md`  
-**Status vocabulary:** executed / executed / executed / partial / blocked (per `.stremiium/execution/EXECUTION_STATUS.md`)
+**Ledger file (logical/canonical):** `execution/EXECUTION_LEDGER.md` — `SEEN` on disk. The legacy header path `artifacts/neobank/execution/EXECUTION_LEDGER.md` is `MISSING`; it is recorded, not silently substituted.  
+**Status vocabulary (corrected 2026-12-03):** `not-started / in-progress / executed / partial / blocked` — five states per `.stremiium/execution/EXECUTION_STATUS.md:7-13`. The prior line (`executed / executed / executed / partial / blocked`) was corrupted.  
+**Evidence posture:** `SEEN` = physical artefact inspected; `INFERRED` = derived from artefact presence only; `OPEN` = no physical approval artefact/decision. See §Physical artefact census and §Validation Checklist.
 
 ---
 
@@ -19,8 +20,37 @@
 | Councils covered | C01–C16 (all 16) |
 | Model lock | `auto` (kilo-auto/free) |
 | Execution mode | Code Mode |
-| Artifacts executed | 37 (all executed) |
-| Artifacts pending | 0 |
+| Artifacts executed | 37 result artefacts `SEEN` on disk; "executed" as a *process* claim is `INFERRED` — no platform execution logs exist in the workspace |
+| Artifacts pending | 0 result artefacts unlocated; 6 validation items remain `OPEN` (see below) |
+
+---
+
+## Physical artefact census (2026-12-03)
+
+`SEEN` — `execution/results/` contains **201** `execution-result.md` files, **1,407** supporting files (7 per result) and 2 synthesis files + 1 README = **1,611** files. All 201 result folders contain exactly 8 files. The **37 NeoBank result artefacts listed in this ledger all exist physically** under `execution/results/<council>/<topic>/execution-result.md`; 36 topic names match the ledger exactly and C03's `knowledge-base` corresponds to the physical folder `prompts`. The legacy `Result artifact` column (`results/cNN-*/…-execution-result.md`) is stale: none of those flat paths exist, e.g. `results/c10-finance-cfo/tax-and-carf-execution-result.md` is `MISSING` while `execution/results/c10-finance-cfo/tax-and-carf/execution-result.md` is `SEEN`. The column is recorded as-is and corrected here, not silently rewritten.
+
+37 NeoBank result paths verified `SEEN`:
+
+```text
+c01-legal-compliance/{popia-compliance,fica-aml,carf,travel-rule,fsca-fais-casp,wallet-terms}
+c02-operations/{project-structure,launch-and-rollout}
+c03-admin-knowledge/{prompts,document-control}          # ledger "knowledge-base" -> physical "prompts"
+c04-strategy-growth/{competitive-intelligence,market-research}
+c05-hr-culture/people-and-training
+c06-engineering-infrastructure/{infrastructure,rea-integration}
+c07-sales-revenue/gtm-and-partnership
+c08-design-creative/{ui-ux,visual-identity}
+c09-marketing-growth/compliance-messaging
+c10-finance-cfo/{tax-and-carf,ledger-and-payments,treasury-and-capital}
+c11-dev-engineering/{backend-and-api,database-and-wallet,rea-target-analysis}
+c12-cybersecurity-intel/{guardrails-and-mpc,fraud-and-ato,privacy-and-cross-border}
+c13-web3-finance/{wallet-and-travel-rule,crypto-compliance}
+c14-customer-success/{dispute-and-support,onboarding-and-readiness}
+c15-product-management/{prd-and-structure,wallet-and-ledger}
+c16-banking-fintech/{banking-firm-and-structure,payment-rails-and-orchestration,reconciliation-and-settlement}
+```
+
+`LIMITATION`: a result file being present does not prove the stated model, mode or gate ratification. Those claims are treated individually in §Validation Checklist and in `execution/results/AAA-EXECUTION-REVIEW.md`.
 
 ---
 
@@ -207,24 +237,29 @@ FSCA, FICA, POPIA, SARS CARF, FAIS, FSR Act 9 of 2017, Companies Act 71 of 2008,
 
 ---
 
-## Validation Checklist (per subagent result)
+## Validation Checklist (per subagent result — evidence-labelled 2026-12-03)
 
-- [ ] Research data sources cited with `[S#]` references or explicitly marked unverified
-- [ ] Evidence grades preserved (`[FACT]/[EST]/[UNKNOWN]/[INFER]`)
-- [ ] Model lock stated as `auto` (kilo-auto/free), no substitution
-- [ ] Code Mode execution language (not Ask Mode preparation)
-- [ ] SA regulatory considerations addressed where relevant
-- [ ] Questions, concerns, assumptions, suggested improvements all populated
-- [ ] Missing dependencies identified
-- [ ] Security considerations addressed
-- [ ] Compliance gate named (council + executive where applicable)
-- [ ] Rollback plan specified
-- [ ] Escalation path specified
-- [ ] Result artifact path inside `artifacts/neobank/execution/results/cNN-*/`
-- [ ] Code outputs (if any) under `artifacts/neobank/execution/code-outputs/`
-- [ ] `EXECUTION_LEDGER.md` row updated with status
-- [ ] No private keys, credentials, or PII in artifact
-- [ ] Private-funded boundary stated unless separately approved
+Legend: `[x] SEEN` = physical artefact inspected across the 201 result folders; `[ ] OPEN` = no sufficient physical evidence, with named owner and next step; `[N/A]` = not applicable on physical inventory. Counts marked `SEEN` are corpus-wide presence checks using `grep -ril` over `execution/results/**/execution-result.md`; they do **not** certify content depth or truth.
+
+- [x] **SEEN** — Research data sources cited with `[S#]` references (201/201; e.g. `execution/results/c10-finance-cfo/tax-and-carf/execution-result.md:28-38`). Citation *accuracy* not independently re-audited.
+- [x] **SEEN** — Evidence grades preserved (`[FACT]/[EST]/[UNKNOWN]/[INFER]`) in 201/201 result files (same sample §2 and §4).
+- [x] **SEEN (statement only)** — Model lock stated as `auto` / `kilo-auto/free` in 201/201 result files and 201/201 `model-lock-verification.md`. Platform-level proof of the model actually used is `UNKNOWN` — see the OPEN item below on mode/model attestation.
+- [ ] **OPEN — Code Mode execution language (not Ask Mode preparation).** Contradiction: this ledger header states Code Mode, but 201/201 result files state "Ask Mode preparation only unless later handed to Plan Mode or Code Mode" (e.g. `execution/results/c10-finance-cfo/tax-and-carf/execution-result.md:5`). **Owner:** SC-MASTER-001 + C03. **Next step:** obtain platform execution logs or a written mode ruling, record as CRD-EXEC-002, then decide which header survives. Not tickable on current evidence.
+- [x] **SEEN** — SA regulatory considerations addressed (§11 present in 201/201 result files).
+- [x] **SEEN (section presence, not depth)** — Questions (§4), Concerns (§5), Suggested Improvements (§6) populated in 201/201. Content-quality caveat recorded in `AAA-EXECUTION-REVIEW.md` as a Medium residual.
+- [x] **SEEN** — Missing dependencies identified (§7 present in 201/201).
+- [x] **SEEN** — Security considerations addressed (§10 present in 201/201).
+- [x] **SEEN** — Compliance gate named (§13 present in 201/201); gate *ratification* is separately OPEN in `COUNCIL-ROLLUP.md` and `MASTER-SYNTHESIS.md`.
+- [x] **SEEN** — Rollback plan specified (§14 present in 201/201; separate `rollback-plan.md` in every folder).
+- [x] **SEEN** — Escalation path specified (§15 present in 201/201; separate `escalation-path.md` in every folder).
+- [ ] **OPEN — Result artifact path inside `artifacts/neobank/execution/results/cNN-*/`.** No `artifacts/` tree exists; the physical root is `execution/results/cNN-*/<topic>/execution-result.md` (37 NeoBank paths listed in §Physical artefact census). **Owner:** C03 + ledger maintainer (SC). **Next step:** correct the ledger's `Result artifact` column to physical paths, or migrate artefacts; record the decision rather than harmonising.
+- [ ] **OPEN — Code outputs under `artifacts/neobank/execution/code-outputs/`.** `SEEN`: zero `code-outputs/` directories anywhere under `execution/`. No code artefacts are claimed by the 37 topic results. **Owner:** C06 + C11. **Next step:** sign an inventory declaring "no code outputs produced" (→ N/A) or place/evidence the outputs.
+- [x] **SEEN (ledger rows present; claim not upgraded)** — `EXECUTION_LEDGER.md` rows updated with status: all 37 rows carry a status token. Status `executed` remains `INFERRED`, not re-certified: no execution logs. Consequent item stays OPEN:
+  - [ ] **OPEN — per-row execution attestation.** **Owner:** SC-MASTER-001. **Next step:** attach platform run evidence per row or relabel rows as "artefact-present / execution INFERRED".
+- [ ] **OPEN — No private keys, credentials, or PII in artifact.** `SEEN`: heuristic regex scan over `execution/results/` returned 0 hits for `AKIA…`, `ghp_…`, `sk-…`, PEM private-key headers. This is not a full PII/entropy sweep. **Owner:** C12 CRD. **Next step:** run a documented secret+PII sweep and attach its output; keep ticked state withheld until then.
+- [x] **SEEN** — Private-funded boundary stated (201/201 result files contain the boundary clause; e.g. `c01-legal-compliance/captain/compliance-gate.md:16-18`).
+
+**OPEN item owners are named but no approval is fabricated.** All OPEN items are queued to their owning council/SC and, where source conflicts exist, to `crd-research-ops` (see `AAA-EXECUTION-REVIEW.md` §Contradiction register).
 
 ---
 
@@ -234,4 +269,4 @@ FSCA, FICA, POPIA, SARS CARF, FAIS, FSR Act 9 of 2017, Companies Act 71 of 2008,
 2. Each subagent executes its assigned master prompt (Code Mode, model `auto`).
 3. Each subagent produces its execution result artifact and updates the ledger.
 4. Sparkling Curious synthesizes all results, arbitrates conflicts (<24h SLA).
-5. All new folders and files committed, merged, and pushed to `origin/main`.
+5. All new folders and files committed, merged, and pushed to `origin/main`. **`LIMITATION` (2026-12-03):** this subagent did not commit, merge or push; step 5 is `OPEN` and requires human authorisation and a secret scan before commit (AGENTS.md non-negotiables). Items 1–4 likewise remain routed to their owners where ratification evidence is absent.

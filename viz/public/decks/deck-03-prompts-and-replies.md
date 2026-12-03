@@ -1,12 +1,13 @@
 ## 201 Master Prompts → Substantive Replies
 
-- <span aria-hidden="true">📝</span> Program `SC-REA-NEOBANK-5.0` · orchestrator Sparkling Curious (`SC-MASTER-001`)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4DD" data-icon="file-pen"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Program `SC-REA-NEOBANK-5.0` · orchestrator Sparkling Curious (`SC-MASTER-001`)
 - All **201 Master Prompts** answered as substantive UnConsolidated replies in `prompts/replies/`
 - Generated 2026-11-18 · model lock `auto`
 - Learn deck 03 of 04 · 12 slides
 
 <svg role="img" aria-label="Cinematic hero: 201 Master Prompts flow as luminous particles into 603 substantive reply files — 164 Stremiium and 37 NeoBank, plus 19 viz briefs" viewBox="0 0 960 420" width="100%" height="420" style="max-height: 360px" preserveAspectRatio="xMidYMid meet">
 <title>201 Master Prompts transform into 603 substantive replies — the transformation at the heart of the program</title>
+<desc>Accessible summary: Cinematic hero: 201 Master Prompts flow as luminous particles into 603 substantive reply files — 164 Stremiium and 37 NeoBank, plus 19 viz briefs. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <radialGradient id="h-halo"><stop offset="0" style="stop-color: hsl(var(--highlight)); stop-opacity: 0.20"/><stop offset="1" style="stop-color: hsl(var(--highlight)); stop-opacity: 0"/></radialGradient>
 <radialGradient id="h-left"><stop offset="0" style="stop-color: hsl(var(--zone-prompts)); stop-opacity: 0.40"/><stop offset="1" style="stop-color: hsl(var(--zone-prompts)); stop-opacity: 0"/></radialGradient>
@@ -70,11 +71,12 @@ Note: This deck traces one chain through the repo: a prompt, its substantive rep
 | NeoBank prompts answered | 37 |
 | **Total prompts answered** | **201** |
 
-- <span aria-hidden="true">📝</span> Unlike the earlier `execution/results/` files (which were generic templates), every reply answers the **actual questions** in its source prompt with concrete, citable, domain-specific content
-- <span aria-hidden="true">💬</span> Example: "Which data fields are required for SARS CARF reporting?" is answered with the real CARF reporting schema
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4DD" data-icon="file-pen"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Unlike the earlier `execution/results/` files (which were generic templates), every reply answers the **actual questions** in its source prompt with concrete, citable, domain-specific content
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4AC" data-icon="message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> Example: "Which data fields are required for SARS CARF reporting?" is answered with the real CARF reporting schema
 
 <svg role="img" aria-label="Escalating funnel: 201 Master Prompts split 81.6 percent Stremiium (164) and 18.4 percent NeoBank (37), then expand into 603 reply files — 201 each of reply.md, research-evidence.md and diagrams-and-charts.md" viewBox="0 0 960 430" width="100%" height="430" style="max-height: 340px" preserveAspectRatio="xMidYMid meet">
 <title>201 = 164 + 37, escalating to 603 = 201 × 3 reply files</title>
+<desc>Accessible summary: Escalating funnel: 201 Master Prompts split 81.6 percent Stremiium (164) and 18.4 percent NeoBank (37), then expand into 603 reply files — 201 each of reply.md, research-evidence.md and diagrams-and-charts.md. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <linearGradient id="f2-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: hsl(var(--primary)); stop-opacity: 0.34"/><stop offset="1" style="stop-color: hsl(var(--primary)); stop-opacity: 0.08"/></linearGradient>
 <linearGradient id="f2-strem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: hsl(var(--zone-stremiium)); stop-opacity: 0.34"/><stop offset="1" style="stop-color: hsl(var(--zone-stremiium)); stop-opacity: 0.08"/></linearGradient>
@@ -144,6 +146,7 @@ Each prompt header carries: agent ID, council, gate, and model lock `auto`.
 
 <svg role="img" aria-label="Two folder cards: NeoBank, 16 departments and 37 prompts; Stremiium, 16 councils plus orchestration and about 165 agents — each one folder per prompt.md, header metadata carried into every reply" viewBox="0 0 960 262" width="100%" height="262" style="max-height: 232px" preserveAspectRatio="xMidYMid meet">
 <title>One folder per prompt, one prompt.md inside — department-organised for NeoBank, council-organised for Stremiium</title>
+<desc>Accessible summary: Two folder cards: NeoBank, 16 departments and 37 prompts; Stremiium, 16 councils plus orchestration and about 165 agents — each one folder per prompt.md, header metadata carried into every reply. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <linearGradient id="g3-neo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: hsl(var(--zone-prompts)); stop-opacity: 0.22"/><stop offset="1" style="stop-color: hsl(var(--zone-prompts)); stop-opacity: 0.05"/></linearGradient>
 <linearGradient id="g3-strem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: hsl(var(--primary)); stop-opacity: 0.22"/><stop offset="1" style="stop-color: hsl(var(--primary)); stop-opacity: 0.05"/></linearGradient>
@@ -155,7 +158,7 @@ Each prompt header carries: agent ID, council, gate, and model lock `auto`.
 <line x1="36" y1="90" x2="448" y2="90" style="stroke: hsl(var(--zone-prompts)); stroke-opacity: 0.35; stroke-width: 1"/>
 <text x="40" y="168" style="fill: hsl(var(--zone-prompts))" font-size="62" font-weight="800" letter-spacing="-2">37</text>
 <text x="150" y="128" style="fill: hsl(var(--foreground))" font-size="15" font-weight="700">NeoBank prompts</text>
-<text x="150" y="152" style="fill: hsl(var(--muted-foreground))" font-size="13">📁 16 departments · one folder per prompt</text>
+<g><svg x="150" y="137" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--muted-foreground))" aria-hidden="true" focusable="false" data-glyph="U1F4C1" data-icon="folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><text x="170" y="152" style="fill: hsl(var(--muted-foreground))" font-size="13"> 16 departments · one folder per prompt</text></g>
 <rect x="150" y="168" width="120" height="24" rx="12" style="fill: hsl(var(--zone-prompts)); fill-opacity: 0.16; stroke: hsl(var(--zone-prompts)); stroke-width: 1"/>
 <text x="210" y="184" text-anchor="middle" style="fill: hsl(var(--zone-prompts))" font-size="11" font-weight="700">DEPARTMENT-ORGANISED</text>
 <rect x="492" y="22" width="452" height="184" rx="14" style="fill: url(#g3-strem); stroke: hsl(var(--primary)); stroke-width: 2" filter="url(#g3-shadow)"/>
@@ -164,7 +167,7 @@ Each prompt header carries: agent ID, council, gate, and model lock `auto`.
 <line x1="512" y1="90" x2="924" y2="90" style="stroke: hsl(var(--primary)); stroke-opacity: 0.35; stroke-width: 1"/>
 <text x="516" y="168" style="fill: hsl(var(--primary))" font-size="56" font-weight="800" letter-spacing="-2">~165</text>
 <text x="662" y="124" style="fill: hsl(var(--foreground))" font-size="15" font-weight="700">Stremiium agent prompts</text>
-<text x="662" y="146" style="fill: hsl(var(--muted-foreground))" font-size="13">📁 16 councils + orchestration</text>
+<g><svg x="662" y="131" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--muted-foreground))" aria-hidden="true" focusable="false" data-glyph="U1F4C1" data-icon="folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><text x="682" y="146" style="fill: hsl(var(--muted-foreground))" font-size="13"> 16 councils + orchestration</text></g>
 <text x="662" y="166" style="fill: hsl(var(--muted-foreground))" font-size="11">header: agent ID, council, gate, model lock auto</text>
 <rect x="662" y="178" width="150" height="24" rx="12" style="fill: hsl(var(--primary)); fill-opacity: 0.16; stroke: hsl(var(--primary)); stroke-width: 1"/>
 <text x="737" y="194" text-anchor="middle" style="fill: hsl(var(--primary))" font-size="11" font-weight="700">COUNCIL-ORGANISED</text>
@@ -193,11 +196,12 @@ Note: The prompts zone is fully folder-per-prompt: department-organised for NeoB
 | `diagrams-and-charts.md` files | 201 |
 | **Total files** | **603** + index/research/tools |
 
-- <span aria-hidden="true">💬</span> `MASTER-INDEX.md` — the complete folder/file index
-- <span aria-hidden="true">🔬</span> `README.md` — the format specification
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4AC" data-icon="message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> `MASTER-INDEX.md` — the complete folder/file index
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F52C" data-icon="microscope"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span> `README.md` — the format specification
 
 <svg role="img" aria-label="Luminous donut chart: 603 reply files are exactly three equal sets of 201 — reply.md the substantive answer, research-evidence.md the graded citable apparatus, and diagrams-and-charts.md the visual artefacts, each 33 percent" viewBox="0 0 960 380" width="100%" height="380" style="max-height: 330px" preserveAspectRatio="xMidYMid meet">
 <title>603 = 201 × 3: three equal file types per prompt, plus index, research and tools</title>
+<desc>Accessible summary: Luminous donut chart: 603 reply files are exactly three equal sets of 201 — reply.md the substantive answer, research-evidence.md the graded citable apparatus, and diagrams-and-charts.md the visual artefacts, each 33 percent. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <radialGradient id="d4-core"><stop offset="0" style="stop-color: hsl(var(--highlight)); stop-opacity: 0.16"/><stop offset="1" style="stop-color: hsl(var(--highlight)); stop-opacity: 0"/></radialGradient>
 <linearGradient id="d4-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: hsl(var(--zone-prompts))"/><stop offset="1" style="stop-color: hsl(var(--highlight))"/></linearGradient>
@@ -267,6 +271,7 @@ Plus a header block with model lock `auto`, agent ID, council, gate, and source 
 
 <svg role="img" aria-label="A six by three matrix of all 18 numbered UnConsolidated reply sections, colour-coded by category: research, planning, governance, risk and assurance; highlighted chips show the active state" viewBox="0 0 960 455" width="100%" height="455" style="max-height: 360px" preserveAspectRatio="xMidYMid meet">
 <title>18-section reply format: a 6 by 3 numbered grid with category colour coding — identical in every reply</title>
+<desc>Accessible summary: A six by three matrix of all 18 numbered UnConsolidated reply sections, colour-coded by category: research, planning, governance, risk and assurance; highlighted chips show the active state. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <filter id="g5-glow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="6" style="flood-color: hsl(var(--highlight)); flood-opacity: 0.38"/></filter>
 <filter id="g5-card" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" style="flood-color: hsl(var(--foreground)); flood-opacity: 0.14"/></filter>
@@ -455,15 +460,16 @@ Note: Every reply follows the same eighteen-section skeleton as the master promp
 
 Every substantive claim is graded:
 
-- <span aria-hidden="true">✅</span> **`[FACT]`** — verified against a cited source
-- <span aria-hidden="true">📊</span> **`[EST]`** — estimate, not yet measured
-- <span aria-hidden="true">❓</span> **`[UNKNOWN]`** — unresolved in-repo
-- <span aria-hidden="true">🔬</span> **`[INFER]`** — derived, not directly observed
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2705" data-icon="circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> **`[FACT]`** — verified against a cited source
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4CA" data-icon="chart-column"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8" rx="1"/><rect x="12" y="6" width="3" height="12" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg></span> **`[EST]`** — estimate, not yet measured
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2753" data-icon="circle-help"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span> **`[UNKNOWN]`** — unresolved in-repo
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F52C" data-icon="microscope"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span> **`[INFER]`** — derived, not directly observed
 
 `[S#]` citations map to physical source paths via the citation map. The four-bucket evidentiary rule (Seen / Synthesised / Limitations / Unknowns) is applied throughout.
 
 <svg role="img" aria-label="Refined two by two evidence matrix: FACT emerald verified against a cited source, EST amber estimate not yet measured, INFER violet derived not directly observed, UNKNOWN slate unresolved in-repo — governed by the four-bucket evidentiary rule" viewBox="0 0 960 430" width="100%" height="430" style="max-height: 350px" preserveAspectRatio="xMidYMid meet">
 <title>Evidence grades and the four-bucket evidentiary rule — every claim carries a grade and a citation number</title>
+<desc>Accessible summary: Refined two by two evidence matrix: FACT emerald verified against a cited source, EST amber estimate not yet measured, INFER violet derived not directly observed, UNKNOWN slate unresolved in-repo — governed by the four-bucket evidentiary rule. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <linearGradient id="e6-fact" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: hsl(var(--st-success)); stop-opacity: 0.26"/><stop offset="1" style="stop-color: hsl(var(--st-success)); stop-opacity: 0.05"/></linearGradient>
 <linearGradient id="e6-est" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: hsl(var(--st-warning)); stop-opacity: 0.26"/><stop offset="1" style="stop-color: hsl(var(--st-warning)); stop-opacity: 0.05"/></linearGradient>
@@ -502,7 +508,7 @@ Every substantive claim is graded:
 <text x="510" y="318" style="fill: hsl(var(--foreground))" font-size="15" font-weight="700">Unresolved in-repo</text>
 <text x="510" y="346" style="fill: hsl(var(--muted-foreground))" font-size="12">Bucket: Unknowns · flag, never assert as fact</text>
 <rect x="20" y="382" width="920" height="40" rx="10" style="fill: hsl(var(--primary)); fill-opacity: 0.08; stroke: hsl(var(--primary)); stroke-width: 1.5"/>
-<text x="480" y="408" text-anchor="middle" style="fill: hsl(var(--foreground))" font-size="13.5">Four-bucket rule: Seen / Synthesised / Limitations / Unknowns · 🔗 [S#] → physical source via SOURCE-CITATION-MAP</text>
+<g><svg x="470" y="393" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--foreground))" aria-hidden="true" focusable="false" data-glyph="U1F517" data-icon="link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><text x="490" y="408" text-anchor="middle" style="fill: hsl(var(--foreground))" font-size="13.5">Four-bucket rule: Seen / Synthesised / Limitations / Unknowns ·  [S#] → physical source via SOURCE-CITATION-MAP</text></g>
 </svg> <!-- .element: class="fragment" -->
 
 Every claim carries a grade and a citation number. <!-- .element: class="fragment" -->
@@ -527,6 +533,7 @@ Validation result: **201 prompts verified, 0 errors** — every prompt has all 3
 
 <svg role="img" aria-label="Flow: knowledge base, citation map and research log feed the reply generator and validator, producing 201 verified replies with zero errors" viewBox="0 0 960 296" width="100%" height="296" style="max-height: 250px" preserveAspectRatio="xMidYMid meet">
 <title>Shared research apparatus backs 201 replies; verifier reports 0 errors</title>
+<desc>Accessible summary: Flow: knowledge base, citation map and research log feed the reply generator and validator, producing 201 verified replies with zero errors. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <linearGradient id="a7-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: hsl(var(--primary)); stop-opacity: 0.20"/><stop offset="1" style="stop-color: hsl(var(--primary)); stop-opacity: 0.04"/></linearGradient>
 <linearGradient id="a7-gen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: hsl(var(--zone-prompts)); stop-opacity: 0.22"/><stop offset="1" style="stop-color: hsl(var(--zone-prompts)); stop-opacity: 0.04"/></linearGradient>
@@ -580,10 +587,11 @@ Note: A shared knowledge base and citation map back all 201 replies, and a verif
 ## Execution results zone
 
 - `execution/results/<scope>/<prompt-name>/execution-result.md` — per-prompt results
-- <span aria-hidden="true">📊</span> `execution/EXECUTION_LEDGER.md` — NeoBank Code Mode execution ledger (37 artifacts, 37 subagents, C01–C16, 2026-11-17, "Project Umoya")
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4CA" data-icon="chart-column"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8" rx="1"/><rect x="12" y="6" width="3" height="12" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg></span> `execution/EXECUTION_LEDGER.md` — NeoBank Code Mode execution ledger (37 artifacts, 37 subagents, C01–C16, 2026-11-17, "Project Umoya")
 
 <svg role="img" aria-label="Execution zone: a luminous 37 for 37 artifacts and 37 subagents across councils C01 to C16, recorded in a single execution ledger — what was built is recorded here, not just promised" viewBox="0 0 960 286" width="100%" height="286" style="max-height: 246px" preserveAspectRatio="xMidYMid meet">
 <title>Execution results zone: 37 artifacts, 37 subagents, C01–C16, one ledger</title>
+<desc>Accessible summary: Execution zone: a luminous 37 for 37 artifacts and 37 subagents across councils C01 to C16, recorded in a single execution ledger — what was built is recorded here, not just promised. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <radialGradient id="x8-halo"><stop offset="0" style="stop-color: hsl(var(--zone-execution)); stop-opacity: 0.30"/><stop offset="1" style="stop-color: hsl(var(--zone-execution)); stop-opacity: 0"/></radialGradient>
 <linearGradient id="x8-num" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: hsl(var(--zone-execution))"/><stop offset="1" style="stop-color: hsl(var(--highlight))"/></linearGradient>
@@ -625,7 +633,7 @@ Note: The execution zone records what was actually built: thirty-seven artifacts
 
 ## The viz program (this app)
 
-- <span aria-hidden="true">📊</span> `prompts/viz/` — **19 prompt files = 1 orchestration directive + 18 delegated briefs** (C08 ×10, C11 ×6, C03 ×2)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4CA" data-icon="chart-column"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8" rx="1"/><rect x="12" y="6" width="3" height="12" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg></span> `prompts/viz/` — **19 prompt files = 1 orchestration directive + 18 delegated briefs** (C08 ×10, C11 ×6, C03 ×2)
 - Status board: `prompts/viz/TASK-INDEX.md`
 - This deck is the **VIZ-030** deliverable (C03 Admin-Knowledge · documentation-specialist)
 
@@ -633,6 +641,7 @@ Note: The execution zone records what was actually built: thirty-seven artifacts
 
 <svg role="img" aria-label="Chart of 19 viz briefs by council: C08 10, C11 6, C03 2, orchestration 1 — plus 164 Stremiium agents across 16 councils, about 10.25 per council" viewBox="0 0 960 336" width="100%" height="336" style="max-height: 278px" preserveAspectRatio="xMidYMid meet">
 <title>Viz prompt distribution: 10 + 6 + 2 + 1 = 19 briefs; 164 agents across 16 councils</title>
+<desc>Accessible summary: Chart of 19 viz briefs by council: C08 10, C11 6, C03 2, orchestration 1 — plus 164 Stremiium agents across 16 councils, about 10.25 per council. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <linearGradient id="v9-a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color: hsl(var(--primary)); stop-opacity: 0.24"/><stop offset="1" style="stop-color: hsl(var(--primary)); stop-opacity: 0.68"/></linearGradient>
 <linearGradient id="v9-b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color: hsl(var(--zone-execution)); stop-opacity: 0.24"/><stop offset="1" style="stop-color: hsl(var(--zone-execution)); stop-opacity: 0.68"/></linearGradient>
@@ -678,13 +687,14 @@ Note: The learning app itself follows the same prompt-driven governance: ninetee
 
 ## How to explore
 
-- <span aria-hidden="true">🔗</span> `/explorer` — virtualized file tree + file viewer (markdown render, metadata)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F517" data-icon="link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span> `/explorer` — virtualized file tree + file viewer (markdown render, metadata)
 - **⌘K** — command palette opens: fuzzy search grouped into Views / Folders / Files / Commits
 - `/commits` — commit timeline + diffs · `/councils` — 16-council graph · `/globe` — WebGL globe
 - `/learn` — these decks
 
 <svg role="img" aria-label="Six entry points: /explorer file tree, command-K palette, /commits timeline, /councils graph, /globe and /learn — every cited path can be opened" viewBox="0 0 960 214" width="100%" height="214" style="max-height: 190px" preserveAspectRatio="xMidYMid meet">
 <title>Every cited path can be opened from these six views</title>
+<desc>Accessible summary: Six entry points: /explorer file tree, command-K palette, /commits timeline, /councils graph, /globe and /learn — every cited path can be opened. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <linearGradient id="r10-glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color: hsl(var(--primary))"/><stop offset="0.5" style="stop-color: hsl(var(--highlight))"/><stop offset="1" style="stop-color: hsl(var(--zone-execution))"/></linearGradient>
 <filter id="r10-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" style="flood-color: hsl(var(--foreground)); flood-opacity: 0.14"/></filter>
@@ -748,6 +758,7 @@ The prompt's question — "Which data fields are required for SARS CARF reportin
 
 <svg role="img" aria-label="CARF pipeline: prompt.md flows through reply.md, research-evidence.md and diagrams-and-charts.md to SOURCE-CITATION-MAP, with execution-result.md branching from the reply; the CARF question is answered by the real field schema" viewBox="0 0 960 420" width="100%" height="420" style="max-height: 360px" preserveAspectRatio="xMidYMid meet">
 <title>CARF example: one prompt, one reply, one execution result, one citation chain</title>
+<desc>Accessible summary: CARF pipeline: prompt.md flows through reply.md, research-evidence.md and diagrams-and-charts.md to SOURCE-CITATION-MAP, with execution-result.md branching from the reply; the CARF question is answered by the real field schema. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <linearGradient id="p11-flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color: hsl(var(--zone-prompts))"/><stop offset="0.5" style="stop-color: hsl(var(--highlight))"/><stop offset="1" style="stop-color: hsl(var(--zone-execution))"/></linearGradient>
 <filter id="p11-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
@@ -817,12 +828,13 @@ Note: One prompt, one reply, one execution result, one citation chain — that i
 
 ## Closing — sources & next steps
 
-- <span aria-hidden="true">💬</span> The full corpus index: `prompts/replies/MASTER-INDEX.md` — every folder and file
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4AC" data-icon="message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> The full corpus index: `prompts/replies/MASTER-INDEX.md` — every folder and file
 - Next: **deck 04 — Councils & Governance** — who routes these prompts (two planes, R1–R6)
 - Back: deck 01 Repo Orientation · deck 02 Program Brief
 
 <svg role="img" aria-label="Four-deck learning path: 01 Repo Orientation, 02 Program Brief, 03 Prompts and Replies current, 04 Councils and Governance next; corpus index and closing pull-quote" viewBox="0 0 960 248" width="100%" height="248" style="max-height: 214px" preserveAspectRatio="xMidYMid meet">
 <title>The four-deck learning path and the corpus index</title>
+<desc>Accessible summary: Four-deck learning path: 01 Repo Orientation, 02 Program Brief, 03 Prompts and Replies current, 04 Councils and Governance next; corpus index and closing pull-quote. All figures are also present in the semantic tables and notes on this slide.</desc>
 <defs>
 <linearGradient id="z12-flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color: hsl(var(--primary))"/><stop offset="0.5" style="stop-color: hsl(var(--highlight))"/><stop offset="1" style="stop-color: hsl(var(--zone-execution))"/></linearGradient>
 <linearGradient id="z12-now" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: hsl(var(--highlight)); stop-opacity: 0.26"/><stop offset="1" style="stop-color: hsl(var(--highlight)); stop-opacity: 0.06"/></linearGradient>

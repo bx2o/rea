@@ -1,4 +1,4 @@
-## <span aria-hidden="true">🧭</span> SC-REA-NEOBANK-5.0 — Program Brief
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F9ED" data-icon="compass"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span> SC-REA-NEOBANK-5.0 — Program Brief
 
 <svg role="img" aria-label="Cinematic program cover: a green-to-gold S monogram inside a faceted gem, circled by sparkling dashed orbits with REA, council, token and entity nodes, beside the program identifier SC-REA-NEOBANK-5.0" viewBox="0 0 1000 280" style="width:100%;display:block">
 <title>SC-REA-NEOBANK-5.0 — Program Brief keynote cover</title>
@@ -46,12 +46,12 @@
 <text x="874" y="234" text-anchor="middle" style="fill:hsl(var(--muted-foreground));font-size:8px;letter-spacing:0.6px">NATIVE TOKEN</text>
 </svg>
 
-- <span aria-hidden="true">🏢</span> **Parent entity:** Stremiium (Pty) Ltd — Bloemfontein, Free State, South Africa
-- <span aria-hidden="true">🏛️</span> **Architectural parent:** Sparkling Curious (`SC-MASTER-001`) · Executive apex: Mychael (CEO) → Board
-- <span aria-hidden="true">⚙️</span> **Execution modality:** Two-Phase Dual Engine (Plan Mode → Code Mode)
-- <span aria-hidden="true">🔍</span> **Tooling anchor:** REA (`morluto/rea`) binary & application analysis engine · **v6.5.0 / 153 CLI commands** (root README)
-- <span class="fragment"><span aria-hidden="true">🗓️</span> Brief status: locked for Code-Mode execution · last updated 2026-11-16</span>
-- <span class="fragment"><span aria-hidden="true">📚</span> Learn deck 02 of 04 · 14 slides</span>
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3E2" data-icon="building-2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12h4"/><path d="M14 12h4"/><path d="M10 22v-6h4v6"/><path d="M2 22h20"/></svg></span> **Parent entity:** Stremiium (Pty) Ltd — Bloemfontein, Free State, South Africa
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg></span> **Architectural parent:** Sparkling Curious (`SC-MASTER-001`) · Executive apex: Mychael (CEO) → Board
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2699-UFE0F" data-icon="settings"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span> **Execution modality:** Two-Phase Dual Engine (Plan Mode → Code Mode)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F50D" data-icon="search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span> **Tooling anchor:** REA (`morluto/rea`) binary & application analysis engine · **v6.5.0 / 153 CLI commands** (root README)
+- <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5D3-UFE0F" data-icon="calendar-days"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M10 14h.01"/><path d="M14 14h.01"/><path d="M10 18h.01"/></svg></span> Brief status: locked for Code-Mode execution · last updated 2026-11-16</span>
+- <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4DA" data-icon="book-open"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span> Learn deck 02 of 04 · 14 slides</span>
 
 *Source: `docs/program/tbs/tbs/PROGRAM_BRIEF.md` header · `.stremiium/governance/workflow-routing.md` §4*
 
@@ -59,15 +59,15 @@ Note: The program brief is the constitution of this workspace. This deck compres
 
 ---
 
-## <span aria-hidden="true">🎯</span> Why this program exists
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3AF" data-icon="target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Why this program exists
 
 <span style="display:inline-block;font-family:Space Grotesk, Inter, sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.28em;color:hsl(var(--highlight));text-transform:uppercase;margin-bottom:0.4em">01 / The mandate</span>
 
 Stremiium is launching a **South African NeoBank** that unifies:
 
-- <span class="fragment"><span aria-hidden="true">🏦</span> Fiat banking + digital-asset custody</span>
-- <span class="fragment"><span aria-hidden="true">🪙</span> Fan/BLT loyalty tokens + phygital collectibles</span>
-- <span class="fragment"><span aria-hidden="true">🎮</span> Prediction markets + DFS fantasy sports</span>
+- <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3E6" data-icon="bank"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M4 10h16"/></svg></span> Fiat banking + digital-asset custody</span>
+- <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1FA99" data-icon="coins"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span> Fan/BLT loyalty tokens + phygital collectibles</span>
+- <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3AE" data-icon="gamepad"><path d="M6 12h4m-2-2v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.01.15v2C2.69 14.66 4.98 17 8.09 17h7.82c3.11 0 5.4-2.34 5.48-6.26v-2a4 4 0 0 0-4.07-3.74Z"/></svg></span> Prediction markets + DFS fantasy sports</span>
 
 …under one behavioural rewards engine and one native token: **`$STM`** (ERC-20 on Polygon PoS / ZK-EVM).
 
@@ -80,13 +80,13 @@ Stremiium is launching a **South African NeoBank** that unifies:
 <linearGradient id="triad-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:hsl(var(--zone-stremiium) / 0.30)"/><stop offset="1" style="stop-color:hsl(var(--zone-stremiium) / 0.06)"/></linearGradient>
 </defs>
 <rect x="6" y="8" width="196" height="52" rx="10" style="fill:url(#triad-a);stroke:hsl(var(--zone-docs))"/>
-<text x="20" y="30" style="fill:hsl(var(--zone-docs-text));font-size:11px;font-weight:800">🏦 BANKING + CUSTODY</text>
+<g><svg x="20" y="15" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-docs-text))" aria-hidden="true" focusable="false" data-glyph="U1F3E6" data-icon="bank"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M4 10h16"/></svg><text x="40" y="30" style="fill:hsl(var(--zone-docs-text));font-size:11px;font-weight:800"> BANKING + CUSTODY</text></g>
 <text x="20" y="47" style="fill:hsl(var(--muted-foreground));font-size:9px">fiat rails · digital assets</text>
 <rect x="6" y="62" width="196" height="48" rx="10" style="fill:url(#triad-b);stroke:hsl(var(--st-gold-600))"/>
-<text x="20" y="84" style="fill:hsl(var(--st-gold-600));font-size:11px;font-weight:800">🪙 LOYALTY + COLLECTIBLES</text>
+<g><svg x="20" y="69" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--st-gold-600))" aria-hidden="true" focusable="false" data-glyph="U1FA99" data-icon="coins"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><text x="40" y="84" style="fill:hsl(var(--st-gold-600));font-size:11px;font-weight:800"> LOYALTY + COLLECTIBLES</text></g>
 <text x="20" y="101" style="fill:hsl(var(--muted-foreground));font-size:9px">Fan/BLT tokens · phygital</text>
 <rect x="234" y="8" width="196" height="102" rx="10" style="fill:url(#triad-c);stroke:hsl(var(--zone-stremiium))"/>
-<text x="248" y="30" style="fill:hsl(var(--zone-stremiium-text));font-size:11px;font-weight:800">🎮 MARKETS + DFS</text>
+<g><svg x="248" y="15" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-stremiium-text))" aria-hidden="true" focusable="false" data-glyph="U1F3AE" data-icon="gamepad"><path d="M6 12h4m-2-2v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.01.15v2C2.69 14.66 4.98 17 8.09 17h7.82c3.11 0 5.4-2.34 5.48-6.26v-2a4 4 0 0 0-4.07-3.74Z"/></svg><text x="268" y="30" style="fill:hsl(var(--zone-stremiium-text));font-size:11px;font-weight:800"> MARKETS + DFS</text></g>
 <text x="248" y="47" style="fill:hsl(var(--muted-foreground));font-size:9px">prediction markets</text>
 <text x="248" y="64" style="fill:hsl(var(--muted-foreground));font-size:9px">fantasy sports</text>
 <path d="M202 34 H228 M202 86 H228" style="fill:none;stroke:hsl(var(--highlight));stroke-width:2"/>
@@ -113,15 +113,15 @@ Note: One app, one token, one rewards engine — the program exists to reverse-e
 
 ---
 
-## <span aria-hidden="true">🏦</span> The competitive field
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3E6" data-icon="bank"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M4 10h16"/></svg></span> The competitive field
 
 To outmanoeuvre:
 
 | Category | Entities |
 |---|---|
-| <span aria-hidden="true">🏦</span> Legacy incumbents | Standard Bank, ABSA, Nedbank, FNB |
-| <span aria-hidden="true">📱</span> Digital first-movers | TymeBank, Discovery Bank, African Bank |
-| <span aria-hidden="true">₿</span> Crypto-asset service providers | Luno, VALR, Flex.one |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3E6" data-icon="bank"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M4 10h16"/></svg></span> Legacy incumbents | Standard Bank, ABSA, Nedbank, FNB |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4F1" data-icon="smartphone"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span> Digital first-movers | TymeBank, Discovery Bank, African Bank |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U20BF" data-icon="bitcoin"><path d="M11.77 19.15c.21.17.45.26.7.26 1.1 0 1.99-.97 1.99-2.17 0-.34-.08-.65-.21-.94"/><path d="M14.25 7.29c-.25-.13-.46-.19-.65-.19-.65 0-1.17.58-1.17 1.29 0 .2.05.38.13.55"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7H6"/><path d="M9.5 2v3M6 19v3M9.5 19v3M6 2v3"/></svg></span> Crypto-asset service providers | Luno, VALR, Flex.one |
 
 <svg role="img" aria-label="Competitive landscape: three tiers — legacy incumbents at four entities for scale, digital first-movers at three for UX, and crypto-asset service providers at three for crypto rails" viewBox="0 0 900 92" style="width:100%;display:block">
 <title>Three competitor tiers and their lessons</title>
@@ -154,11 +154,11 @@ Note: Three competitor tiers, each with a different lesson: incumbents for scale
 
 ---
 
-## <span aria-hidden="true">🏛️</span> The 16 strategic councils (authority map)
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg></span> The 16 strategic councils (authority map)
 
-- <span aria-hidden="true">1️⃣</span> **Tier 1** — C01–C10: Legal-Compliance → Finance-IR
-- <span aria-hidden="true">2️⃣</span> **Tier 2** — C11–C13: Dev-Engineering, Cybersecurity-Intel, Web3-Finance
-- <span aria-hidden="true">3️⃣</span> **Tier 3** — C14–C16: Customer-Success, Product-Management, Banking-Fintech
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U31-UFE0F-U20E3" data-icon="list-ordered-1"><path d="M11 6h9"/><path d="M11 12h9"/><path d="M11 18h9"/><path d="M4 5h2v5"/><path d="M4 14h2v5H4"/></svg></span> **Tier 1** — C01–C10: Legal-Compliance → Finance-IR
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U32-UFE0F-U20E3" data-icon="list-ordered-2"><path d="M11 6h9"/><path d="M11 12h9"/><path d="M11 18h9"/><path d="M4 5h2v5H4v2h2v2H4v3h2"/></svg></span> **Tier 2** — C11–C13: Dev-Engineering, Cybersecurity-Intel, Web3-Finance
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U33-UFE0F-U20E3" data-icon="list-ordered-3"><path d="M11 6h9"/><path d="M11 12h9"/><path d="M11 18h9"/><path d="M4 5h3v2H4v3h3v2H4v5h3"/></svg></span> **Tier 3** — C14–C16: Customer-Success, Product-Management, Banking-Fintech
 
 <svg role="img" aria-label="Council hierarchy centrepiece: a glowing Sparkling Curious SC-MASTER-001 apex branches to three colour-coded tier columns — Tier 1 strategic C01 to C10, Tier 2 technical C11 to C13, Tier 3 customer C14 to C16 — with all sixteen council chips naming each council and its captain" viewBox="0 0 1000 388" style="width:100%;display:block">
 <title>Sparkling Curious council hierarchy — 16 councils in 3 tiers</title>
@@ -176,7 +176,7 @@ Note: Three competitor tiers, each with a different lesson: incumbents for scale
 </defs>
 <ellipse cx="500" cy="28" rx="186" ry="40" style="fill:url(#org-aura)"/>
 <g filter="url(#org-shadow)"><rect x="352" y="6" width="296" height="46" rx="12" style="fill:url(#org-apex);stroke:hsl(var(--highlight));stroke-width:2"/></g>
-<text x="500" y="26" text-anchor="middle" style="fill:hsl(var(--primary-foreground));font-size:13px;font-weight:800;letter-spacing:0.6px">🏛️ SPARKLING CURIOUS</text>
+<g><svg x="490" y="11" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--primary-foreground))" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg><text x="510" y="26" text-anchor="middle" style="fill:hsl(var(--primary-foreground));font-size:13px;font-weight:800;letter-spacing:0.6px"> SPARKLING CURIOUS</text></g>
 <text x="500" y="42" text-anchor="middle" style="fill:hsl(var(--primary-foreground));font-size:9px;letter-spacing:0.4px">SC-MASTER-001 · Mychael (CEO) → Board</text>
 <path d="M500 52 V62 M270 62 H883" style="fill:none;stroke:hsl(var(--highlight) / 0.55);stroke-width:1.6"/>
 <path d="M270 62 V74" style="fill:none;stroke:hsl(var(--zone-docs));stroke-width:3"/>
@@ -227,7 +227,7 @@ Note: Three competitor tiers, each with a different lesson: incumbents for scale
 <linearGradient id="tbar-c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:hsl(var(--zone-stremiium))"/><stop offset="1" style="stop-color:hsl(var(--st-gold-500))"/></linearGradient>
 </defs>
 <rect x="2" y="2" width="456" height="164" rx="10" style="fill:hsl(var(--card) / 0.75);stroke:hsl(var(--border))"/>
-<text x="16" y="22" style="fill:hsl(var(--foreground));font-size:12px;font-weight:800;letter-spacing:0.4px">🏛️ COUNCIL TIER DISTRIBUTION</text>
+<g><svg x="16" y="7" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--foreground))" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg><text x="36" y="22" style="fill:hsl(var(--foreground));font-size:12px;font-weight:800;letter-spacing:0.4px"> COUNCIL TIER DISTRIBUTION</text></g>
 <text x="16" y="63" style="fill:hsl(var(--foreground));font-size:10px">Tier 1 · Strategic</text>
 <rect x="120" y="47" width="286" height="22" rx="5" style="fill:url(#tbar-a)"/>
 <text x="416" y="63" style="fill:hsl(var(--zone-docs-text));font-size:12px;font-weight:800">10</text>
@@ -251,7 +251,7 @@ Note: Sixteen councils in three tiers own every domain decision. The next three 
 
 ---
 
-## <span aria-hidden="true">🏛️</span> Tier 1 — C01–C05
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg></span> Tier 1 — C01–C05
 
 <span style="display:inline-block;font-family:Space Grotesk, Inter, sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.28em;color:hsl(var(--highlight));text-transform:uppercase;margin-bottom:0.4em">02 / The strategic core</span>
 
@@ -263,7 +263,7 @@ Note: Sixteen councils in three tiers own every domain decision. The next three 
 | C04 Strategy-Growth | `C04-chief-strategist` | Market positioning, B-BBEE, growth forecasting |
 | C05 HR-Culture | `C05-chief-people-officer` | SA salary bands, org structure, SASBO |
 
-⚖️ The regulated and organisational core: compliance → operations → knowledge → strategy → people.
+<span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2696-UFE0F" data-icon="scale"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span> The regulated and organisational core: compliance → operations → knowledge → strategy → people.
 <!-- .element: class="fragment" -->
 
 *Source: `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §2 table, rows C01–C05*
@@ -272,7 +272,7 @@ Note: The regulated and organisational core: compliance, operations, knowledge, 
 
 ---
 
-## <span aria-hidden="true">🏛️</span> Tier 1 — C06–C10
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg></span> Tier 1 — C06–C10
 
 <span style="display:inline-block;font-family:Space Grotesk, Inter, sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.28em;color:hsl(var(--highlight));text-transform:uppercase;margin-bottom:0.4em">03 / Build and sell</span>
 
@@ -284,7 +284,7 @@ Note: The regulated and organisational core: compliance, operations, knowledge, 
 | C09 Marketing-Comms | `C09-chief-marketing-officer` | Campaigns, sponsorship, gamified adoption |
 | C10 Finance-IR | `C10-chief-financial-officer` | CAR/Tier1/LCR/NSFR, NIM, NIR, cost-to-income |
 
-⚙️ The build-and-sell half of tier one: infrastructure, distribution, design, marketing, finance.
+<span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2699-UFE0F" data-icon="settings"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span> The build-and-sell half of tier one: infrastructure, distribution, design, marketing, finance.
 <!-- .element: class="fragment" -->
 
 *Source: `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §2 table, rows C06–C10*
@@ -293,7 +293,7 @@ Note: The build-and-sell half of tier one: infrastructure, distribution, design,
 
 ---
 
-## <span aria-hidden="true">🏛️</span> Tier 2 & Tier 3 — C11–C16
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg></span> Tier 2 & Tier 3 — C11–C16
 
 <span style="display:inline-block;font-family:Space Grotesk, Inter, sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.28em;color:hsl(var(--highlight));text-transform:uppercase;margin-bottom:0.4em">04 / Technical and customer</span>
 
@@ -306,7 +306,7 @@ Note: The build-and-sell half of tier one: infrastructure, distribution, design,
 | 3 | C15 Product-Management | `C15-product-management-captain` | Roadmap, parity matrices, feature specs |
 | 3 | C16 Banking-Fintech | `C16-banking-fintech-captain` | CBS signatures, ISO 20022, BankservAfrica, PayShap |
 
-🔐 Engineering, security and Web3 in tier two; customers, product and banking rails in tier three.
+<span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F510" data-icon="lock"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Engineering, security and Web3 in tier two; customers, product and banking rails in tier three.
 <!-- .element: class="fragment" -->
 
 *Source: `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §2 table, rows C11–C16*
@@ -315,7 +315,7 @@ Note: Tiers two and three: engineering, security, and Web3 in tier two; customer
 
 ---
 
-## <span aria-hidden="true">🏦</span> Target dossier roster — 17 entities
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3E6" data-icon="bank"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M4 10h16"/></svg></span> Target dossier roster — 17 entities
 
 | Domain group | Entities |
 |---|---|
@@ -378,7 +378,7 @@ Each entity has lead councils (e.g. Standard Bank → C16, C10; Luno → C13, C0
 <linearGradient id="dst-e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:hsl(var(--highlight))"/><stop offset="1" style="stop-color:hsl(var(--st-gold-400))"/></linearGradient>
 </defs>
 <rect x="2" y="2" width="456" height="192" rx="10" style="fill:hsl(var(--card) / 0.75);stroke:hsl(var(--border))"/>
-<text x="14" y="21" style="fill:hsl(var(--foreground));font-size:11px;font-weight:800;letter-spacing:0.4px">🏦 GRADED TARGETS BY DOMAIN GROUP — 17</text>
+<g><svg x="14" y="6" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--foreground))" aria-hidden="true" focusable="false" data-glyph="U1F3E6" data-icon="bank"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M4 10h16"/></svg><text x="34" y="21" style="fill:hsl(var(--foreground));font-size:11px;font-weight:800;letter-spacing:0.4px"> GRADED TARGETS BY DOMAIN GROUP — 17</text></g>
 <text x="14" y="52" style="fill:hsl(var(--foreground));font-size:9px">01 SA traditional</text><rect x="120" y="41" width="260" height="16" rx="4" style="fill:url(#dst-a)"/><text x="388" y="53" style="fill:hsl(var(--zone-docs-text));font-size:10px;font-weight:800">5</text>
 <text x="14" y="76" style="fill:hsl(var(--foreground));font-size:9px">02 Global banking</text><rect x="120" y="65" width="104" height="16" rx="4" style="fill:url(#dst-b)"/><text x="232" y="77" style="fill:hsl(var(--zone-stremiium-text));font-size:10px;font-weight:800">2</text>
 <text x="14" y="100" style="fill:hsl(var(--foreground));font-size:9px">03 Neobanks</text><rect x="120" y="89" width="104" height="16" rx="4" style="fill:url(#dst-c)"/><text x="232" y="101" style="fill:hsl(var(--zone-execution-text));font-size:10px;font-weight:800">2</text>
@@ -397,7 +397,7 @@ Note: Seventeen graded target entities across six domain groups, each with an as
 
 ---
 
-## <span aria-hidden="true">📁</span> Mandatory dossier template + depth bar
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4C1" data-icon="folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span> Mandatory dossier template + depth bar
 
 <span style="display:inline-block;font-family:Space Grotesk, Inter, sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.28em;color:hsl(var(--highlight));text-transform:uppercase;margin-bottom:0.4em">05 / Evidence architecture</span>
 
@@ -416,7 +416,7 @@ Every dossier folder contains:
 <defs>
 <linearGradient id="fld-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:hsl(var(--primary))"/><stop offset="0.7" style="stop-color:hsl(var(--highlight))"/><stop offset="1" style="stop-color:hsl(var(--st-gold-400))"/></linearGradient>
 </defs>
-<rect x="8" y="10" width="150" height="34" rx="8" style="fill:hsl(var(--zone-docs) / 0.20);stroke:hsl(var(--zone-docs))"/><text x="20" y="31" style="fill:hsl(var(--zone-docs-text));font-size:10px;font-weight:800">📁 dossier /</text>
+<rect x="8" y="10" width="150" height="34" rx="8" style="fill:hsl(var(--zone-docs) / 0.20);stroke:hsl(var(--zone-docs))"/><g><svg x="20" y="16" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-docs-text))" aria-hidden="true" focusable="false" data-glyph="U1F4C1" data-icon="folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><text x="40" y="31" style="fill:hsl(var(--zone-docs-text));font-size:10px;font-weight:800"> dossier /</text></g>
 <path d="M158 27 H186 M186 27 V92 M186 92 H206" style="fill:none;stroke:hsl(var(--highlight));stroke-width:1.6"/>
 <rect x="206" y="10" width="176" height="34" rx="8" style="fill:hsl(var(--card));stroke:hsl(var(--zone-prompts) / 0.8)"/><text x="218" y="31" style="fill:hsl(var(--foreground));font-size:9.5px;font-weight:700">README.md · index</text>
 <rect x="206" y="52" width="176" height="34" rx="8" style="fill:hsl(var(--card));stroke:hsl(var(--zone-execution) / 0.8)"/><text x="218" y="73" style="fill:hsl(var(--foreground));font-size:9.5px;font-weight:700">01 … 08 sections</text>
@@ -441,7 +441,7 @@ Note: Eight fixed sections plus a machine-readable evidence ledger per entity, w
 
 ---
 
-## <span aria-hidden="true">🔬</span> The four evidentiary outputs
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F52C" data-icon="microscope"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span> The four evidentiary outputs
 
 Every REA dossier file partitions findings into exactly:
 
@@ -454,16 +454,16 @@ Every REA dossier file partitions findings into exactly:
 <linearGradient id="evd-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:hsl(var(--st-warning) / 0.28)"/><stop offset="1" style="stop-color:hsl(var(--st-warning) / 0.05)"/></linearGradient>
 <linearGradient id="evd-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:hsl(var(--st-danger) / 0.28)"/><stop offset="1" style="stop-color:hsl(var(--st-danger) / 0.05)"/></linearGradient>
 </defs>
-<rect x="8" y="8" width="394" height="96" rx="10" style="fill:url(#evd-a);stroke:hsl(var(--zone-docs));stroke-width:1.5"/><text x="24" y="34" style="fill:hsl(var(--zone-docs-text));font-size:14px;font-weight:800">👁️ 1 · EVIDENCE (SEEN)</text><text x="24" y="54" style="fill:hsl(var(--foreground));font-size:9.5px">verifiable strings · bytecode · signatures</text><text x="24" y="70" style="fill:hsl(var(--foreground));font-size:9.5px">network calls · public filings · fee schedules</text><text x="24" y="90" style="fill:hsl(var(--zone-docs-text));font-size:9px;font-weight:800">each item cites its source</text>
-<rect x="418" y="8" width="394" height="96" rx="10" style="fill:url(#evd-b);stroke:hsl(var(--zone-stremiium));stroke-width:1.5"/><text x="434" y="34" style="fill:hsl(var(--zone-stremiium-text));font-size:14px;font-weight:800">🧩 2 · RECOVERED GRAPH</text><text x="434" y="54" style="fill:hsl(var(--foreground));font-size:9.5px">logical architecture · state machines</text><text x="434" y="70" style="fill:hsl(var(--foreground));font-size:9.5px">data models derived from seen evidence</text><text x="434" y="90" style="fill:hsl(var(--zone-stremiium-text));font-size:9px;font-weight:800">synthesised, never invented</text>
-<rect x="8" y="120" width="394" height="96" rx="10" style="fill:url(#evd-c);stroke:hsl(var(--st-warning));stroke-width:1.5"/><text x="24" y="146" style="fill:hsl(var(--st-warning));font-size:14px;font-weight:800">🚧 3 · LIMITATIONS</text><text x="24" y="166" style="fill:hsl(var(--foreground));font-size:9.5px">obfuscated sections · stripped symbols</text><text x="24" y="182" style="fill:hsl(var(--foreground));font-size:9.5px">DRM · WAF blocking</text><text x="24" y="202" style="fill:hsl(var(--st-warning));font-size:9px;font-weight:800">known boundaries, stated openly</text>
-<rect x="418" y="120" width="394" height="96" rx="10" style="fill:url(#evd-d);stroke:hsl(var(--st-danger));stroke-width:1.5"/><text x="434" y="146" style="fill:hsl(var(--st-danger));font-size:14px;font-weight:800">❓ 4 · UNKNOWNS</text><text x="434" y="166" style="fill:hsl(var(--foreground));font-size:9.5px">proprietary server-side computation</text><text x="434" y="182" style="fill:hsl(var(--foreground));font-size:9.5px">private APIs · unreachable logic</text><text x="434" y="202" style="fill:hsl(var(--st-danger));font-size:9px;font-weight:800">unresolved, named explicitly</text>
+<rect x="8" y="8" width="394" height="96" rx="10" style="fill:url(#evd-a);stroke:hsl(var(--zone-docs));stroke-width:1.5"/><g><svg x="24" y="19" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-docs-text))" aria-hidden="true" focusable="false" data-glyph="U1F441-UFE0F" data-icon="eye"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><text x="44" y="34" style="fill:hsl(var(--zone-docs-text));font-size:14px;font-weight:800"> 1 · EVIDENCE (SEEN)</text></g><text x="24" y="54" style="fill:hsl(var(--foreground));font-size:9.5px">verifiable strings · bytecode · signatures</text><text x="24" y="70" style="fill:hsl(var(--foreground));font-size:9.5px">network calls · public filings · fee schedules</text><text x="24" y="90" style="fill:hsl(var(--zone-docs-text));font-size:9px;font-weight:800">each item cites its source</text>
+<rect x="418" y="8" width="394" height="96" rx="10" style="fill:url(#evd-b);stroke:hsl(var(--zone-stremiium));stroke-width:1.5"/><g><svg x="434" y="19" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-stremiium-text))" aria-hidden="true" focusable="false" data-glyph="U1F9E9" data-icon="puzzle"><path d="M12 2a3 3 0 0 0-3 3v1a2 2 0 0 0-4 0v1H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1v1a2 2 0 0 0 4 0v-1a3 3 0 0 1 6 0v1a2 2 0 0 0 4 0v-1h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-1V6a2 2 0 0 0-4 0V5a3 3 0 0 0-3-3Z"/></svg><text x="454" y="34" style="fill:hsl(var(--zone-stremiium-text));font-size:14px;font-weight:800"> 2 · RECOVERED GRAPH</text></g><text x="434" y="54" style="fill:hsl(var(--foreground));font-size:9.5px">logical architecture · state machines</text><text x="434" y="70" style="fill:hsl(var(--foreground));font-size:9.5px">data models derived from seen evidence</text><text x="434" y="90" style="fill:hsl(var(--zone-stremiium-text));font-size:9px;font-weight:800">synthesised, never invented</text>
+<rect x="8" y="120" width="394" height="96" rx="10" style="fill:url(#evd-c);stroke:hsl(var(--st-warning));stroke-width:1.5"/><g><svg x="24" y="131" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--st-warning))" aria-hidden="true" focusable="false" data-glyph="U1F6A7" data-icon="construction"><path d="M2 18h20"/><path d="m6 18 2-8h8l2 8"/><path d="M8 10V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4"/></svg><text x="44" y="146" style="fill:hsl(var(--st-warning));font-size:14px;font-weight:800"> 3 · LIMITATIONS</text></g><text x="24" y="166" style="fill:hsl(var(--foreground));font-size:9.5px">obfuscated sections · stripped symbols</text><text x="24" y="182" style="fill:hsl(var(--foreground));font-size:9.5px">DRM · WAF blocking</text><text x="24" y="202" style="fill:hsl(var(--st-warning));font-size:9px;font-weight:800">known boundaries, stated openly</text>
+<rect x="418" y="120" width="394" height="96" rx="10" style="fill:url(#evd-d);stroke:hsl(var(--st-danger));stroke-width:1.5"/><g><svg x="434" y="131" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--st-danger))" aria-hidden="true" focusable="false" data-glyph="U2753" data-icon="circle-help"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><text x="454" y="146" style="fill:hsl(var(--st-danger));font-size:14px;font-weight:800"> 4 · UNKNOWNS</text></g><text x="434" y="166" style="fill:hsl(var(--foreground));font-size:9.5px">proprietary server-side computation</text><text x="434" y="182" style="fill:hsl(var(--foreground));font-size:9.5px">private APIs · unreachable logic</text><text x="434" y="202" style="fill:hsl(var(--st-danger));font-size:9px;font-weight:800">unresolved, named explicitly</text>
 </svg>
 
-1. 👁️ **Evidence (Seen)** — verifiable strings, bytecode, function signatures, network calls, public filings, published fee schedules. Each item cites its source
-2. 🧩 **Recovered Graph (Synthesised)** — logical architecture, state machines, data models derived from seen evidence
-3. <span class="fragment">🚧 **Limitations (Known Boundaries)** — obfuscated sections, stripped symbols, DRM, WAF blocking</span>
-4. <span class="fragment">❓ **Unknowns (Unresolved)** — proprietary server-side computation, private APIs, unreachable logic</span>
+1. <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F441-UFE0F" data-icon="eye"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span> **Evidence (Seen)** — verifiable strings, bytecode, function signatures, network calls, public filings, published fee schedules. Each item cites its source
+2. <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F9E9" data-icon="puzzle"><path d="M12 2a3 3 0 0 0-3 3v1a2 2 0 0 0-4 0v1H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1v1a2 2 0 0 0 4 0v-1a3 3 0 0 1 6 0v1a2 2 0 0 0 4 0v-1h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-1V6a2 2 0 0 0-4 0V5a3 3 0 0 0-3-3Z"/></svg></span> **Recovered Graph (Synthesised)** — logical architecture, state machines, data models derived from seen evidence
+3. <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F6A7" data-icon="construction"><path d="M2 18h20"/><path d="m6 18 2-8h8l2 8"/><path d="M8 10V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4"/></svg></span> **Limitations (Known Boundaries)** — obfuscated sections, stripped symbols, DRM, WAF blocking</span>
+4. <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2753" data-icon="circle-help"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span> **Unknowns (Unresolved)** — proprietary server-side computation, private APIs, unreachable logic</span>
 
 *Source: `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §5*
 
@@ -471,7 +471,7 @@ Note: The four buckets are non-negotiable: what was directly seen, what was deri
 
 ---
 
-## <span aria-hidden="true">🔐</span> The honesty rule
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F510" data-icon="lock"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> The honesty rule
 
 <span style="display:inline-block;font-family:Space Grotesk, Inter, sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.28em;color:hsl(var(--highlight));text-transform:uppercase;margin-bottom:0.4em">06 / Evidentiary honesty · §5–6</span>
 
@@ -494,7 +494,7 @@ Note: The honesty rule is why decks and dossiers alike distinguish public-source
 
 ---
 
-## <span aria-hidden="true">🎯</span> Strategic filter — ADOPT / ADAPT / AVOID / BEAT
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3AF" data-icon="target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Strategic filter — ADOPT / ADAPT / AVOID / BEAT
 
 Every dossier must end by classifying each major finding as:
 
@@ -507,16 +507,16 @@ Every dossier must end by classifying each major finding as:
 <linearGradient id="vrd-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:hsl(var(--st-warning) / 0.28)"/><stop offset="1" style="stop-color:hsl(var(--st-warning) / 0.05)"/></linearGradient>
 <linearGradient id="vrd-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:hsl(var(--st-danger) / 0.28)"/><stop offset="1" style="stop-color:hsl(var(--st-danger) / 0.05)"/></linearGradient>
 </defs>
-<rect x="8" y="8" width="394" height="86" rx="10" style="fill:url(#vrd-a);stroke:hsl(var(--primary));stroke-width:1.5"/><text x="24" y="38" style="fill:hsl(var(--primary));font-size:18px;font-weight:800;letter-spacing:1px">✅ ADOPT</text><text x="24" y="62" style="fill:hsl(var(--foreground));font-size:10px">proven mechanic to reproduce</text><text x="24" y="80" style="fill:hsl(var(--muted-foreground));font-size:9px">with the improvement it makes</text>
-<rect x="418" y="8" width="394" height="86" rx="10" style="fill:url(#vrd-b);stroke:hsl(var(--st-gold-600));stroke-width:1.5"/><text x="434" y="38" style="fill:hsl(var(--st-gold-600));font-size:18px;font-weight:800;letter-spacing:1px">🔧 ADAPT</text><text x="434" y="62" style="fill:hsl(var(--foreground));font-size:10px">right idea, wrong cost / regulatory fit</text><text x="434" y="80" style="fill:hsl(var(--muted-foreground));font-size:9px">state how Stremiium changes it</text>
-<rect x="8" y="106" width="394" height="86" rx="10" style="fill:url(#vrd-c);stroke:hsl(var(--st-warning));stroke-width:1.5"/><text x="24" y="136" style="fill:hsl(var(--st-warning));font-size:18px;font-weight:800;letter-spacing:1px">⛔ AVOID</text><text x="24" y="160" style="fill:hsl(var(--foreground));font-size:10px">liability, lock-in, compliance trap</text><text x="24" y="178" style="fill:hsl(var(--muted-foreground));font-size:9px">refuse to reproduce, with reason</text>
-<rect x="418" y="106" width="394" height="86" rx="10" style="fill:url(#vrd-d);stroke:hsl(var(--st-danger));stroke-width:1.5"/><text x="434" y="136" style="fill:hsl(var(--st-danger));font-size:18px;font-weight:800;letter-spacing:1px">⚔️ BEAT</text><text x="434" y="160" style="fill:hsl(var(--foreground));font-size:10px">competitor weakness to attack</text><text x="434" y="178" style="fill:hsl(var(--muted-foreground));font-size:9px">explicit, evidenced counter-play</text>
+<rect x="8" y="8" width="394" height="86" rx="10" style="fill:url(#vrd-a);stroke:hsl(var(--primary));stroke-width:1.5"/><g><svg x="24" y="23" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--primary))" aria-hidden="true" focusable="false" data-glyph="U2705" data-icon="circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><text x="44" y="38" style="fill:hsl(var(--primary));font-size:18px;font-weight:800;letter-spacing:1px"> ADOPT</text></g><text x="24" y="62" style="fill:hsl(var(--foreground));font-size:10px">proven mechanic to reproduce</text><text x="24" y="80" style="fill:hsl(var(--muted-foreground));font-size:9px">with the improvement it makes</text>
+<rect x="418" y="8" width="394" height="86" rx="10" style="fill:url(#vrd-b);stroke:hsl(var(--st-gold-600));stroke-width:1.5"/><g><svg x="434" y="23" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--st-gold-600))" aria-hidden="true" focusable="false" data-glyph="U1F527" data-icon="wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg><text x="454" y="38" style="fill:hsl(var(--st-gold-600));font-size:18px;font-weight:800;letter-spacing:1px"> ADAPT</text></g><text x="434" y="62" style="fill:hsl(var(--foreground));font-size:10px">right idea, wrong cost / regulatory fit</text><text x="434" y="80" style="fill:hsl(var(--muted-foreground));font-size:9px">state how Stremiium changes it</text>
+<rect x="8" y="106" width="394" height="86" rx="10" style="fill:url(#vrd-c);stroke:hsl(var(--st-warning));stroke-width:1.5"/><g><svg x="24" y="121" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--st-warning))" aria-hidden="true" focusable="false" data-glyph="U26D4" data-icon="ban"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg><text x="44" y="136" style="fill:hsl(var(--st-warning));font-size:18px;font-weight:800;letter-spacing:1px"> AVOID</text></g><text x="24" y="160" style="fill:hsl(var(--foreground));font-size:10px">liability, lock-in, compliance trap</text><text x="24" y="178" style="fill:hsl(var(--muted-foreground));font-size:9px">refuse to reproduce, with reason</text>
+<rect x="418" y="106" width="394" height="86" rx="10" style="fill:url(#vrd-d);stroke:hsl(var(--st-danger));stroke-width:1.5"/><g><svg x="434" y="121" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--st-danger))" aria-hidden="true" focusable="false" data-glyph="U2694-UFE0F" data-icon="swords"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m9.5 17.5 11.5-11.5V3h-3L6.5 14.5"/><path d="m11 19-6-6"/><path d="m8 16-4 4"/><path d="m5 21-2-2"/></svg><text x="454" y="136" style="fill:hsl(var(--st-danger));font-size:18px;font-weight:800;letter-spacing:1px"> BEAT</text></g><text x="434" y="160" style="fill:hsl(var(--foreground));font-size:10px">competitor weakness to attack</text><text x="434" y="178" style="fill:hsl(var(--muted-foreground));font-size:9px">explicit, evidenced counter-play</text>
 </svg>
 
-- ✅ **ADOPT** — proven mechanic Stremiium should reproduce (with the improvement it makes)
-- 🔧 **ADAPT** — right idea, wrong cost model/regulatory fit; Stremiium changes it (state how)
-- <span class="fragment">⛔ **AVOID** — a liability, lock-in, or compliance trap Stremiium refuses to reproduce</span>
-- <span class="fragment">⚔️ **BEAT** — a competitor weakness Stremiium explicitly attacks</span>
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2705" data-icon="circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> **ADOPT** — proven mechanic Stremiium should reproduce (with the improvement it makes)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F527" data-icon="wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span> **ADAPT** — right idea, wrong cost model/regulatory fit; Stremiium changes it (state how)
+- <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U26D4" data-icon="ban"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></span> **AVOID** — a liability, lock-in, or compliance trap Stremiium refuses to reproduce</span>
+- <span class="fragment"><span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2694-UFE0F" data-icon="swords"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m9.5 17.5 11.5-11.5V3h-3L6.5 14.5"/><path d="m11 19-6-6"/><path d="m8 16-4 4"/><path d="m5 21-2-2"/></svg></span> **BEAT** — a competitor weakness Stremiium explicitly attacks</span>
 
 *Source: `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §7*
 
@@ -524,7 +524,7 @@ Note: Research is only useful when it ends in a decision. The four-verdict filte
 
 ---
 
-## <span aria-hidden="true">⚙️</span> Engineering anchors & token economics
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2699-UFE0F" data-icon="settings"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span> Engineering anchors & token economics
 
 <svg role="img" aria-label="Isometric seven-layer architecture stack: CLIENT React Native and Next.js 15; API GATEWAY GraphQL and Kong; CORE BANKING Mambu on AWS af-south-1; PAYMENTS BankservAfrica and PayShap; WEB3 Polygon and MPC wallets; EVENTS Apache Kafka; DATA PostgreSQL, Redis and The Graph" viewBox="0 0 640 316" style="width:100%;max-width:640px;display:block">
 <title>Target architecture stack — seven isometric layers</title>
@@ -560,7 +560,7 @@ Note: Research is only useful when it ends in a decision. The four-verdict filte
 <radialGradient id="stm-core" cx="45%" cy="40%" r="65%"><stop offset="0" style="stop-color:hsl(var(--primary) / 0.42)"/><stop offset="1" style="stop-color:hsl(var(--primary) / 0.04)"/></radialGradient>
 <linearGradient id="stm-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:hsl(var(--primary))"/><stop offset="0.6" style="stop-color:hsl(var(--highlight))"/><stop offset="1" style="stop-color:hsl(var(--st-gold-400))"/></linearGradient>
 </defs>
-<text x="160" y="16" text-anchor="middle" style="fill:hsl(var(--foreground));font-size:13px;font-weight:800;letter-spacing:1px">🪙 $STM TOKENOMICS</text>
+<g><svg x="150" y="1" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--foreground))" aria-hidden="true" focusable="false" data-glyph="U1FA99" data-icon="coins"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><text x="170" y="16" text-anchor="middle" style="fill:hsl(var(--foreground));font-size:13px;font-weight:800;letter-spacing:1px"> $STM TOKENOMICS</text></g>
 <circle cx="160" cy="112" r="74" style="fill:url(#stm-core);stroke:hsl(var(--primary) / 0.30)"/>
 <circle cx="160" cy="112" r="70" style="fill:none;stroke:hsl(var(--muted) / 0.35);stroke-width:14"/>
 <circle cx="160" cy="112" r="70" transform="rotate(-90 160 112)" style="fill:none;stroke:url(#stm-ring);stroke-width:14;stroke-linecap:round;stroke-dasharray:219.9 439.8"/>
@@ -588,7 +588,7 @@ Note: The target stack anchors the whole program: Mambu for core banking, Bankse
 
 ---
 
-## <span aria-hidden="true">🏁</span> Closing — the governing rule
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3C1" data-icon="flag"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span> Closing — the governing rule
 
 <span style="display:inline-block;font-family:Space Grotesk, Inter, sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.28em;color:hsl(var(--highlight));text-transform:uppercase;margin-bottom:0.4em">07 / The standing instruction</span>
 

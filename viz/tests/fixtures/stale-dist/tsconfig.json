@@ -1,0 +1,10 @@
+{
+  "compilerOptions": { "target": "ES2022", "noEmit": true },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".next-stale-fixture/types/**/*.ts",
+    "next-env.d.ts"
+  ],
+  "_comment": "NEGATIVE-TEST FIXTURE ONLY — stale dist ref for V20; never used by default runs."
+}

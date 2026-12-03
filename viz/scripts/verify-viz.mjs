@@ -10,19 +10,26 @@
  *   3. SOURCE — key app/lib/scripts files exist.
  *   4. A11Y STATIC — "use client" on interactive components, reduced-motion
  *      media query, app-shell skip link + main landmark, file-tree
- *      role="tree" (chart aria check is warn-level only).
+ *      role="tree"; V21 WCAG 4.5:1 on every normal-text token pair.
  *   5. NO-HEX DRIFT — no hardcoded hex colors outside lib/brand.ts and
  *      app/globals.css (VIZ-017 single-source rule).
+ *   6. STABILITY — V20: next-env.d.ts / tsconfig.json must not reference a
+ *      dist dir that is absent on disk (recurring dev-server SyntaxError).
  *
  * Usage:
  *   node scripts/verify-viz.mjs [--snapshots <dir>] [--report <file>]
+ *       [--config-root <dir>] [--css <file>]
+ *
+ * `--config-root` and `--css` are NON-DESTRUCTIVE QA overrides: a reviewer can
+ * point V20/V21 at a negative-test fixture without editing the real
+ * next-env.d.ts / tsconfig.json / globals.css. Defaults are the live files.
  *
  * Output: one line per check — "[PASS]|[FAIL]|[WARN] <check> — <detail>",
  * then a summary. Exit-code contract (fail-closed, precedence 4 > 1 > 2 > 3 > 0):
  *   0  all checks pass (WARN-level findings never change the exit code)
  *   1  shape/contract errors — malformed snapshot shapes or no-hex drift
  *   2  coverage errors — count reconciliation, prompt register, decks, source
- *   3  a11y static check failures
+ *   3  a11y static check failures (including V21 contrast < 4.5:1)
  *   4  unexpected exception — the run is incomplete; fix script/input and re-run
  * When several classes fail, the lowest class wins (most fundamental first).
  */
@@ -31,11 +38,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const VIZ_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+/** True only for direct `node scripts/verify-viz.mjs`; false when unit tests import helpers. */
+const isMain = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 // ---------------------------------------------------------------- args -----
 const args = process.argv.slice(2);
-if (args.includes("--help") || args.includes("-h")) {
-  console.log("usage: node scripts/verify-viz.mjs [--snapshots <dir>] [--report <file>]");
+if (isMain && (args.includes("--help") || args.includes("-h"))) {
+  console.log(
+    "usage: node scripts/verify-viz.mjs [--snapshots <dir>] [--report <file>] " +
+      "[--config-root <dir>] [--css <file>]"
+  );
   process.exit(0);
 }
 function argValue(flag) {
@@ -74,6 +86,10 @@ const SOURCE_FILES = [
 const PROMPTS_DIR = path.resolve(VIZ_ROOT, "..", "prompts", "viz"); // ../prompts/viz from the viz dir
 const GLOBALS_CSS = path.join(VIZ_ROOT, "app", "globals.css");
 const HEX_EXEMPT = new Set([GLOBALS_CSS, path.join(VIZ_ROOT, "lib", "brand.ts")]);
+/** V20 scans this root; override points at tests/fixtures/stale-dist for the negative test. */
+const CONFIG_ROOT = path.resolve(VIZ_ROOT, argValue("--config-root") ?? ".");
+/** V21 parses CSS tokens from this file; override points at the contrast-fail fixture. */
+const CSS_FILE = argValue("--css") ? path.resolve(VIZ_ROOT, argValue("--css")) : GLOBALS_CSS;
 
 // ------------------------------------------------------------- helpers -----
 const rel = (p) => path.relative(VIZ_ROOT, p) || p;
@@ -129,6 +145,19 @@ function findComponents(basenameRe) {
   return sourceFiles([".tsx"]).filter((f) => basenameRe.test(path.basename(f)));
 }
 
+/** Canonical first-segment zone mapping — mirrors lib/brand.ts `zoneOf`. */
+export function zoneOfPath(p) {
+  const first = String(p).split("/")[0];
+  switch (first) {
+    case "docs": return "docs";
+    case "prompts": return "prompts";
+    case "execution": return "execution";
+    case ".stremiium": return "stremiium";
+    case "rea": return "rea";
+    default: return "other";
+  }
+}
+
 // -------------------------------------------------------- run plumbing -----
 const snap = {}; // parsed snapshot payloads, filled by V01
 const results = [];
@@ -167,16 +196,24 @@ function run(check) {
 }
 
 // -------------------------------------------------- 1. snapshot shapes -----
-function checkSnapshotsParse() {
+/** Pure parser used by V01 and by the snapshot-parser unit tests. */
+export function parseSnapshotFiles(dir) {
+  const payloads = {};
   const unreadable = [];
   for (const f of SNAP_FILES) {
-    const file = path.join(SNAP_DIR, f);
+    const file = path.join(dir, f);
     try {
-      snap[f.slice(0, -5)] = JSON.parse(fs.readFileSync(file, "utf8"));
+      payloads[f.slice(0, -5)] = JSON.parse(fs.readFileSync(file, "utf8"));
     } catch (e) {
       unreadable.push(fs.existsSync(file) ? `${f} (invalid JSON: ${e.message})` : `${f} (missing)`);
     }
   }
+  return { payloads, unreadable };
+}
+
+function checkSnapshotsParse() {
+  const { payloads, unreadable } = parseSnapshotFiles(SNAP_DIR);
+  Object.assign(snap, payloads);
   return unreadable.length
     ? bad(`${unreadable.length}/5 snapshot files unreadable: ${unreadable.join("; ")}`)
     : ok(`all 5 snapshot files exist and parse (${rel(SNAP_DIR)})`);
@@ -203,6 +240,8 @@ function checkTreeShape() {
     else files++;
     if (typeof n.size !== "number" || !Number.isFinite(n.size) || n.size < 0) errs.push(`${id}: size invalid`);
     if (!ZONES.includes(n.zone)) errs.push(`${id}: zone "${String(n.zone)}" not in the 6 zones (${ZONES.join("|")})`);
+    else if (n.zone !== zoneOfPath(n.path))
+      errs.push(`${id}: zone "${n.zone}" disagrees with canonical mapping for "${n.path}" → "${zoneOfPath(n.path)}"`);
     if (n.children !== undefined) {
       if (!Array.isArray(n.children)) errs.push(`${id}: children is not an array`);
       else n.children.forEach(visit);
@@ -420,21 +459,25 @@ function checkCoverageCounts() {
     : ok(`tree.json walks to ${files} files / ${dirs} dirs — both === stats.totalFiles (${s.totalFiles}) / stats.totalDirs (${s.totalDirs})`);
 }
 
-function checkCoverageHistory() {
-  const cj = snap.commits;
-  const s = snap.stats;
-  if (!cj || !Array.isArray(cj.commits)) return bad("commits.json unavailable — see V01");
-  if (!s || typeof s !== "object") return bad("stats.json unavailable — see V01");
-  const errs = [];
-  if (cj.commits.length !== s.totalCommits)
-    errs.push(`commits.json length ${cj.commits.length} ≠ stats.totalCommits ${s.totalCommits}`);
-  const churn = Array.isArray(s.churnTop) ? s.churnTop : [];
+/** Pure churn/history reconciliation used by V08 and the churn unit tests. */
+export function reconcileChurn(commits, stats) {
+  if (!Array.isArray(commits)) return { ok: false, reasons: ["commits.json unavailable"] };
+  if (!stats || typeof stats !== "object") return { ok: false, reasons: ["stats.json unavailable"] };
+  const reasons = [];
+  if (commits.length !== stats.totalCommits)
+    reasons.push(`commits.json length ${commits.length} ≠ stats.totalCommits ${stats.totalCommits}`);
+  const churn = Array.isArray(stats.churnTop) ? stats.churnTop : [];
   const zero = churn.filter((e) => !(e && typeof e.commits === "number" && e.commits >= 1));
   if (zero.length)
-    errs.push(`${zero.length} churnTop entries have commits < 1: ${cap(zero.map((e) => e?.path ?? "?"))}`);
-  return errs.length
-    ? bad(errs.join("; "))
-    : ok(`commits ${cj.commits.length} === stats.totalCommits ${s.totalCommits}; churnTop ${churn.length} entries all have commits ≥ 1`);
+    reasons.push(`${zero.length} churnTop entries have commits < 1: ${cap(zero.map((e) => e?.path ?? "?"))}`);
+  return { ok: reasons.length === 0, reasons, commits: commits.length, totalCommits: stats.totalCommits, churnCount: churn.length };
+}
+
+function checkCoverageHistory() {
+  const r = reconcileChurn(snap.commits?.commits, snap.stats);
+  return r.ok
+    ? ok(`commits ${r.commits} === stats.totalCommits ${r.totalCommits}; churnTop ${r.churnCount} entries all have commits ≥ 1`)
+    : bad(r.reasons.join("; "));
 }
 
 function checkPromptsRegister() {
@@ -618,6 +661,45 @@ const LINK_EXCEPTIONS = new Set([
   "docs/governance/unconsolidated/README.md",
 ]);
 
+/** A raw markdown claim is a repo path only if it is not a URL/anchor/mailto and ends in a file extension. */
+export function looksLikeRepoPath(raw) {
+  const t = String(raw).trim();
+  if (!t || t.startsWith("http") || t.startsWith("#") || t.startsWith("mailto:")) return false;
+  return /[\w-]+\.[a-z]{2,4}$/i.test(t.split("#")[0]);
+}
+
+/** Strip an in-page anchor from a raw claim before filesystem resolution. */
+export function normalizeClaimPath(raw) {
+  return String(raw).trim().split("#")[0];
+}
+
+/** Pure markdown claim scanner: `](target)` links + backtick-quoted repo paths. */
+export function extractClaimPaths(text) {
+  const found = new Set();
+  for (const m of String(text).matchAll(/\]\(([^)\s]+)\)/g)) found.add(m[1]);
+  for (const m of String(text).matchAll(/`([\w./-]+\/[\w./-]+\.[a-z]{2,4})`/g)) found.add(m[1]);
+  return found;
+}
+
+/** Resolve claims against repo root, referring file's dir and viz root. */
+export function resolveClaimPaths(file, repoRoot, vizRoot, rawPaths) {
+  const broken = [];
+  let scanned = 0;
+  for (const raw of rawPaths) {
+    if (!looksLikeRepoPath(raw)) continue;
+    const t = normalizeClaimPath(raw);
+    if (LINK_EXCEPTIONS.has(t)) continue; // documented explanatory reference
+    scanned++;
+    const candidates = [
+      path.resolve(repoRoot, t),
+      path.resolve(path.dirname(file), t),
+      path.resolve(vizRoot, t),
+    ];
+    if (!candidates.some((c) => fs.existsSync(c))) broken.push(`${rel(file)} → ${t}`);
+  }
+  return { scanned, broken };
+}
+
 function checkLinksResolve() {
   const repoRoot = path.resolve(VIZ_ROOT, "..");
   const targets = [
@@ -636,29 +718,9 @@ function checkLinksResolve() {
     if (!fs.existsSync(file)) continue;
     const text = readText(file);
     if (text === null) continue;
-    const found = new Set();
-    // markdown link targets: ](path)
-    for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) found.add(m[1]);
-    // backtick-quoted paths that look like repo paths (contain a / and a file extension)
-    for (const m of text.matchAll(/`([\w./-]+\/[\w./-]+\.[a-z]{2,4})`/g)) found.add(m[1]);
-
-    for (const raw of found) {
-      let t = raw.trim();
-      if (!t || t.startsWith("http") || t.startsWith("#") || t.startsWith("mailto:")) continue;
-      t = t.split("#")[0];
-      if (!t || !/[\w-]+\.[a-z]{2,4}$/i.test(t)) continue; // not a file path
-      if (LINK_EXCEPTIONS.has(t)) continue; // documented explanatory reference
-      scanned++;
-      // Resolve relative to the repo root AND to the referring file's own
-      // directory — viz/README.md uses file-relative links ("../REGISTRIES.md"
-      // style), the root README uses repo-relative ones.
-      const candidates = [
-        path.resolve(repoRoot, t),
-        path.resolve(path.dirname(file), t),
-        path.resolve(VIZ_ROOT, t),
-      ];
-      if (!candidates.some((c) => fs.existsSync(c))) broken.push(`${rel(file)} → ${t}`);
-    }
+    const r = resolveClaimPaths(file, repoRoot, VIZ_ROOT, extractClaimPaths(text));
+    broken.push(...r.broken);
+    scanned += r.scanned;
   }
 
   return broken.length
@@ -784,28 +846,166 @@ function checkFeatureContracts() {
 function checkNoStaleDistRefs() {
   // Only config that the dev server WATCHES can be poisoned by a stale dist
   // path. Build scripts that merely mention cleanup names are exempt.
+  // CONFIG_ROOT is normally VIZ_ROOT; the --config-root override lets QA prove
+  // the gate fails on a fake ref without touching production config.
   const files = ["next-env.d.ts", "tsconfig.json"];
   const refs = [];
   for (const f of files) {
-    const p = path.join(VIZ_ROOT, f);
+    const p = path.join(CONFIG_ROOT, f);
     if (!fs.existsSync(p)) continue;
     const text = readText(p);
     if (text === null) continue;
     for (const m of text.matchAll(/\.next-[A-Za-z0-9_-]+/g)) {
       const dir = m[0];
       if (dir === ".next-dev") continue; // canonical live dist
-      if (!fs.existsSync(path.join(VIZ_ROOT, dir))) {
+      if (!fs.existsSync(path.join(CONFIG_ROOT, dir))) {
         refs.push(`${f}: ${dir} (missing on disk)`);
       }
     }
   }
   return refs.length
     ? bad(`stale dist reference(s) that cause dev-server SyntaxErrors: ${cap(refs)}`)
-    : ok("no stale dist references in dev config/build scripts");
+    : ok(`no stale dist references in ${files.join(" + ")} (${rel(CONFIG_ROOT)}; .next-dev is the canonical live dist)`);
+}
+
+// -------------------------------------------------- V21 token contrast -----
+/** Minimum WCAG 2.1 AA contrast for normal-size text. */
+export const AA_NORMAL_TEXT_MIN = 4.5;
+
+/** shadcn fg/bg pairs + status fg/bg + zone AA text on card (VIZ-017 D2 rule 4). */
+export const NORMAL_TEXT_PAIRS = Object.freeze([
+  ["foreground", "background"],
+  ["card-foreground", "card"],
+  ["popover-foreground", "popover"],
+  ["primary-foreground", "primary"],
+  ["secondary-foreground", "secondary"],
+  ["muted-foreground", "muted"],
+  ["muted-foreground", "background"],
+  ["accent-foreground", "accent"],
+  ["destructive-foreground", "destructive"],
+  ["highlight-foreground", "highlight"],
+  ["st-success-foreground", "st-success"],
+  ["st-warning-foreground", "st-warning"],
+  ["st-danger-foreground", "st-danger"],
+  ["st-info-foreground", "st-info"],
+  ["zone-docs-text", "card"],
+  ["zone-prompts-text", "card"],
+  ["zone-execution-text", "card"],
+  ["zone-stremiium-text", "card"],
+  ["zone-rea-text", "card"],
+  ["zone-other-text", "card"],
+]);
+
+/** Parse an HSL CSS token value: "H S% L%" (also accepts comma form). */
+export function parseHslTriplet(value) {
+  if (typeof value !== "string") return null;
+  const m = value.trim().match(/^(-?\d+(?:\.\d+)?)\s*,?\s*(\d+(?:\.\d+)?)%\s*,?\s*(\d+(?:\.\d+)?)%$/);
+  if (!m) return null;
+  const h = ((Number(m[1]) % 360) + 360) % 360;
+  const s = Number(m[2]);
+  const l = Number(m[3]);
+  if (![h, s, l].every(Number.isFinite) || s < 0 || s > 100 || l < 0 || l > 100) return null;
+  return { h, s, l };
+}
+
+/** HSL (CSS channels) -> linear-independent sRGB floats in [0,1]. */
+export function hslToRgb({ h, s, l }) {
+  const S = s / 100;
+  const L = l / 100;
+  const c = (1 - Math.abs(2 * L - 1)) * S;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = L - c / 2;
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  if (h < 60) [r, g, b] = [c, x, 0];
+  else if (h < 120) [r, g, b] = [x, c, 0];
+  else if (h < 180) [r, g, b] = [0, c, x];
+  else if (h < 240) [r, g, b] = [0, x, c];
+  else if (h < 300) [r, g, b] = [x, 0, c];
+  else [r, g, b] = [c, 0, x];
+  return [r + m, g + m, b + m];
+}
+
+/** WCAG relative luminance from sRGB floats. */
+export function relativeLuminance([r, g, b]) {
+  const lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+/** WCAG contrast ratio (1..21), order-independent. */
+export function contrastRatio(rgbA, rgbB) {
+  const [hi, lo] = [relativeLuminance(rgbA), relativeLuminance(rgbB)].sort((a, b) => b - a);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** Read --token: value declarations from the :root and .dark blocks only. */
+export function parseCssColorBlocks(cssText) {
+  const out = { light: {}, dark: {} };
+  for (const [theme, selector] of [["light", ":root"], ["dark", ".dark"]]) {
+    const start = cssText.indexOf(selector);
+    if (start < 0) continue;
+    const open = cssText.indexOf("{", start);
+    if (open < 0) continue;
+    let depth = 0;
+    let end = -1;
+    for (let i = open; i < cssText.length; i++) {
+      if (cssText[i] === "{") depth++;
+      else if (cssText[i] === "}") {
+        depth--;
+        if (depth === 0) { end = i; break; }
+      }
+    }
+    if (end < 0) continue;
+    for (const m of cssText.slice(open + 1, end).matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) {
+      out[theme][m[1]] = m[2].trim();
+    }
+  }
+  return out;
+}
+
+/** Compute every normal-text pair ratio from CSS tokens; no brand.ts/hex input. */
+export function computeContrastReport(cssText) {
+  const blocks = parseCssColorBlocks(cssText);
+  const pairs = [];
+  const missing = [];
+  const violations = [];
+  for (const theme of ["light", "dark"]) {
+    for (const [fg, bg] of NORMAL_TEXT_PAIRS) {
+      const fRaw = blocks[theme][fg];
+      const bRaw = blocks[theme][bg];
+      const f = parseHslTriplet(fRaw);
+      const b = parseHslTriplet(bRaw);
+      if (!f || !b) {
+        missing.push(`${theme} ${fg}/${bg} (${fRaw ?? "missing"} / ${bRaw ?? "missing"})`);
+        continue;
+      }
+      const ratio = contrastRatio(hslToRgb(f), hslToRgb(b));
+      pairs.push({ theme, fg, bg, ratio });
+      if (ratio < AA_NORMAL_TEXT_MIN)
+        violations.push(`${theme} ${fg}/${bg} ${ratio.toFixed(2)}:1`);
+    }
+  }
+  return { pairs, missing, violations, minRatio: pairs.length ? Math.min(...pairs.map((p) => p.ratio)) : null };
+}
+
+function checkContrast() {
+  const css = readText(CSS_FILE);
+  if (css === null) return bad(`CSS not found/readable: ${rel(CSS_FILE)}`);
+  const r = computeContrastReport(css);
+  const problems = [
+    ...r.missing.map((x) => `missing/unparseable HSL token pair: ${x}`),
+    ...r.violations.map((x) => `normal-text contrast < ${AA_NORMAL_TEXT_MIN}:1: ${x}`),
+  ];
+  const summary = `${r.pairs.length}/${NORMAL_TEXT_PAIRS.length * 2} normal-text pairs checked from CSS tokens (${rel(CSS_FILE)}); min ${r.minRatio === null ? "n/a" : r.minRatio.toFixed(2)}:1`;
+  return problems.length
+    ? bad(`${summary}; ${cap(problems)}`)
+    : ok(`${summary} ≥ ${AA_NORMAL_TEXT_MIN}:1 (light+dark: shadcn fg/bg, status fg/bg, zone-*-text/card)`);
 }
 
 const CHECKS = [
   { id: "V20", name: "stability/no-stale-dist", area: "source", cls: 1, owner: "VIZ-023", fn: checkNoStaleDistRefs },
+  { id: "V21", name: "a11y/token-contrast", area: "a11y", cls: 3, owner: "VIZ-014", fn: checkContrast },
   { id: "V01", name: "snapshots/parse", area: "snapshots", cls: 1, owner: "VIZ-022", fn: checkSnapshotsParse },
   { id: "V02", name: "snapshots/tree-shape", area: "snapshots", cls: 1, owner: "VIZ-022", fn: checkTreeShape },
   { id: "V03", name: "snapshots/commits-shape", area: "snapshots", cls: 1, owner: "VIZ-022", fn: checkCommitsShape },
@@ -828,58 +1028,61 @@ const CHECKS = [
 ];
 
 // --------------------------------------------------------------- main -------
-console.log(`viz verify — ${VIZ_ROOT}`);
-console.log(`snapshots dir: ${rel(SNAP_DIR)}`);
-console.log("");
+// Helpers are exported for tests; the gate only EXECUTES when invoked directly.
+if (isMain) {
+  console.log(`viz verify — ${VIZ_ROOT}`);
+  console.log(`snapshots dir: ${rel(SNAP_DIR)}`);
+  console.log("");
 
-for (const c of CHECKS) run(c);
+  for (const c of CHECKS) run(c);
 
-const passCount = results.filter((r) => r.status === "pass").length;
-const failResults = results.filter((r) => r.status === "fail");
-const warnCount = results.filter((r) => r.status === "warn").length;
-const failingClasses = [...new Set(failResults.map((r) => r.cls).filter((c) => typeof c === "number"))].sort(
-  (a, b) => a - b
-);
+  const passCount = results.filter((r) => r.status === "pass").length;
+  const failResults = results.filter((r) => r.status === "fail");
+  const warnCount = results.filter((r) => r.status === "warn").length;
+  const failingClasses = [...new Set(failResults.map((r) => r.cls).filter((c) => typeof c === "number"))].sort(
+    (a, b) => a - b
+  );
 
-let exitCode = 0;
-if (exceptionCount > 0 || failResults.some((r) => r.cls === 4)) exitCode = 4;
-else if (failingClasses.length > 0) exitCode = failingClasses[0]; // lowest failing class = most fundamental
-if (exitCode === 0 && failResults.length > 0) exitCode = 4; // unclassified failure — treat as run defect
+  let exitCode = 0;
+  if (exceptionCount > 0 || failResults.some((r) => r.cls === 4)) exitCode = 4;
+  else if (failingClasses.length > 0) exitCode = failingClasses[0]; // lowest failing class = most fundamental
+  if (exitCode === 0 && failResults.length > 0) exitCode = 4; // unclassified failure — treat as run defect
 
-const CLASS_NAMES = {
-  1: "shape/contract errors (snapshot shapes, no-hex drift)",
-  2: "coverage errors (counts, prompts register, decks, source)",
-  3: "a11y static check failures",
-  4: "unexpected exception — run incomplete",
-};
-
-console.log("");
-console.log("==== verify-viz summary ====");
-console.log(`${passCount} PASS · ${failResults.length} FAIL · ${warnCount} WARN (${results.length} checks)`);
-for (const cls of [1, 2, 3, 4]) {
-  const ids = failResults.filter((r) => r.cls === cls).map((r) => r.checkId);
-  if (ids.length) console.log(`  exit class ${cls}: ${CLASS_NAMES[cls]} → ${ids.join(", ")}`);
-}
-if (exitCode === 0 && warnCount > 0) console.log("  warnings never affect the exit code");
-const exitLabel = exitCode === 0 ? "all checks pass" : CLASS_NAMES[exitCode];
-console.log(`exit ${exitCode} — ${exitLabel}`);
-
-if (REPORT_FILE) {
-  const payload = {
-    generatedAt: new Date().toISOString(),
-    vizRoot: VIZ_ROOT,
-    snapshotsDir: SNAP_DIR,
-    exitCode,
-    totals: { pass: passCount, fail: failResults.length, warn: warnCount },
-    results,
+  const CLASS_NAMES = {
+    1: "shape/contract errors (snapshot shapes, no-hex drift)",
+    2: "coverage errors (counts, prompts register, decks, source)",
+    3: "a11y static check failures",
+    4: "unexpected exception — run incomplete",
   };
-  try {
-    fs.mkdirSync(path.dirname(REPORT_FILE), { recursive: true });
-    fs.writeFileSync(REPORT_FILE, JSON.stringify(payload, null, 2) + "\n");
-    console.log(`report: ${rel(REPORT_FILE)}`);
-  } catch (e) {
-    console.error(`report write failed: ${e instanceof Error ? e.message : String(e)}`);
-  }
-}
 
-process.exit(exitCode);
+  console.log("");
+  console.log("==== verify-viz summary ====");
+  console.log(`${passCount} PASS · ${failResults.length} FAIL · ${warnCount} WARN (${results.length} checks)`);
+  for (const cls of [1, 2, 3, 4]) {
+    const ids = failResults.filter((r) => r.cls === cls).map((r) => r.checkId);
+    if (ids.length) console.log(`  exit class ${cls}: ${CLASS_NAMES[cls]} → ${ids.join(", ")}`);
+  }
+  if (exitCode === 0 && warnCount > 0) console.log("  warnings never affect the exit code");
+  const exitLabel = exitCode === 0 ? "all checks pass" : CLASS_NAMES[exitCode];
+  console.log(`exit ${exitCode} — ${exitLabel}`);
+
+  if (REPORT_FILE) {
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      vizRoot: VIZ_ROOT,
+      snapshotsDir: SNAP_DIR,
+      exitCode,
+      totals: { pass: passCount, fail: failResults.length, warn: warnCount },
+      results,
+    };
+    try {
+      fs.mkdirSync(path.dirname(REPORT_FILE), { recursive: true });
+      fs.writeFileSync(REPORT_FILE, JSON.stringify(payload, null, 2) + "\n");
+      console.log(`report: ${rel(REPORT_FILE)}`);
+    } catch (e) {
+      console.error(`report write failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+
+  process.exit(exitCode);
+}

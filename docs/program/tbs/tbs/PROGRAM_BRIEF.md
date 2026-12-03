@@ -9,6 +9,16 @@
 **Brief status:** locked for Code-Mode execution
 **Last updated:** 2026-11-16
 
+> **Closure addendum (2026-12-03).** All eight T1–T8 folders were moved with `git mv` from
+> `docs/program/tbs/tbs/T*/` to `Done/tbs/T*/`; `TASK_INDEX.md` is the live board and
+> `AAA-TBS-REVIEW.md` is the governing review. The dossier root is physically
+> `docs/research/dossiers/dossiers/`, the architecture root is `docs/architecture/`, and the UnConsolidated
+> format is `docs/governance/unconsolidated/UnConsolidated/`. Logical zone names below (`02-research/`,
+> `01-program/`, `architecture/`, `task/`) are retained as the 2026-11-16 design vocabulary, not as
+> current filesystem paths. REA is now installed/built but `healthy:false` with five caller-supplied
+> engines unconfigured; the §5 honesty rule still forbids artefact-derived `SEEN` because no target
+> APK/ASAR was supplied. §4.0 depth shortfalls are recorded with owners in `AAA-TBS-REVIEW.md`.
+>
 > **Repository consolidation (2026-11-16).** All four `trae/agent-*` remote branches
 > (`agent-vOC0E6`, `agent-D7hbv6`, `agent-9l0OdM`, `agent-08wapu`) are now integrated into
 > the single `main` lineage. The repo is one unified working tree with a clean status; see
@@ -121,6 +131,12 @@ Depth means *specific, structured, decision-useful content* — tables, numeric 
 examples, ASCII diagrams, clause-level regulatory citation, and explicit ADOPT/ADAPT/AVOID/BEAT
 verdicts. Padding, repetition, and filler are explicitly disallowed.
 
+> **Measured 2026-12-03 (honest):** all 17 `evidence-ledger.json` files have 10–13 entries (below
+> ≥20); the 17 dossiers' `01`–`08` files are 23–114 lines each (below 400–900); all 52 Markdown files
+> under `docs/architecture/` are below 400 lines (max 334). These shortfalls are recorded with named
+> resolution steps in `Done/tbs/T*/status.md` §6 and `AAA-TBS-REVIEW.md`. No entries or text were
+> fabricated or padded to simulate compliance.
+
 ### 4.1 Required content per dossier file (minimum depth)
 
 * **01 Identity** — legal name, registration/listing (e.g. JSE ticker), HQ, owner/shareholder
@@ -153,12 +169,16 @@ Every REA file partitions findings into exactly these four buckets:
 3. **Limitations (Known Boundaries)** — obfuscated sections, stripped symbols, DRM, WAF blocking.
 4. **Unknowns (Unresolved)** — proprietary server-side computation, private APIs, unreachable logic.
 
-> **Honesty rule:** REA (`morluto/rea`) is *not yet installed* in this workspace and no APK/ASAR
-> artefacts have been supplied by the executive. Therefore no "Seen" item may claim to derive from a
-> decompiled artefact we do not possess. Until REA extraction runs, "Seen" items are limited to
-> **public, citable sources** (filings, published pricing, documentation, app-store metadata), and
-> everything artefact-dependent is labelled **Inferred** or **Unknown** with the extraction step that
-> would resolve it named explicitly.
+> **Honesty rule (updated 2026-12-03):** REA (`morluto/rea`) **is installed and built** (548 packages,
+> 3/3 build tasks, 153 CLI commands; capture at `tools/evidence/rea-doctor.json`) but the doctor verdict
+> is `healthy:false` — Hopper, Ghidra, IDA registration, jadx MCP and Kuna are caller-supplied and
+> unconfigured, and client registration was deliberately not written to the ephemeral sandbox. No
+> APK/ASAR artefacts have been supplied by the executive. Therefore no "Seen" item may claim to derive
+> from a decompiled artefact we do not possess. "Seen" items are limited to **public, citable sources**
+> (filings, published pricing, documentation, app-store metadata), in-repo command results and our own
+> toolchain; everything artefact-dependent is labelled **Inferred** or **Unknown** with the extraction
+> step that would resolve it named explicitly. Resolution steps are in
+> `Done/tbs/T1-infrastructure-setup/implementation/rea-doctor-contract.md` §5.
 
 ---
 
@@ -230,17 +250,18 @@ burn until 50% retired; 25% fee discount when fees are settled in `$STM`.
 99-archive/                # source-bundles, extracted-snapshots, canonical-backups, tooling-scratch (no deletions)
 ```
 
-**TBS task folder (within `01-program/tbs/`):**
+**TBS task folder (completed folders now on `Done/tbs/T<n>-<slug>/`):**
 ```
-01-program/tbs/T<n>-<slug>/
+Done/tbs/T<n>-<slug>/       # moved from docs/program/tbs/tbs/ with git mv on 2026-12-03
 ├── audit/          # inventory + gap findings
 ├── phases/         # phase plans
-├── implementation/ # concrete build artefacts/specs
+├── implementation/ # concrete build artefacts/specs + new evidence records
 ├── summary/        # roll-up reports
 ├── context/        # inputs, references, decisions
 ├── assignments/    # council RACI + task tickets
 └── status.md       # single source of truth for status
 ```
+The board stays at `docs/program/tbs/tbs/TASK_INDEX.md`; this brief and the AAA review remain beside it.
 
 Markdown only. Conventional-commit messages (`feat:`, `docs:`, `analysis:`, `arch:`, `chore:`).
 No credentials, keys, tokens, or personal data in any committed file.

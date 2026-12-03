@@ -4,6 +4,7 @@
 
 <svg role="img" aria-label="Cinematic governance crown: Sparkling Curious apex gem radiating golden light-lines down to three planes, the command plane glowing brightest, then fanning into sixteen council nodes C01 through C16" width="100%" height="330" viewBox="0 0 960 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>Governance crown: Sparkling Curious radiating to three planes and sixteen councils</title>
+<desc>Accessible summary: Cinematic governance crown: Sparkling Curious apex gem radiating golden light-lines down to three planes, the command plane glowing brightest, then fanning into sixteen council nodes C01 through C16. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" style="stop-color:hsl(var(--primary));stop-opacity:0.55"/>
@@ -112,6 +113,7 @@ Note: The governance deck: how work enters the org, who may command whom, and wh
 
 <svg role="img" aria-label="Layered isometric architecture: Stremiium to Sparkling Curious SC-MASTER-001 apex, branching to Meta-Councils advisory, Coordinator Staff Line with interception rights, and Councils C01 to C16 command plane; councils own Departments cNN, Agents AGT, Subagents SUB, and Skills Tools Workflows" width="100%" height="390" viewBox="0 0 960 390" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>Two-plane hierarchy architecture from Sparkling Curious down to skills</title>
+<desc>Accessible summary: Layered isometric architecture: Stremiium to Sparkling Curious SC-MASTER-001 apex, branching to Meta-Councils advisory, Coordinator Staff Line with interception rights, and Councils C01 to C16 command plane; councils own Departments cNN, Agents AGT, Subagents SUB, and Skills Tools Workflows. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="hApex" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" style="stop-color:hsl(var(--primary));stop-opacity:0.9"/>
@@ -227,6 +229,7 @@ The master orchestrator's role in the routing contract:
 
 <svg role="img" aria-label="Sparkling Curious routing contract steps as four glowing cards: STEP 1 Intake classifies intent to TBS, STEP 2 Council assign resolves owner by domain matrix R1, STEP 5 Synthesis rolls results department to captain to SC, STEP 6 Audit updates status boards, plus a gold arbitration card under 24 hours and escalation through Mychael and the Board" width="100%" height="170" viewBox="0 0 960 170" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>Sparkling Curious routing contract step flow</title>
+<desc>Accessible summary: Sparkling Curious routing contract steps as four glowing cards: STEP 1 Intake classifies intent to TBS, STEP 2 Council assign resolves owner by domain matrix R1, STEP 5 Synthesis rolls results department to captain to SC, STEP 6 Audit updates status boards, plus a gold arbitration card under 24 hours and escalation through Mychael and the Board. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="scCard" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" style="stop-color:hsl(var(--primary) / 0.2)"/>
@@ -266,7 +269,7 @@ The master orchestrator's role in the routing contract:
     <text x="906" y="70" fill="hsl(var(--highlight))" font-size="10">arbitrate</text>
     <text x="906" y="84" fill="hsl(var(--highlight))" font-size="10">&lt; 24 hours</text>
     <rect x="232" y="124" width="496" height="34" rx="9" fill="hsl(var(--muted) / 0.6)" stroke="hsl(var(--zone-stremiium))" stroke-width="1.4"/>
-    <text x="480" y="146" fill="hsl(var(--zone-stremiium))" font-size="11.5" letter-spacing="1">⬆ ESCALATION NODE · Council Captain → SC → Mychael → Board</text>
+    <g><svg x="480" y="131" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-stremiium))" aria-hidden="true" focusable="false" data-glyph="U2B06" data-icon="arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><text x="500" y="146" fill="hsl(var(--zone-stremiium))" font-size="11.5" letter-spacing="1"> ESCALATION NODE · Council Captain → SC → Mychael → Board</text></g>
   </g>
 </svg>
 
@@ -289,6 +292,7 @@ Note: Sparkling Curious is the single entry point: intake, ownership, synthesis,
 
 <svg role="img" aria-label="R1 rule card with a large gradient numeral badge and a routing icon: a task routes through the domain matrix to the owning council captain before any department contact, which is blocked" width="100%" height="200" viewBox="0 0 920 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>R1 intake ownership rule card</title>
+<desc>Accessible summary: R1 rule card with a large gradient numeral badge and a routing icon: a task routes through the domain matrix to the owning council captain before any department contact, which is blocked. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="r1Badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:hsl(var(--primary))"/><stop offset="100%" style="stop-color:hsl(var(--zone-execution))"/></linearGradient>
     <linearGradient id="r1Card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--primary) / 0.12)"/><stop offset="100%" style="stop-color:hsl(var(--primary) / 0.02)"/></linearGradient>
@@ -335,6 +339,7 @@ Note: Rule one: ownership before delegation. The domain matrix decides which cap
 
 <svg role="img" aria-label="R2 rule card with a large gradient numeral badge and a decomposition tree icon: a C15 captain decomposes only to its three registered departments c15 product management, c15 products BLT and c15 products fan tokens, with no others allowed" width="100%" height="200" viewBox="0 0 920 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>R2 decomposition limits rule card</title>
+<desc>Accessible summary: R2 rule card with a large gradient numeral badge and a decomposition tree icon: a C15 captain decomposes only to its three registered departments c15 product management, c15 products BLT and c15 products fan tokens, with no others allowed. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="r2Badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:hsl(var(--zone-execution))"/><stop offset="100%" style="stop-color:hsl(var(--primary))"/></linearGradient>
     <linearGradient id="r2Card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--zone-execution) / 0.13)"/><stop offset="100%" style="stop-color:hsl(var(--zone-execution) / 0.02)"/></linearGradient>
@@ -379,6 +384,7 @@ Note: Rule two bounds the blast radius: a captain commands exactly their registe
 
 <svg role="img" aria-label="R3 rule card in gold with a large gradient numeral badge and an arbitration scales icon: cross-council tasks convene captains C-A and C-B, and Sparkling Curious arbitrates conflicts within 24 hours" width="100%" height="200" viewBox="0 0 920 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>R3 cross-council arbitration rule card, gold accented</title>
+<desc>Accessible summary: R3 rule card in gold with a large gradient numeral badge and an arbitration scales icon: cross-council tasks convene captains C-A and C-B, and Sparkling Curious arbitrates conflicts within 24 hours. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="r3Badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:hsl(var(--highlight))"/><stop offset="100%" style="stop-color:hsl(var(--zone-prompts))"/></linearGradient>
     <linearGradient id="r3Card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--highlight) / 0.2)"/><stop offset="100%" style="stop-color:hsl(var(--highlight) / 0.03)"/></linearGradient>
@@ -424,6 +430,7 @@ Note: Rule three keeps shared work from stalling: captains convene, and if they 
 
 <svg role="img" aria-label="R4 rule card with a large gradient numeral badge and a gate shield icon: coordinators CRD may intercept any step for git safety, security and cost gates, with standing gates git-state-safeguard, security-compliance-sentinel, resource-cost-governor and workflow-orchestrator reporting to SC plus the owning captain" width="100%" height="200" viewBox="0 0 920 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>R4 coordinator interception rule card</title>
+<desc>Accessible summary: R4 rule card with a large gradient numeral badge and a gate shield icon: coordinators CRD may intercept any step for git safety, security and cost gates, with standing gates git-state-safeguard, security-compliance-sentinel, resource-cost-governor and workflow-orchestrator reporting to SC plus the owning captain. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="r4Badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:hsl(var(--highlight))"/><stop offset="100%" style="stop-color:hsl(var(--zone-prompts))"/></linearGradient>
     <linearGradient id="r4Card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--highlight) / 0.12)"/><stop offset="100%" style="stop-color:hsl(var(--highlight) / 0.02)"/></linearGradient>
@@ -471,6 +478,7 @@ Note: Rule four is the enforcement backstop: at every step, the staff line can s
 
 <svg role="img" aria-label="R5 rule card with a large gradient numeral badge and a speech bubble icon: meta-councils advise Sparkling Curious on request but never command departments directly and hold zero line authority, with recommendations to SC only" width="100%" height="200" viewBox="0 0 920 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>R5 advisory boundary rule card</title>
+<desc>Accessible summary: R5 rule card with a large gradient numeral badge and a speech bubble icon: meta-councils advise Sparkling Curious on request but never command departments directly and hold zero line authority, with recommendations to SC only. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="r5Badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:hsl(var(--zone-stremiium))"/><stop offset="100%" style="stop-color:hsl(var(--primary))"/></linearGradient>
     <linearGradient id="r5Card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--zone-stremiium) / 0.13)"/><stop offset="100%" style="stop-color:hsl(var(--zone-stremiium) / 0.02)"/></linearGradient>
@@ -517,6 +525,7 @@ Note: Rule five: advice flows upward to SC on request, never sideways into the w
 
 <svg role="img" aria-label="R6 rule card with a large gradient numeral badge and a containment diamond icon: subagents SUB and The dash instantiate only under a registered AGT parent, and new files violating the ID prefixes AGT SUB CRD META EXEC Cnn SPEC SC are invalid" width="100%" height="200" viewBox="0 0 920 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>R6 subagent containment rule card</title>
+<desc>Accessible summary: R6 rule card with a large gradient numeral badge and a containment diamond icon: subagents SUB and The dash instantiate only under a registered AGT parent, and new files violating the ID prefixes AGT SUB CRD META EXEC Cnn SPEC SC are invalid. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="r6Badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:hsl(var(--primary))"/><stop offset="100%" style="stop-color:hsl(var(--zone-docs))"/></linearGradient>
     <linearGradient id="r6Card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--primary) / 0.13)"/><stop offset="100%" style="stop-color:hsl(var(--primary) / 0.02)"/></linearGradient>
@@ -565,6 +574,7 @@ Note: Rule six keeps the leaf of the tree attached: subagents exist only under r
 
 <svg role="img" aria-label="Command plane ribbon of sixteen glowing council nodes C01 through C16, with C01 Legal and C16 Banking highlighted as the critical path anchors" width="100%" height="86" viewBox="0 0 920 86" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>Sixteen council command-plane ribbon</title>
+<desc>Accessible summary: Command plane ribbon of sixteen glowing council nodes C01 through C16, with C01 Legal and C16 Banking highlighted as the critical path anchors. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="ribbonGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--highlight) / 0.3)"/><stop offset="100%" style="stop-color:hsl(var(--highlight) / 0.05)"/></linearGradient>
     <filter id="ribbonGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -628,6 +638,7 @@ Note: The full command plane: sixteen captains and their registered departments,
 
 <svg role="img" aria-label="Coordinator function distribution of fifteen equal bars, one per function, plus a polished grid of fifteen CRD chips colour-coded by function group: workflow, git, security, cost, compliance, liaison, research, data, knowledge, incident, deployment, lifecycle, project, executive and engineering, all carrying interception rights under R4" width="100%" height="170" viewBox="0 0 920 170" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>Fifteen CRD coordinator chips grouped by function</title>
+<desc>Accessible summary: Coordinator function distribution of fifteen equal bars, one per function, plus a polished grid of fifteen CRD chips colour-coded by function group: workflow, git, security, cost, compliance, liaison, research, data, knowledge, incident, deployment, lifecycle, project, executive and engineering, all carrying interception rights under R4. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <filter id="crdShadow" x="-30%" y="-40%" width="160%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="3" style="flood-color:hsl(var(--foreground));flood-opacity:0.3"/></filter>
   </defs>
@@ -703,6 +714,7 @@ Note: The staff line: fifteen coordinators with interception rights under R4, se
 
 <svg role="img" aria-label="Escalation ladder from Agent to Captain to Sparkling Curious to Mychael the CEO to the Board, beside a dramatic ascending four-step staircase of log-scale response SLA bars Critical 1 hour, High 4 hours, Medium 24 hours, Low 72 hours, with a glowing gold critical-skip arrow striking from the arresting 1h step to a SC plus C01 plus C16 target within one hour" width="100%" height="360" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>Escalation ladder and log-scale SLA staircase with gold critical skip</title>
+<desc>Accessible summary: Escalation ladder from Agent to Captain to Sparkling Curious to Mychael the CEO to the Board, beside a dramatic ascending four-step staircase of log-scale response SLA bars Critical 1 hour, High 4 hours, Medium 24 hours, Low 72 hours, with a glowing gold critical-skip arrow striking from the arresting 1h step to a SC plus C01 plus C16 target within one hour. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="escGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--highlight) / 0.55)"/><stop offset="100%" style="stop-color:hsl(var(--highlight) / 0.12)"/></linearGradient>
     <linearGradient id="escG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--zone-execution) / 0.4)"/><stop offset="100%" style="stop-color:hsl(var(--zone-execution) / 0.08)"/></linearGradient>
@@ -715,7 +727,7 @@ Note: The staff line: fifteen coordinators with interception rights under R4, se
   </defs>
   <g aria-hidden="true" font-family="inherit" text-anchor="middle">
     <!-- escalation ladder -->
-    <text x="20" y="20" font-size="10.5" fill="hsl(var(--zone-stremiium))" letter-spacing="1.5" text-anchor="start">⬆ ESCALATION LADDER</text>
+    <g><svg x="20" y="5" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-stremiium))" aria-hidden="true" focusable="false" data-glyph="U2B06" data-icon="arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><text x="40" y="20" font-size="10.5" fill="hsl(var(--zone-stremiium))" letter-spacing="1.5" text-anchor="start"> ESCALATION LADDER</text></g>
     <g font-size="11.5" filter="url(#escShadow)">
       <rect x="20" y="30" width="230" height="32" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--zone-execution))" stroke-width="1.5"/><text x="135" y="51" fill="hsl(var(--zone-execution))">Agent</text>
       <rect x="20" y="80" width="230" height="32" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--zone-execution))" stroke-width="1.5"/><text x="135" y="101" fill="hsl(var(--zone-execution))">Captain</text>
@@ -730,7 +742,7 @@ Note: The staff line: fifteen coordinators with interception rights under R4, se
     <text x="135" y="292" fill="hsl(var(--muted-foreground))" font-size="10.5">VIZ-task conflicts → SC arbitration (R3, &lt; 24h)</text>
 
     <!-- ascending SLA staircase -->
-    <text x="290" y="20" font-size="10.5" fill="hsl(var(--primary))" letter-spacing="1.5" text-anchor="start">⏱ RESPONSE SLA · LOG-SCALE STAIRCASE</text>
+    <g><svg x="290" y="5" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--primary))" aria-hidden="true" focusable="false" data-glyph="U23F1" data-icon="timer"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/><path d="M12 2v2"/></svg><text x="310" y="20" font-size="10.5" fill="hsl(var(--primary))" letter-spacing="1.5" text-anchor="start"> RESPONSE SLA · LOG-SCALE STAIRCASE</text></g>
     <!-- baseline -->
     <line x1="300" y1="316" x2="936" y2="316" stroke="hsl(var(--border))" stroke-width="1.5"/>
     <!-- step bars: 1h / 4h / 24h / 72h -->
@@ -766,7 +778,7 @@ Note: The staff line: fifteen coordinators with interception rights under R4, se
     <path d="M400 244 Q 520 232 640 176" fill="none" stroke="hsl(var(--highlight))" stroke-width="9" opacity="0.28" filter="url(#escGlow)"/>
     <path d="M400 244 Q 520 232 640 176" fill="none" stroke="hsl(var(--highlight))" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#escGoldArrow)"/>
     <rect x="636" y="42" width="282" height="60" rx="11" fill="hsl(var(--highlight) / 0.14)" stroke="hsl(var(--highlight))" stroke-width="2.4" filter="url(#escShadow)"/>
-    <text x="777" y="68" fill="hsl(var(--highlight))" font-size="12.5" font-weight="700" letter-spacing="1">🔐 CRITICAL SKIP · SC + C01 + C16</text>
+    <g><svg x="777" y="53" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--highlight))" aria-hidden="true" focusable="false" data-glyph="U1F510" data-icon="lock"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><text x="797" y="68" fill="hsl(var(--highlight))" font-size="12.5" font-weight="700" letter-spacing="1"> CRITICAL SKIP · SC + C01 + C16</text></g>
     <text x="777" y="88" fill="hsl(var(--highlight))" font-size="10.5">immediate · 1h SLA · gold path jumps the queue</text>
     <path d="M777 102 Q 777 140 660 168" fill="none" stroke="hsl(var(--highlight))" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#escGoldArrow)" opacity="0.8"/>
   </g>
@@ -791,6 +803,7 @@ Note: Every chain ends at the Board, but critical events jump the queue: straigh
 
 <svg role="img" aria-label="Three standing law panels with gradient headers and icons: private-funded boundary requiring C01 plus C16 plus C10 plus Mychael approval, model lock to Kilo Code Auto Free with kilo-auto/free, and vocabulary law with Council as sole canonical noun and Squad retired" width="100%" height="170" viewBox="0 0 920 170" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>Three standing governance laws</title>
+<desc>Accessible summary: Three standing law panels with gradient headers and icons: private-funded boundary requiring C01 plus C16 plus C10 plus Mychael approval, model lock to Kilo Code Auto Free with kilo-auto/free, and vocabulary law with Council as sole canonical noun and Squad retired. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <linearGradient id="lawGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--highlight) / 0.22)"/><stop offset="100%" style="stop-color:hsl(var(--highlight) / 0.03)"/></linearGradient>
     <linearGradient id="lawGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--primary) / 0.22)"/><stop offset="100%" style="stop-color:hsl(var(--primary) / 0.03)"/></linearGradient>
@@ -842,6 +855,7 @@ Note: Three standing laws: private funding by default, a locked execution model,
 
 <svg role="img" aria-label="Governance loop radiating around a central Sparkling Curious hub: captains command, departments execute, coordinators intercept, meta-councils advise, and every path escalates through SC, with 1h 4h 24h 72h SLAs and private-funded-only" width="100%" height="180" viewBox="0 0 920 180" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title>Governance summary loop around the Sparkling Curious hub</title>
+<desc>Accessible summary: Governance loop radiating around a central Sparkling Curious hub: captains command, departments execute, coordinators intercept, meta-councils advise, and every path escalates through SC, with 1h 4h 24h 72h SLAs and private-funded-only. All figures are also present in the semantic tables and notes on this slide.</desc>
   <defs>
     <radialGradient id="loopGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:hsl(var(--primary));stop-opacity:0.5"/><stop offset="100%" style="stop-color:hsl(var(--primary));stop-opacity:0"/></radialGradient>
     <linearGradient id="loopGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:hsl(var(--highlight) / 0.28)"/><stop offset="100%" style="stop-color:hsl(var(--highlight) / 0.05)"/></linearGradient>
@@ -851,16 +865,16 @@ Note: Three standing laws: private funding by default, a locked execution model,
     <circle cx="460" cy="96" r="96" fill="url(#loopGlow)"/>
     <path d="M460 30 Q 700 24 780 96 Q 700 168 460 162 Q 220 168 140 96 Q 220 24 460 30 Z" fill="none" stroke="hsl(var(--highlight))" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.55"/>
     <g filter="url(#loopShadow)" font-size="11">
-      <rect x="150" y="76" width="150" height="42" rx="10" fill="hsl(var(--zone-stremiium) / 0.14)" stroke="hsl(var(--zone-stremiium))" stroke-width="1.6"/><text x="225" y="94" fill="hsl(var(--zone-stremiium))" font-weight="700">🏛 CAPTAINS</text><text x="225" y="110" fill="hsl(var(--muted-foreground))" font-size="9.5">command</text>
-      <rect x="326" y="24" width="150" height="42" rx="10" fill="hsl(var(--zone-execution) / 0.14)" stroke="hsl(var(--zone-execution))" stroke-width="1.6"/><text x="401" y="42" fill="hsl(var(--zone-execution))" font-weight="700">⚙ DEPARTMENTS</text><text x="401" y="58" fill="hsl(var(--muted-foreground))" font-size="9.5">execute</text>
-      <rect x="444" y="24" width="150" height="42" rx="10" fill="hsl(var(--primary) / 0.14)" stroke="hsl(var(--primary))" stroke-width="1.6"/><text x="519" y="42" fill="hsl(var(--primary))" font-weight="700">🔐 COORDINATORS</text><text x="519" y="58" fill="hsl(var(--muted-foreground))" font-size="9.5">intercept</text>
-      <rect x="620" y="76" width="150" height="42" rx="10" fill="hsl(var(--zone-stremiium) / 0.14)" stroke="hsl(var(--zone-stremiium))" stroke-width="1.6" stroke-dasharray="6 4"/><text x="695" y="94" fill="hsl(var(--zone-stremiium))" font-weight="700">🧭 META</text><text x="695" y="110" fill="hsl(var(--muted-foreground))" font-size="9.5">advise</text>
+      <rect x="150" y="76" width="150" height="42" rx="10" fill="hsl(var(--zone-stremiium) / 0.14)" stroke="hsl(var(--zone-stremiium))" stroke-width="1.6"/><g><svg x="225" y="79" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-stremiium))" aria-hidden="true" focusable="false" data-glyph="U1F3DB" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg><text x="245" y="94" fill="hsl(var(--zone-stremiium))" font-weight="700"> CAPTAINS</text></g><text x="225" y="110" fill="hsl(var(--muted-foreground))" font-size="9.5">command</text>
+      <rect x="326" y="24" width="150" height="42" rx="10" fill="hsl(var(--zone-execution) / 0.14)" stroke="hsl(var(--zone-execution))" stroke-width="1.6"/><g><svg x="401" y="27" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-execution))" aria-hidden="true" focusable="false" data-glyph="U2699" data-icon="settings"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><text x="421" y="42" fill="hsl(var(--zone-execution))" font-weight="700"> DEPARTMENTS</text></g><text x="401" y="58" fill="hsl(var(--muted-foreground))" font-size="9.5">execute</text>
+      <rect x="444" y="24" width="150" height="42" rx="10" fill="hsl(var(--primary) / 0.14)" stroke="hsl(var(--primary))" stroke-width="1.6"/><g><svg x="519" y="27" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--primary))" aria-hidden="true" focusable="false" data-glyph="U1F510" data-icon="lock"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><text x="539" y="42" fill="hsl(var(--primary))" font-weight="700"> COORDINATORS</text></g><text x="519" y="58" fill="hsl(var(--muted-foreground))" font-size="9.5">intercept</text>
+      <rect x="620" y="76" width="150" height="42" rx="10" fill="hsl(var(--zone-stremiium) / 0.14)" stroke="hsl(var(--zone-stremiium))" stroke-width="1.6" stroke-dasharray="6 4"/><g><svg x="695" y="79" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-stremiium))" aria-hidden="true" focusable="false" data-glyph="U1F9ED" data-icon="compass"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><text x="715" y="94" fill="hsl(var(--zone-stremiium))" font-weight="700"> META</text></g><text x="695" y="110" fill="hsl(var(--muted-foreground))" font-size="9.5">advise</text>
     </g>
     <!-- central SC hub -->
     <circle cx="460" cy="96" r="40" fill="url(#loopGold)" stroke="hsl(var(--highlight))" stroke-width="2.4" filter="url(#loopShadow)"/>
-    <text x="460" y="92" fill="hsl(var(--highlight))" font-size="14" font-weight="700">⬆ SC</text>
+    <g><svg x="460" y="77" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--highlight))" aria-hidden="true" focusable="false" data-glyph="U2B06" data-icon="arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><text x="480" y="92" fill="hsl(var(--highlight))" font-size="14" font-weight="700"> SC</text></g>
     <text x="460" y="110" fill="hsl(var(--highlight))" font-size="9.5">all paths</text>
-    <text x="460" y="160" fill="hsl(var(--primary))" font-size="10.5" letter-spacing="1">⏱ 1h / 4h / 24h / 72h · 🤝 private-funded-only</text>
+    <g><svg x="460" y="145" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--primary))" aria-hidden="true" focusable="false" data-glyph="U23F1" data-icon="timer"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/><path d="M12 2v2"/></svg><svg x="480" y="145" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--primary))" aria-hidden="true" focusable="false" data-glyph="U1F91D" data-icon="handshake"><path d="m11 17 2 2a1 1 0 1 0 3-1"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-1l-2-2"/><path d="m13 13 4-4a1 1 0 1 0-3-3l-4 4"/><path d="m9 9-3-3a1 1 0 0 0-3 3l4 4"/><path d="m3 16 4 4a1 1 0 0 0 3-1l2-2"/></svg><text x="500" y="160" fill="hsl(var(--primary))" font-size="10.5" letter-spacing="1"> 1h / 4h / 24h / 72h ·  private-funded-only</text></g>
   </g>
 </svg>
 

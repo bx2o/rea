@@ -51,6 +51,10 @@ then a summary. `cls` is the failure class used for the exit code; the
 | V15 | a11y/file-tree-role | file-tree component(s) expose `role="tree"` | 3 | VIZ-014 |
 | V16 | a11y/charts-aria | `app/page.tsx` mentions `aria-label` or `role="img"` — **warn-level only, never fails** | — | VIZ-014 |
 | V17 | nohex/drift | no hardcoded hex colors (`#RGB`/`#RRGGBB`/`#RRGGBBAA`) in `app/` + `components/`, excluding `lib/brand.ts` and `app/globals.css` | 1 | VIZ-017 |
+| V18 | links/resolve | markdown link and backtick-path claims resolve on disk (51 checked across 6 files at final integration) | 1 | VIZ-024 |
+| V19 | features/contract | promised features are wired, not merely present (palette, `/api/explain` caller, tours player, motion switch, council links, zone filter, last-commit, error boundaries/404, route template, commit detail) | 1 | VIZ-024 |
+| V20 | stability/stale-dist | no `next-env.d.ts` / `tsconfig.json` reference to a non-existent `.next-*` dist dir; supports `--config-root <dir>` for a negative fixture | 1 | VIZ-023 |
+| V21 | a11y/token-contrast | WCAG 4.5:1 floor for normal-text CSS token pairs; parses tokens at run time; `--css <file>` selects a negative fixture | 3 | VIZ-014 |
 
 ### Exit codes (VIZ-024 §8 contract)
 

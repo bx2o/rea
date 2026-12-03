@@ -12,3 +12,6 @@ node_modules/
 # Local env / logs
 .env*.local
 *.log
+
+# Dev supervisor runtime (PID lock + logs); .next-dev/ is listed above
+.devlogs/

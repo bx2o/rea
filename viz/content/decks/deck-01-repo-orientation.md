@@ -1,4 +1,4 @@
-## <span aria-hidden="true">🧭</span> rea — Repo Orientation
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F9ED" data-icon="compass"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span> rea — Repo Orientation
 
 **Stremiium NeoBank Reverse-Engineering Program** · `SC-REA-NEOBANK-5.0`
 
@@ -152,11 +152,11 @@
   <text x="176" y="115" font-size="13" font-weight="800" style="fill:hsl(var(--foreground))">648</text>
 </svg>
 
-- <span aria-hidden="true">🎯</span> Master orchestrator: **Sparkling Curious** (`SC-MASTER-001`)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3AF" data-icon="target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Master orchestrator: **Sparkling Curious** (`SC-MASTER-001`)
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🗂️</span> Workspace status: **unified, zone-organised** (2026-11-18)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5C2-UFE0F" data-icon="folders"><path d="M20 7h-9"/><path d="M14 17H5"/><rect x="2" y="4" width="8" height="4" rx="1"/><rect x="14" y="14" width="8" height="4" rx="1"/></svg></span> Workspace status: **unified, zone-organised** (2026-11-18)
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">📚</span> Learn deck 01 of 04 · 13 slides
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4DA" data-icon="book-open"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span> Learn deck 01 of 04 · 13 slides
 <!-- .element: class="fragment" -->
 
 *Source: `README.md` (root)*
@@ -165,7 +165,7 @@ Note: Orientation deck for the rea workspace: what it is, how it is zoned, what 
 
 ---
 
-## <span aria-hidden="true">🏗️</span> What this workspace is
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3D7-UFE0F" data-icon="building"><path d="M3 21h18"/><path d="M9 8V3H5v18"/><path d="M9 11h6V3h4v18"/><path d="M9 15h6"/><path d="M9 18h6"/></svg></span> What this workspace is
 
 <svg viewBox="0 0 880 130" width="880" height="130" role="img" aria-label="Scale KPI strip: 11,746 files, 3,254 directories, 6 zones, REA v6.5.0, 153 CLI commands and 33 commits, each in its zone colour" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Workspace scale at a glance</title>
@@ -250,13 +250,13 @@ Note: Orientation deck for the rea workspace: what it is, how it is zoned, what 
   </g>
 </svg>
 
-- <span aria-hidden="true">🧩</span> **rea** = Reverse Engineer Anything — the `morluto/rea` engine checked out at the repo root (**v6.5.0**, **153 CLI commands**; MCP tool count is ≈200 and differs by source — see the note below), **present but not installed** (`node_modules` absent)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F9E9" data-icon="puzzle"><path d="M12 2a3 3 0 0 0-3 3v1a2 2 0 0 0-4 0v1H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1v1a2 2 0 0 0 4 0v-1a3 3 0 0 1 6 0v1a2 2 0 0 0 4 0v-1h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-1V6a2 2 0 0 0-4 0V5a3 3 0 0 0-3-3Z"/></svg></span> **rea** = Reverse Engineer Anything — the `morluto/rea` engine checked out at the repo root (**v6.5.0**, **153 CLI commands**; MCP tool count is ≈200 and differs by source — see the note below), **present but not installed** (`node_modules` absent)
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">📦</span> The repo carries the complete **program workspace** for `SC-REA-NEOBANK-5.0`: canonical agent OS, task breakdown structure, reverse-engineering dossiers, target NeoBank architecture, reusable platform design, REA substrate, synthesised deliverables, preserved archives
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4E6" data-icon="package"><path d="M12 22V12"/><path d="m3 7 9-5 9 5v10l-9 5-9-5z"/><path d="m3 7 9 5 9-5"/></svg></span> The repo carries the complete **program workspace** for `SC-REA-NEOBANK-5.0`: canonical agent OS, task breakdown structure, reverse-engineering dossiers, target NeoBank architecture, reusable platform design, REA substrate, synthesised deliverables, preserved archives
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🔀</span> **Unified 2026-11-18** — all four `trae/agent-*` branches integrated into `main`; no folders or files deleted in consolidation or reorganisation
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F500" data-icon="shuffle"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h2.28a2 2 0 0 0 1.7-.9l8.04-12.2a2 2 0 0 1 1.7-.9H22"/><path d="M2 6h2.28a2 2 0 0 1 1.7.9l1.1 1.7"/><path d="M17 12h5"/><path d="m14 17 2 2-2 2"/></svg></span> **Unified 2026-11-18** — all four `trae/agent-*` branches integrated into `main`; no folders or files deleted in consolidation or reorganisation
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">📊</span> Scale: **11,746 files · 3,254 directories** (viz snapshot at commit `b474113`, 2026-11-18)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4CA" data-icon="chart-column"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8" rx="1"/><rect x="12" y="6" width="3" height="12" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg></span> Scale: **11,746 files · 3,254 directories** (viz snapshot at commit `b474113`, 2026-11-18)
 <!-- .element: class="fragment" -->
 
 *Source: `README.md` · `viz/public/snapshots/stats.json` (meta.totalFiles / meta.totalDirs)*
@@ -265,7 +265,7 @@ Note: One program, one lineage: consolidation kept every file. The 11k+ files br
 
 ---
 
-## <span aria-hidden="true">🗺️</span> The six zones
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5FA-UFE0F" data-icon="map"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span> The six zones
 
 <svg viewBox="0 0 880 344" width="880" height="344" role="img" aria-label="Professional donut infographic of file counts by zone totalling 11,746: rea 4,068 (34.6 percent), docs 2,981 (25.4 percent), .stremiium 2,150 (18.3 percent), execution 1,613 (13.7 percent), prompts 835 (7.1 percent), other 99 (0.8 percent), with legend chips and a centre KPI" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>File count by zone — 11,746 total</title>
@@ -352,12 +352,12 @@ Note: One program, one lineage: consolidation kept every file. The 11k+ files br
 
 | Zone | Files | Purpose |
 |---|---:|---|
-| <span aria-hidden="true">📖</span> `docs/` | 2,981 | Governance, program, research, architecture, engineering, deliverables, archive |
-| <span aria-hidden="true">📝</span> `prompts/` | 835 | One folder per Master Prompt (Stremiium + NeoBank) |
-| <span aria-hidden="true">▶️</span> `execution/` | 1,613 | Per-prompt execution results + ledger |
-| <span aria-hidden="true">⚙️</span> `.stremiium/` | 2,150 | Canonical agent OS — **source of truth** |
-| <span aria-hidden="true">🔧</span> `rea/` | 4,068 | `morluto/rea` v6.5.0 engine — present, not installed |
-| <span aria-hidden="true">📁</span> other | 99 | Root-level & unzoned (`README.md`, `.github/`, `viz/`, …) |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4D6" data-icon="book"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> `docs/` | 2,981 | Governance, program, research, architecture, engineering, deliverables, archive |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4DD" data-icon="file-pen"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> `prompts/` | 835 | One folder per Master Prompt (Stremiium + NeoBank) |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U25B6-UFE0F" data-icon="play"><polygon points="6 3 20 12 6 21 6 3"/></svg></span> `execution/` | 1,613 | Per-prompt execution results + ledger |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2699-UFE0F" data-icon="settings"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span> `.stremiium/` | 2,150 | Canonical agent OS — **source of truth** |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F527" data-icon="wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span> `rea/` | 4,068 | `morluto/rea` v6.5.0 engine — present, not installed |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4C1" data-icon="folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span> other | 99 | Root-level & unzoned (`README.md`, `.github/`, `viz/`, …) |
 
 Total: 11,746 files. Zone order and hues are fixed app-wide (docs → prompts → execution → .stremiium → rea → other).
 <!-- .element: class="fragment" -->
@@ -368,7 +368,7 @@ Note: File counts come from the live viz snapshot, so they drift as the repo gro
 
 ---
 
-## <span aria-hidden="true">📖</span> Reading order (6 steps)
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4D6" data-icon="book"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Reading order (6 steps)
 
 <svg viewBox="0 0 880 258" width="880" height="258" role="img" aria-label="Six-step reading-order flow diagram: 1 PROGRAM_BRIEF, 2 TASK_INDEX, 3 dossiers, 4 SYSTEM OVERVIEW, 5 PLAN, 6 UnConsolidated README, connected left to right by arrows" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Follow the arrows — six reading steps</title>
@@ -436,20 +436,20 @@ Note: File counts come from the live viz snapshot, so they drift as the repo gro
   <text x="20" y="241" font-size="11" letter-spacing="1.2" style="fill:hsl(var(--muted-foreground))">01 BRIEF · 02 BOARD · 03 RESEARCH · 04 ARCHITECTURE · 05 PLAN · 06 KNOWLEDGE LAYER</text>
 </svg>
 
-1. <span aria-hidden="true">📋</span> `docs/program/tbs/tbs/PROGRAM_BRIEF.md` — program rules, evidentiary model, dossier roster
+1. <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4CB" data-icon="clipboard-list"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></span> `docs/program/tbs/tbs/PROGRAM_BRIEF.md` — program rules, evidentiary model, dossier roster
 <!-- .element: class="fragment" -->
-2. <span aria-hidden="true">📊</span> `docs/program/tbs/tbs/TASK_INDEX.md` — live task/status board and deliverable map
+2. <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4CA" data-icon="chart-column"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8" rx="1"/><rect x="12" y="6" width="3" height="12" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg></span> `docs/program/tbs/tbs/TASK_INDEX.md` — live task/status board and deliverable map
 <!-- .element: class="fragment" -->
-3. <span aria-hidden="true">🗂️</span> `docs/research/dossiers/` — one dossier per target entity (+ supporting research)
+3. <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5C2-UFE0F" data-icon="folders"><path d="M20 7h-9"/><path d="M14 17H5"/><rect x="2" y="4" width="8" height="4" rx="1"/><rect x="14" y="14" width="8" height="4" rx="1"/></svg></span> `docs/research/dossiers/` — one dossier per target entity (+ supporting research)
 <!-- .element: class="fragment" -->
-4. <span aria-hidden="true">🏛️</span> `docs/architecture/target-system/00-SYSTEM-OVERVIEW.md` — what Stremiium builds
+4. <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg></span> `docs/architecture/target-system/00-SYSTEM-OVERVIEW.md` — what Stremiium builds
 <!-- .element: class="fragment" -->
-5. <span aria-hidden="true">🗺️</span> `docs/program/plan/plan/PLAN.md` — NeoBank ZA master plan and workstreams
+5. <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5FA-UFE0F" data-icon="map"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span> `docs/program/plan/plan/PLAN.md` — NeoBank ZA master plan and workstreams
 <!-- .element: class="fragment" -->
-6. <span aria-hidden="true">🧠</span> `docs/governance/unconsolidated/UnConsolidated/README.md` — derived atomised agent-knowledge layer (canonical: `.stremiium/`)
+6. <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F9E0" data-icon="brain"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg></span> `docs/governance/unconsolidated/UnConsolidated/README.md` — derived atomised agent-knowledge layer (canonical: `.stremiium/`)
 <!-- .element: class="fragment" -->
 
-> <span aria-hidden="true">⚠️</span> **Note:** the root README's reading-order links are abbreviated relative to the physical paths (`docs/program/tbs/PROGRAM_BRIEF.md` → `docs/program/tbs/tbs/PROGRAM_BRIEF.md`; `docs/program/plan/PLAN.md` → `docs/program/plan/plan/PLAN.md`; `docs/governance/unconsolidated/README.md` → `docs/governance/unconsolidated/UnConsolidated/README.md`). These decks cite the physical paths, which are the ones that resolve on disk.
+> <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U26A0-UFE0F" data-icon="triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span> **Note:** the root README's reading-order links are abbreviated relative to the physical paths (`docs/program/tbs/PROGRAM_BRIEF.md` → `docs/program/tbs/tbs/PROGRAM_BRIEF.md`; `docs/program/plan/PLAN.md` → `docs/program/plan/plan/PLAN.md`; `docs/governance/unconsolidated/README.md` → `docs/governance/unconsolidated/UnConsolidated/README.md`). These decks cite the physical paths, which are the ones that resolve on disk.
 
 *Source: `README.md` "Reading order" · VIZ-030 fact-drift flags in `prompts/viz/c03-admin-knowledge/documentation-specialist/prompt.md` §4*
 
@@ -457,7 +457,7 @@ Note: Start with the brief, then the task board, then the research. The README's
 
 ---
 
-## <span aria-hidden="true">⚙️</span> Canonical zones
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2699-UFE0F" data-icon="settings"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span> Canonical zones
 
 <svg viewBox="0 0 880 222" width="880" height="222" role="img" aria-label="Canonical source diagram: .stremiium (agent operating system) and .github (canonical surfaces) feed a glowing single source of truth shield that overrides stale reports" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Canonical over stale — physical evidence wins</title>
@@ -500,11 +500,11 @@ Note: Start with the brief, then the task board, then the research. The README's
   <text x="440" y="193" text-anchor="middle" font-size="17" font-weight="800" style="fill:hsl(var(--highlight-foreground));font-family:'Space Grotesk',sans-serif">OF TRUTH</text>
 </svg>
 
-- <span aria-hidden="true">⚙️</span> `.stremiium/` — repository-local **agent operating system**: registry, policies, skills, execution, workflows. **Source of truth** for the program
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2699-UFE0F" data-icon="settings"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span> `.stremiium/` — repository-local **agent operating system**: registry, policies, skills, execution, workflows. **Source of truth** for the program
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">✅</span> `.github/` — **canonical surfaces**: agent roster, skills, and orchestration workflows
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2705" data-icon="circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> `.github/` — **canonical surfaces**: agent roster, skills, and orchestration workflows
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">⚖️</span> Physical workspace evidence and these canonical sources override stale reports
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2696-UFE0F" data-icon="scale"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span> Physical workspace evidence and these canonical sources override stale reports
 <!-- .element: class="fragment" -->
 
 *Source: `README.md` "Workspace zones" table, rows "Canonical OS" and "Canonical surfaces"*
@@ -513,7 +513,7 @@ Note: When a report and the physical tree disagree, the tree and .stremiium win.
 
 ---
 
-## <span aria-hidden="true">📚</span> Program & governance zones (docs)
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4DA" data-icon="book-open"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span> Program & governance zones (docs)
 
 <svg viewBox="0 0 880 222" width="880" height="222" role="img" aria-label="Diagram of docs splitting into governance (orchestration records and the derived UnConsolidated view) and program (TBS, plan, councils, delivery, artifacts, skills, templates, workflows)" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Two docs sub-zones — governance and program</title>
@@ -548,9 +548,9 @@ Note: When a report and the physical tree disagree, the tree and .stremiium win.
   <text x="715" y="184" text-anchor="middle" font-size="12" style="fill:hsl(var(--muted-foreground))">artifacts · skills · templates · workflows</text>
 </svg>
 
-- <span aria-hidden="true">🏛️</span> `docs/governance/` — orchestration plan, execution records, and the derived `unconsolidated/` knowledge view
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg></span> `docs/governance/` — orchestration plan, execution records, and the derived `unconsolidated/` knowledge view
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🗂️</span> `docs/program/` — TBS (`tbs/`), NeoBank ZA `plan/`, `councils/`, `delivery/`, `artifacts/`, `skills/`, `templates/`, `workflows/`
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5C2-UFE0F" data-icon="folders"><path d="M20 7h-9"/><path d="M14 17H5"/><rect x="2" y="4" width="8" height="4" rx="1"/><rect x="14" y="14" width="8" height="4" rx="1"/></svg></span> `docs/program/` — TBS (`tbs/`), NeoBank ZA `plan/`, `councils/`, `delivery/`, `artifacts/`, `skills/`, `templates/`, `workflows/`
 <!-- .element: class="fragment" -->
 
 *Source: `README.md` "Workspace zones" table, rows "Governance" and "Program"*
@@ -559,7 +559,7 @@ Note: The program zone holds the task breakdown structure and the NeoBank ZA pla
 
 ---
 
-## <span aria-hidden="true">🔬</span> Research & architecture zones (docs)
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F52C" data-icon="microscope"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span> Research & architecture zones (docs)
 
 <svg viewBox="0 0 880 212" width="880" height="212" role="img" aria-label="Funnel showing 30 dossier folders under research narrowing to 17 that carry an evidence-ledger.json and form the graded target roster; these are different scopes, not conflicting numbers" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Different scopes — 30 folders, 17 roster entities</title>
@@ -596,12 +596,12 @@ Note: The program zone holds the task breakdown structure and the NeoBank ZA pla
   <text x="20" y="194" font-size="12" style="fill:hsl(var(--muted-foreground))">Both figures are quoted verbatim from their own source — no number is silently picked as the winner.</text>
 </svg>
 
-- <span aria-hidden="true">🗂️</span> `docs/research/` — **30 reverse-engineering dossiers across 6 domain groups** (README wording), plus market/regulatory landscape and the source library
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5C2-UFE0F" data-icon="folders"><path d="M20 7h-9"/><path d="M14 17H5"/><rect x="2" y="4" width="8" height="4" rx="1"/><rect x="14" y="14" width="8" height="4" rx="1"/></svg></span> `docs/research/` — **30 reverse-engineering dossiers across 6 domain groups** (README wording), plus market/regulatory landscape and the source library
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🏛️</span> `docs/architecture/` — NeoBank **target-system** specs + reusable **platform-design** patterns
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F3DB-UFE0F" data-icon="landmark"><path d="M3 21h18"/><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-6h4v6"/><path d="M4 10h16"/></svg></span> `docs/architecture/` — NeoBank **target-system** specs + reusable **platform-design** patterns
 <!-- .element: class="fragment" -->
 
-> <span aria-hidden="true">⚠️</span> **Note (not a conflict):** the root README describes a 30-folder dossier research surface, while `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §3 lists a **17-entity target roster**. These are different scopes, not conflicting numbers — 30 dossier folders exist under `docs/research/dossiers/`, of which 17 carry an `evidence-ledger.json` and form the graded target roster. Both figures are cited exactly.
+> <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U26A0-UFE0F" data-icon="triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span> **Note (not a conflict):** the root README describes a 30-folder dossier research surface, while `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §3 lists a **17-entity target roster**. These are different scopes, not conflicting numbers — 30 dossier folders exist under `docs/research/dossiers/`, of which 17 carry an `evidence-ledger.json` and form the graded target roster. Both figures are cited exactly.
 
 *Source: `README.md` "Workspace zones" rows "Research"/"Architecture" · `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §3*
 
@@ -609,7 +609,7 @@ Note: The two dossier counts differ between README and the program brief. The de
 
 ---
 
-## <span aria-hidden="true">🛠️</span> Engineering, deliverables, archive zones (docs)
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F6E0-UFE0F" data-icon="wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span> Engineering, deliverables, archive zones (docs)
 
 <svg viewBox="0 0 880 164" width="880" height="164" role="img" aria-label="Flow from engineering toolkits and playbooks to per-entity deliverables and charts to the preserved archive, with a no-deletions rule and non-authoritative second versions" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Build → publish → preserve · nothing is ever deleted</title>
@@ -643,15 +643,15 @@ Note: The two dossier counts differ between README and the program brief. The de
   <text x="740" y="100" text-anchor="middle" font-size="12" style="fill:hsl(var(--muted-foreground))">preserved duplicates · snapshots</text>
   <g>
     <rect x="256" y="132" width="368" height="24" rx="12" style="fill:hsl(var(--highlight) / 0.12);stroke:hsl(var(--highlight))" stroke-width="1.2"/>
-    <text x="440" y="149" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="0.8" style="fill:hsl(var(--foreground))">⚠ NO DELETIONS — non-authoritative second versions</text>
+    <g><svg x="430" y="134" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--foreground))" aria-hidden="true" focusable="false" data-glyph="U26A0" data-icon="triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><text x="450" y="149" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="0.8" style="fill:hsl(var(--foreground))"> NO DELETIONS — non-authoritative second versions</text></g>
   </g>
 </svg>
 
-- <span aria-hidden="true">🔧</span> `docs/engineering/` — REA toolkit & reverse-engineering playbooks/targets (the `rea/` engine itself stays at the repo root for compatibility)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F527" data-icon="wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span> `docs/engineering/` — REA toolkit & reverse-engineering playbooks/targets (the `rea/` engine itself stays at the repo root for compatibility)
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">📈</span> `docs/deliverables/` — per-entity journey summaries, cross-cutting synthesis, and charts
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4C8" data-icon="trending-up"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span> `docs/deliverables/` — per-entity journey summaries, cross-cutting synthesis, and charts
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🗄️</span> `docs/archive-second-versions/` — preserved duplicates and source snapshots (**no deletions**; non-authoritative second versions)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5C4-UFE0F" data-icon="database"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></span> `docs/archive-second-versions/` — preserved duplicates and source snapshots (**no deletions**; non-authoritative second versions)
 <!-- .element: class="fragment" -->
 
 *Source: `README.md` "Workspace zones" rows "Engineering", "Deliverables", "Archive (second versions)"*
@@ -660,7 +660,7 @@ Note: Nothing is ever deleted: superseded material moves to the archive as non-a
 
 ---
 
-## <span aria-hidden="true">🔄</span> Operational surfaces
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F504" data-icon="refresh-cw"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span> Operational surfaces
 
 <svg viewBox="0 0 880 202" width="880" height="202" role="img" aria-label="Traceability chain: 201 Master Prompts in prompts, 201 substantive replies in prompts/replies, execution results and the execution ledger, showing one traceable chain per task" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>One traceable chain per task</title>
@@ -698,13 +698,13 @@ Note: Nothing is ever deleted: superseded material moves to the archive as non-a
   <text x="20" y="188" font-size="12" style="fill:hsl(var(--muted-foreground))">rea/ stays at the repo root for vendor/test path compatibility — deck 03 walks the whole chain end to end.</text>
 </svg>
 
-- <span aria-hidden="true">📝</span> `prompts/` — per-prompt folders: `prompts/neobank/<department>/<prompt-name>/prompt.md` (16 departments, 37 prompts) and `prompts/stremiium/<council>/<agent-name>/prompt.md` (16 councils + orchestration, ~165 agents)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4DD" data-icon="file-pen"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> `prompts/` — per-prompt folders: `prompts/neobank/<department>/<prompt-name>/prompt.md` (16 departments, 37 prompts) and `prompts/stremiium/<council>/<agent-name>/prompt.md` (16 councils + orchestration, ~165 agents)
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">💬</span> `prompts/replies/` — substantive answers to all 201 Master Prompts (164 Stremiium + 37 NeoBank) — see deck 03
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4AC" data-icon="message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> `prompts/replies/` — substantive answers to all 201 Master Prompts (164 Stremiium + 37 NeoBank) — see deck 03
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">▶️</span> `execution/` — `execution/results/<scope>/<prompt-name>/execution-result.md` + `execution/EXECUTION_LEDGER.md`
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U25B6-UFE0F" data-icon="play"><polygon points="6 3 20 12 6 21 6 3"/></svg></span> `execution/` — `execution/results/<scope>/<prompt-name>/execution-result.md` + `execution/EXECUTION_LEDGER.md`
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🔧</span> `rea/` — kept at the repo root for vendor/test path compatibility
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F527" data-icon="wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span> `rea/` — kept at the repo root for vendor/test path compatibility
 <!-- .element: class="fragment" -->
 
 *Source: `README.md` "Prompt structure" + "Workspace zones" rows "Prompts", "Prompt replies", "Execution results", "REA engine"*
@@ -713,7 +713,7 @@ Note: Prompts, replies, and execution results form one traceable chain per task 
 
 ---
 
-## <span aria-hidden="true">✅</span> Conventions
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2705" data-icon="circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> Conventions
 
 <svg viewBox="0 0 880 182" width="880" height="182" role="img" aria-label="Four program conventions shown as checked rules: plain markdown docs, conventional commits, no credentials or personal data, and canonical sources overriding stale reports with non-authoritative archive copies" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Rules that govern every claim in the program</title>
@@ -738,23 +738,23 @@ Note: Prompts, replies, and execution results form one traceable chain per task 
   <rect x="462" y="52" width="8" height="36" rx="4" style="fill:hsl(var(--zone-stremiium))"/>
   <rect x="42" y="122" width="8" height="36" rx="4" style="fill:hsl(var(--zone-execution))"/>
   <rect x="462" y="122" width="8" height="36" rx="4" style="fill:hsl(var(--zone-other))"/>
-  <text x="62" y="77" font-size="18" style="fill:hsl(var(--zone-docs-text))">✅</text>
+  <g><svg x="62" y="62" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-docs-text))" aria-hidden="true" focusable="false" data-glyph="U2705" data-icon="circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></g>
   <text x="92" y="77" font-size="13.5" style="fill:hsl(var(--foreground))">Markdown for docs; conventional commits</text>
-  <text x="482" y="77" font-size="18" style="fill:hsl(var(--zone-stremiium-text))">⚠️</text>
+  <g><svg x="482" y="62" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-stremiium-text))" aria-hidden="true" focusable="false" data-glyph="U26A0-UFE0F" data-icon="triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></g>
   <text x="512" y="77" font-size="13" style="fill:hsl(var(--foreground))">No credentials, keys, tokens, or personal data</text>
-  <text x="62" y="147" font-size="18" style="fill:hsl(var(--zone-execution-text))">⚖️</text>
+  <g><svg x="62" y="132" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-execution-text))" aria-hidden="true" focusable="false" data-glyph="U2696-UFE0F" data-icon="scale"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></g>
   <text x="92" y="147" font-size="11" style="fill:hsl(var(--foreground))">Workspace evidence + .stremiium override stale reports</text>
-  <text x="482" y="147" font-size="18" style="fill:hsl(var(--zone-other-text))">🗄️</text>
+  <g><svg x="482" y="132" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--zone-other-text))" aria-hidden="true" focusable="false" data-glyph="U1F5C4-UFE0F" data-icon="database"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></g>
   <text x="512" y="147" font-size="10.5" style="fill:hsl(var(--foreground))">Archive duplicates are non-authoritative second versions</text>
 </svg>
 
-- <span aria-hidden="true">✅</span> Markdown for docs; conventional commits (`feat:`, `docs:`, `analysis:`, `arch:`, `chore:`)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2705" data-icon="circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> Markdown for docs; conventional commits (`feat:`, `docs:`, `analysis:`, `arch:`, `chore:`)
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">⚠️</span> **No credentials, keys, tokens, or personal data committed**
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U26A0-UFE0F" data-icon="triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span> **No credentials, keys, tokens, or personal data committed**
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">⚖️</span> Physical workspace evidence and canonical `.stremiium/` sources override stale reports
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U2696-UFE0F" data-icon="scale"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span> Physical workspace evidence and canonical `.stremiium/` sources override stale reports
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🗄️</span> Duplicates in `docs/archive-second-versions/` are non-authoritative second versions
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F5C4-UFE0F" data-icon="database"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></span> Duplicates in `docs/archive-second-versions/` are non-authoritative second versions
 <!-- .element: class="fragment" -->
 
 *Source: `README.md` "Conventions" · `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §9*
@@ -763,7 +763,7 @@ Note: These conventions are enforced across the program: plain markdown, convent
 
 ---
 
-## <span aria-hidden="true">🚀</span> REA quickstart
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F680" data-icon="rocket"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span> REA quickstart
 
 <svg viewBox="0 0 880 158" width="880" height="158" role="img" aria-label="Quickstart pipeline: select Node 24.18.0 with nvm, enter rea, run npm ci and build:cached, then rea.mjs --help and doctor --json; set REA_ROOT to the workspace rea folder" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Five commands — present but not yet installed</title>
@@ -817,7 +817,7 @@ Note: The public quickstart from the README — Node 24.18.0, cached build, then
 
 ---
 
-## <span aria-hidden="true">📊</span> TBS snapshot (2026-11-16)
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4CA" data-icon="chart-column"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8" rx="1"/><rect x="12" y="6" width="3" height="12" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg></span> TBS snapshot (2026-11-16)
 
 <svg viewBox="0 0 880 200" width="880" height="200" role="img" aria-label="Status board: T1.0 partial, T1.1 pending contract created, T1.2 active, T2 to T7 active, T8.0 completed with formal C12 secret-scan sign-off still pending" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Task status board — snapshot quoted from the README</title>
@@ -862,11 +862,11 @@ Note: The public quickstart from the README — Node 24.18.0, cached build, then
 
 | Task | Status | Notes |
 |---|---|---|
-| <span aria-hidden="true">🟡</span> T1.0 | PARTIAL | Env/REA setup incomplete |
-| <span aria-hidden="true">🔴</span> T1.1 | PENDING (contract created) | Blocked on `npm ci`/build + `rea doctor` capture + C06/C12 sign-off |
-| <span aria-hidden="true">🔵</span> T1.2 | ACTIVE | `docs/architecture/target-system/core-banking/stremiium-rea-banking-plugin.ts` |
-| <span aria-hidden="true">🔵</span> T2–T7 | ACTIVE | Dossiers/specs present; artefact-dependent REA claims remain `INFERRED`/`UNKNOWN` |
-| <span aria-hidden="true">🟢</span> T8.0 | COMPLETED | Residual: formal C12 secret-scan sign-off pending (spot checks clean) |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F7E1" data-icon="circle-warning" style="color:hsl(var(--st-warning))"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span> T1.0 | PARTIAL | Env/REA setup incomplete |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F534" data-icon="circle-danger" style="color:hsl(var(--st-danger))"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span> T1.1 | PENDING (contract created) | Blocked on `npm ci`/build + `rea doctor` capture + C06/C12 sign-off |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F535" data-icon="circle-info" style="color:hsl(var(--st-info))"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span> T1.2 | ACTIVE | `docs/architecture/target-system/core-banking/stremiium-rea-banking-plugin.ts` |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F535" data-icon="circle-info" style="color:hsl(var(--st-info))"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span> T2–T7 | ACTIVE | Dossiers/specs present; artefact-dependent REA claims remain `INFERRED`/`UNKNOWN` |
+| <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F7E2" data-icon="circle-success" style="color:hsl(var(--st-success))"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span> T8.0 | COMPLETED | Residual: formal C12 secret-scan sign-off pending (spot checks clean) |
 
 *Source: `README.md` "TBS snapshot (2026-11-16)" table*
 
@@ -874,7 +874,7 @@ Note: Snapshot as quoted from the README: infrastructure partially done, researc
 
 ---
 
-## <span aria-hidden="true">➡️</span> Where to go next
+## <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U27A1-UFE0F" data-icon="arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span> Where to go next
 
 <svg viewBox="0 0 880 184" width="880" height="184" role="img" aria-label="Deck roadmap: deck 01 Repo Orientation complete, then deck 02 Program Brief, deck 03 Prompts and Replies, deck 04 Councils and Governance, plus app routes explorer, councils and commits" style="display:block;margin:0.2em auto;max-width:100%;height:auto">
   <title>Learning path — 01 complete, then 02, 03, 04</title>
@@ -909,18 +909,18 @@ Note: Snapshot as quoted from the README: infrastructure partially done, researc
     <rect x="324" y="124" width="140" height="34" rx="17" style="fill:hsl(var(--zone-other) / 0.12);stroke:hsl(var(--zone-other))" stroke-width="1.5"/>
     <text x="394" y="146" text-anchor="middle" style="fill:hsl(var(--zone-other-text))">/commits · history</text>
     <rect x="480" y="120" width="380" height="38" rx="8" style="fill:hsl(var(--highlight) / 0.10);stroke:hsl(var(--highlight) / 0.6)" stroke-width="1.2"/>
-    <text x="492" y="136" font-size="10.5" style="fill:hsl(var(--foreground))">⚠ REA is present, not installed — keep Seen /</text>
+    <g><svg x="492" y="121" class="viz-icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:hsl(var(--foreground))" aria-hidden="true" focusable="false" data-glyph="U26A0" data-icon="triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><text x="512" y="136" font-size="10.5" style="fill:hsl(var(--foreground))"> REA is present, not installed — keep Seen /</text></g>
     <text x="492" y="151" font-size="10.5" style="fill:hsl(var(--foreground))">Synthesised / Limitations / Unknowns apart.</text>
   </g>
 </svg>
 
-- <span aria-hidden="true">📘</span> Continue learning: **deck 02 — Program Brief** (`SC-REA-NEOBANK-5.0`)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F4D8" data-icon="book-blue"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Continue learning: **deck 02 — Program Brief** (`SC-REA-NEOBANK-5.0`)
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🌳</span> Explore the live tree: `/explorer` (virtualized tree + ⌘K command palette)
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F333" data-icon="tree"><path d="M12 22v-7"/><path d="M12 15a5 5 0 0 0-5-5 5 5 0 0 0-1-9.9 5 5 0 0 0 6 4.9 5 5 0 0 0 6-4.9 5 5 0 0 0-1 9.9 5 5 0 0 0-5 5Z"/></svg></span> Explore the live tree: `/explorer` (virtualized tree + ⌘K command palette)
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">🕸️</span> Councils and history: `/councils`, `/commits`
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U1F578-UFE0F" data-icon="network"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M12 8v8"/></svg></span> Councils and history: `/councils`, `/commits`
 <!-- .element: class="fragment" -->
-- <span aria-hidden="true">⚠️</span> Remember: REA is **present, not installed** — keep Seen / Synthesised / Limitations / Unknowns apart
+- <span aria-hidden="true"><svg class="viz-pictograph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="U26A0-UFE0F" data-icon="triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span> Remember: REA is **present, not installed** — keep Seen / Synthesised / Limitations / Unknowns apart
 <!-- .element: class="fragment" -->
 
 *Sources: `README.md` · `viz/README.md` "Views" table · `docs/program/tbs/tbs/PROGRAM_BRIEF.md` §5*

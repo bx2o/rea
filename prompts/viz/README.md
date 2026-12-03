@@ -40,6 +40,8 @@ prompts/viz/
 
 ## Task roster (19 prompt files)
 
+Live implementation statuses are on [`TASK-INDEX.md`](TASK-INDEX.md) (refreshed 2026-12-03: 12 COMPLETE / 7 VALIDATED / 0 BUILDING / 0 SHIPPED — `SHIPPED` withheld pending the explicit owner release gate). This roster records brief scope only.
+
 | Task | Council | Owner agent | Folder | Scope |
 |---|---|---|---|---|
 | VIZ-001 | SC Orchestration | sparkling-curious | `orchestration/sparkling-curious/` | Master viz directive: TBS phases T1 scaffold → T2 data → T3 views → T4 3D → T5 learn → T6 a11y/polish; own synthesis; arbitrate C08/C11 conflicts; delegation registry |
@@ -49,7 +51,7 @@ prompts/viz/
 | VIZ-013 | C08 Design-Creative | ui-ux-designer | `c08-design-creative/ui-ux-designer/` | Layouts, navigation, Flo-menu/thumb-zone mobile patterns, command palette UX |
 | VIZ-014 | C08 Design-Creative | accessibility-design-lead | `c08-design-creative/accessibility-design-lead/` | WCAG 2.1 AA for tree/3D/charts: keyboard nav, reduced-motion, contrast |
 | VIZ-015 | C08 Design-Creative | dashboard-designer | `c08-design-creative/dashboard-designer/` | Analytics dashboard: commits-over-time, churn hotspots, language mix (shadcn charts/recharts) |
-| VIZ-016 | C08 Design-Creative | design-researcher | `c08-design-creative/design-researcher/` | Learning-workflow research: how a user explores/learns a ~3,900-file repo |
+| VIZ-016 | C08 Design-Creative | design-researcher | `c08-design-creative/design-researcher/` | Learning-workflow research: how a user explores/learns a repo — brief authored at ~3,900 files; committed snapshot at `b474113` covers 11,888 files and live HEAD `2b542325` covers 33,869 tracked files (scale note, both figures cited — see the roster note) |
 | VIZ-017 | C08 Design-Creative | brand-manager | `c08-design-creative/brand-manager/` | Visual identity: Stremiium palette/typography/zone hues applied to the viz app (`viz/lib/brand.ts` single token source) |
 | VIZ-018 | C08 Design-Creative | theme-designer | `c08-design-creative/theme-designer/` | Light/dark/system themes, liquid-glass accents |
 | VIZ-019 | C08 Design-Creative | icon-illustration-lead | `c08-design-creative/icon-illustration-lead/` | Icon system: lucide + bootstrap-icons + animateicons.in animated set |

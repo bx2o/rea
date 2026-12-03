@@ -1,0 +1,75 @@
+/* NEGATIVE-TEST FIXTURE ONLY — generated from the required CSS token pairs
+   of app/globals.css with ONE deliberate failure: light --foreground is
+   lifted to 60% lightness so foreground/background drops below 4.5:1.
+   V21 must FAIL when pointed here via --css tests/fixtures/contrast-fail.css.
+   Never used by default runs; the production globals.css is untouched. */
+
+:root {
+  --accent: 220 14% 90%;
+  --accent-foreground: 220 14% 14%;
+  --background: 220 14% 96%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 14% 10%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --foreground: 220 14% 60%;
+  --highlight: 42 100% 54%;
+  --highlight-foreground: 30 20% 8%;
+  --muted: 220 14% 93%;
+  --muted-foreground: 220 9% 42%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 14% 10%;
+  --primary: 157 100% 23%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 93%;
+  --secondary-foreground: 220 14% 15%;
+  --st-danger: 0 72% 51%;
+  --st-danger-foreground: 0 0% 100%;
+  --st-info: 209 90% 44%;
+  --st-info-foreground: 0 0% 100%;
+  --st-success: 142 72% 29%;
+  --st-success-foreground: 0 0% 100%;
+  --st-warning: 26 90% 37%;
+  --st-warning-foreground: 0 0% 100%;
+  --zone-docs-text: 224 76% 48%;
+  --zone-execution-text: 142 72% 29%;
+  --zone-other-text: 220 9% 46%;
+  --zone-prompts-text: 26 90% 37%;
+  --zone-rea-text: 215 19% 35%;
+  --zone-stremiium-text: 263 70% 50%;
+}
+
+.dark {
+  --accent: 200 15% 20%;
+  --accent-foreground: 210 20% 92%;
+  --background: 200 19% 7%;
+  --card: 200 18% 10%;
+  --card-foreground: 210 20% 92%;
+  --destructive: 0 62% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --foreground: 210 20% 92%;
+  --highlight: 42 100% 54%;
+  --highlight-foreground: 30 20% 8%;
+  --muted: 200 15% 16%;
+  --muted-foreground: 215 15% 62%;
+  --popover: 200 18% 10%;
+  --popover-foreground: 210 20% 92%;
+  --primary: 151 50% 53%;
+  --primary-foreground: 160 30% 8%;
+  --secondary: 200 15% 16%;
+  --secondary-foreground: 210 20% 92%;
+  --st-danger: 0 84% 60%;
+  --st-danger-foreground: 30 20% 8%;
+  --st-info: 198 93% 60%;
+  --st-info-foreground: 30 20% 8%;
+  --st-success: 142 71% 45%;
+  --st-success-foreground: 30 20% 8%;
+  --st-warning: 38 92% 50%;
+  --st-warning-foreground: 30 20% 8%;
+  --zone-docs-text: 212 96% 78%;
+  --zone-execution-text: 142 77% 73%;
+  --zone-other-text: 220 13% 91%;
+  --zone-prompts-text: 46 97% 65%;
+  --zone-rea-text: 213 27% 84%;
+  --zone-stremiium-text: 252 95% 85%;
+}
