@@ -1,0 +1,6 @@
+{
+  "name": "Stremiium Playlist Vault",
+  "description": "YouTube playlist metadata extractor and URL packager for Stremiium research workflows in NotebookLM and Qwen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -45,7 +45,8 @@ regenerated. Physical workspace evidence overrides stale task reports.
 ## Workspace conventions
 
 - Artefacts go to their canonical zone: `.stremiium/` (agent OS) · `docs/` (programme) ·
-  `prompts/` (prompt artefacts) · `execution/` (execution evidence) · `viz/` (visualisation app).
+  `prompts/` (prompt artefacts) · `execution/` (execution evidence) · `viz/` (visualisation app) ·
+  `tools/` (vendored tool plane — see `tools/README.md`; dependencies stay gitignored).
 - `docs/archive-second-versions/` is a non-authoritative archive. Never create `.trae/`,
   `.Codex/`, `.gemini/` or `.windsurf/`.
 - Markdown for docs; conventional commits (`feat:`, `docs:`, `analysis:`, `arch:`, `chore:`).

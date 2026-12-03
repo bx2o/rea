@@ -1,0 +1,340 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Authenticated user private profile isolating PII such as email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoUrl", "createdAt", "updatedAt"]
+    },
+    "PlaylistCollection": {
+      "title": "PlaylistCollection",
+      "description": "Saved YouTube playlist or batch header metadata owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "playlistId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["playlist", "batch", "video"]
+        },
+        "playlistTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "playlistChannel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "playlistChannelUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "playlistDescription": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "playlistUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "videoCount": {
+          "type": "integer"
+        },
+        "selectedCount": {
+          "type": "integer"
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "totalDurationSeconds": {
+          "type": "integer"
+        },
+        "totalDurationFormatted": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "extractionMethod": {
+          "type": "string",
+          "enum": ["ytInitialData", "rss", "oembed"]
+        },
+        "extractedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "category",
+        "notes",
+        "playlistId",
+        "sourceType",
+        "playlistTitle",
+        "playlistChannel",
+        "playlistChannelUrl",
+        "playlistDescription",
+        "playlistUrl",
+        "videoCount",
+        "selectedCount",
+        "chunkCount",
+        "totalDurationSeconds",
+        "totalDurationFormatted",
+        "extractionMethod",
+        "extractedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CollectionChunk": {
+      "title": "CollectionChunk",
+      "description": "Paginated chunk of up to 200 extracted YouTube video items belonging to a PlaylistCollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collectionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "videos": {
+          "type": "array"
+        },
+        "selectedIds": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "collectionId", "chunkIndex", "videos", "selectedIds", "updatedAt"]
+    },
+    "VideoAnalysis": {
+      "title": "VideoAnalysis",
+      "description": "Multimodal Gemini video analysis and unconsolidated research paper sub-document.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collectionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "videoId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "videoUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 300
+        },
+        "videoTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "videoChannel": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "videoDuration": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "analysisMode": {
+          "type": "string",
+          "enum": ["paper_docs", "technical_breakdown", "web3_audit", "custom"]
+        },
+        "thinkingLevel": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH", "XHIGH"]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "markdownDoc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500000
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "collectionId",
+        "videoId",
+        "videoUrl",
+        "videoTitle",
+        "videoChannel",
+        "videoDuration",
+        "analysisMode",
+        "thinkingLevel",
+        "prompt",
+        "markdownDoc",
+        "slug",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ResearchPlaybook": {
+      "title": "ResearchPlaybook",
+      "description": "Cross-paper implementation playbook synthesized from analyzed video sub-documents.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "collectionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "analysisIds": {
+          "type": "array"
+        },
+        "markdownDoc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "collectionId",
+        "analysisIds",
+        "markdownDoc",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only private profile document storing authenticated user email and metadata."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/PlaylistCollection" },
+      "description": "Saved playlist metadata headers owned by users."
+    },
+    "/collections/{collectionId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/CollectionChunk" },
+      "description": "Video list chunks (up to 200 items each) supporting 650-5000+ video playlists under the 1MB Firestore limit."
+    },
+    "/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/VideoAnalysis" },
+      "description": "Multimodal YouTube video analysis sub-documents stored per user."
+    },
+    "/playbooks/{playbookId}": {
+      "schema": { "$ref": "#/entities/ResearchPlaybook" },
+      "description": "Cross-paper implementation playbooks synthesized from video analyses."
+    }
+  }
+}

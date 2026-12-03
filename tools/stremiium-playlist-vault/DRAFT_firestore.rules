@@ -1,0 +1,267 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserPrivateProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() <= 320
+        && data.displayName is string && data.displayName.size() <= 120
+        && data.photoUrl is string && data.photoUrl.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlaylistCollection(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'category', 'notes', 'playlistId', 'sourceType',
+          'playlistTitle', 'playlistChannel', 'playlistChannelUrl', 'playlistDescription',
+          'playlistUrl', 'videoCount', 'selectedCount', 'chunkCount',
+          'totalDurationSeconds', 'totalDurationFormatted', 'extractionMethod',
+          'extractedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'category', 'notes', 'playlistId', 'sourceType',
+          'playlistTitle', 'playlistChannel', 'playlistChannelUrl', 'playlistDescription',
+          'playlistUrl', 'videoCount', 'selectedCount', 'chunkCount',
+          'totalDurationSeconds', 'totalDurationFormatted', 'extractionMethod',
+          'extractedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.notes is string && data.notes.size() <= 4000
+        && data.playlistId is string && data.playlistId.size() >= 1 && data.playlistId.size() <= 128
+        && data.sourceType in ['playlist', 'batch', 'video']
+        && data.playlistTitle is string && data.playlistTitle.size() >= 1 && data.playlistTitle.size() <= 300
+        && data.playlistChannel is string && data.playlistChannel.size() >= 1 && data.playlistChannel.size() <= 200
+        && data.playlistChannelUrl is string && data.playlistChannelUrl.size() <= 500
+        && data.playlistDescription is string && data.playlistDescription.size() <= 5000
+        && data.playlistUrl is string && data.playlistUrl.size() <= 500
+        && data.videoCount is int && data.videoCount >= 0 && data.videoCount <= 5000
+        && data.selectedCount is int && data.selectedCount >= 0 && data.selectedCount <= 5000
+        && data.chunkCount is int && data.chunkCount >= 1 && data.chunkCount <= 50
+        && data.totalDurationSeconds is int && data.totalDurationSeconds >= 0
+        && data.totalDurationFormatted is string && data.totalDurationFormatted.size() <= 64
+        && data.extractionMethod in ['ytInitialData', 'rss', 'oembed']
+        && data.extractedAt is string && data.extractedAt.size() <= 64
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCollectionChunk(data, collectionId) {
+      return data.keys().hasAll(['ownerId', 'collectionId', 'chunkIndex', 'videos', 'selectedIds', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'collectionId', 'chunkIndex', 'videos', 'selectedIds', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.collectionId is string && data.collectionId == collectionId && isValidId(data.collectionId)
+        && data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex < 50
+        && data.videos is list && data.videos.size() >= 1 && data.videos.size() <= 200 && data.videos[0] is map
+        && data.selectedIds is list && data.selectedIds.size() <= 200
+        && (data.selectedIds.size() == 0 || data.selectedIds[0] is string)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVideoAnalysis(data) {
+      return data.keys().hasAll([
+          'ownerId', 'collectionId', 'videoId', 'videoUrl', 'videoTitle',
+          'videoChannel', 'videoDuration', 'analysisMode', 'thinkingLevel',
+          'prompt', 'markdownDoc', 'slug', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'collectionId', 'videoId', 'videoUrl', 'videoTitle',
+          'videoChannel', 'videoDuration', 'analysisMode', 'thinkingLevel',
+          'prompt', 'markdownDoc', 'slug', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.collectionId is string && data.collectionId.size() <= 128
+        && data.videoId is string && data.videoId.size() >= 1 && data.videoId.size() <= 32 && data.videoId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.videoUrl is string && data.videoUrl.size() >= 10 && data.videoUrl.size() <= 300
+        && data.videoTitle is string && data.videoTitle.size() >= 1 && data.videoTitle.size() <= 300
+        && data.videoChannel is string && data.videoChannel.size() <= 200
+        && data.videoDuration is string && data.videoDuration.size() <= 32
+        && data.analysisMode in ['paper_docs', 'technical_breakdown', 'web3_audit', 'custom']
+        && data.thinkingLevel in ['LOW', 'MEDIUM', 'HIGH', 'XHIGH']
+        && data.prompt is string && data.prompt.size() <= 12000
+        && data.markdownDoc is string && data.markdownDoc.size() >= 1 && data.markdownDoc.size() <= 500000
+        && data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9\\-]+$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidResearchPlaybook(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'collectionId', 'analysisIds', 'markdownDoc', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'collectionId', 'analysisIds', 'markdownDoc', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 250
+        && data.collectionId is string && data.collectionId.size() <= 128
+        && data.analysisIds is list && data.analysisIds.size() >= 1 && data.analysisIds.size() <= 200 && data.analysisIds[0] is string
+        && data.markdownDoc is string && data.markdownDoc.size() >= 1 && data.markdownDoc.size() <= 500000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // PII-isolated user private profile
+    match /users/{userId}/private/profile {
+      allow get: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserPrivateProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserPrivateProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'photoUrl', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // Playlist Collections
+    match /collections/{collectionId} {
+      allow get: if isVerifiedUser() && isValidId(collectionId) && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(collectionId)
+        && isValidPlaylistCollection(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(collectionId)
+        && existing().ownerId == request.auth.uid
+        && isValidPlaylistCollection(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'notes', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'category', 'notes', 'selectedCount', 'videoCount', 'chunkCount',
+            'totalDurationSeconds', 'totalDurationFormatted', 'extractedAt', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(collectionId) && existing().ownerId == request.auth.uid;
+
+      // Master Gate subcollection for 650-5000+ video chunks
+      match /chunks/{chunkId} {
+        allow get: if isVerifiedUser()
+          && isValidId(collectionId)
+          && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/collections/$(collectionId)).data.ownerId == request.auth.uid;
+
+        allow list: if isVerifiedUser()
+          && isValidId(collectionId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(collectionId)
+          && isValidId(chunkId)
+          && isValidCollectionChunk(incoming(), collectionId)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/collections/$(collectionId))
+          && get(/databases/$(database)/documents/collections/$(collectionId)).data.ownerId == request.auth.uid;
+
+        allow update: if isVerifiedUser()
+          && isValidId(collectionId)
+          && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid
+          && isValidCollectionChunk(incoming(), collectionId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().collectionId == existing().collectionId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['videos', 'selectedIds', 'updatedAt'])
+          && get(/databases/$(database)/documents/collections/$(collectionId)).data.ownerId == request.auth.uid;
+
+        allow delete: if isVerifiedUser()
+          && isValidId(collectionId)
+          && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/collections/$(collectionId)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    // AI Video Analyses (Unconsolidated Research Paper Docs)
+    match /analyses/{analysisId} {
+      allow get: if isVerifiedUser() && isValidId(analysisId) && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(analysisId)
+        && isValidVideoAnalysis(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(analysisId)
+        && existing().ownerId == request.auth.uid
+        && isValidVideoAnalysis(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().videoId == existing().videoId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'collectionId', 'analysisMode', 'thinkingLevel', 'prompt', 'markdownDoc', 'slug', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() && isValidId(analysisId) && existing().ownerId == request.auth.uid;
+    }
+
+    // Cross-Paper Implementation Playbooks
+    match /playbooks/{playbookId} {
+      allow get: if isVerifiedUser() && isValidId(playbookId) && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(playbookId)
+        && isValidResearchPlaybook(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(playbookId)
+        && existing().ownerId == request.auth.uid
+        && isValidResearchPlaybook(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'analysisIds', 'markdownDoc', 'updatedAt']);
+
+      allow delete: if isVerifiedUser() && isValidId(playbookId) && existing().ownerId == request.auth.uid;
+    }
+  }
+}
