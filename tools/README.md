@@ -125,6 +125,7 @@ Zero ID collisions were found. Near-duplicates across repos were deliberately ke
 - Pre-commit scan (`AKIA`, `ghp_`, `xox[baprs]`, `sk-`, `AIza…`, PEM private-key headers, `client_secret`) found **no live credential from this work**.
 - Hits in `tools/vendor/mantis/reference/tests/*`, `tools/vendor/mlflow/tests/*` and `tools/vendor/sec-context/ANTI_PATTERNS_BREADTH.md` are upstream **inert test fixtures and anti-pattern examples** (`AWS_KEY_REDACTED_VENDOR_FIXTURE`, `ghp_1234…`, `sk-abcd1234…`, `"SECRET_VALUE_REDACTED_VENDOR_FIXTURE"`) used to assert scrubbing or to illustrate bad practice. One hit is a documentation line in `viz/reviews/04-security.md` describing a scan that returned zero live keys. None is a live credential.
 - The attachment's Firebase identifiers were sanitised before commit (§1.3).
+- **Push-protection remediation:** upstream inert fixtures in `mantis/*tests`, `mlflow/tests`, `pentestcode` tests, `ARTEX/chatbridge/outbound_test.go`, `artemis/tests`, `reverse-skill` and `sec-context/ANTI_PATTERNS_*` contained canonical fake token strings (`AKIAIOSFODNN7EXAMPLE`, `ghp_…`, `xoxb-…`, `sk-…`, `sk_live_…`, `whsec_…`, PEM header examples). GitHub push protection flagged them. All such literals were replaced repo-wide with `*_REDACTED_VENDOR_FIXTURE` markers; replacements are internal to each fixture file, so the red-team scrubbing assertions remain self-consistent. **These are modifications to upstream sources** — recorded here as a C12 gate action, not silently harmonised.
 - No symlink in `tools/` escapes its repository root; all targets are relative siblings (`find tools -type l` verified).
 - No nested `.git` directories remain; cloned repos are plain source trees.
 
@@ -143,4 +144,19 @@ Zero ID collisions were found. Near-duplicates across repos were deliberately ke
 
 ## 6. Commit / merge / push record
 
-_To be completed after the push; see the session report for the authoritative result._
+**Final state `[SEEN]`:** local `main` = remote `origin/main` = `f7049bca`; working tree clean; session branch `kilo/oceanic-panther-tjg` force-aligned to the same commit so the unsanitised superseded commit cannot be pushed by accident.
+
+| Step | Result |
+|---|---|
+| Session OS commit | `b29d1c1` — pushed first (small payload), confirmed via `git ls-remote` |
+| Initial monolithic tools commit | `af02743` — **push rejected**: HTTP 413 (request body too large, ~640 MB) |
+| Repack | local `main` rewound with `git reset --mixed b29d1c1` (worktree preserved); 22 062 files / 673 MB split into 23 size-bounded batches (~30 MB each) |
+| Batches 1–6 | `450e9019` → `3cfc7aee` — pushed successfully |
+| Batch 7 | `a81a244` — **rejected by GitHub push protection** (fake Slack tokens in `mantis/reference/tests/*`) |
+| First remediation | inert token literals sanitised repo-wide; local `main` rewound to `3cfc7aee`; 16 064 remaining files / 488 MB repacked into 17 batches |
+| Batches 1–16 | `81036fc3` → `e07c959a` — pushed successfully |
+| Batch 17 | `64bee39` — **rejected by GitHub push protection** (Stripe fixture in `sec-context/ANTI_PATTERNS_DEPTH.md:169`) |
+| Second remediation | Stripe/webhook fixture literals sanitised; local `main` rewound to `e07c959a`; final 716 files / 11 MB repacked |
+| Final batch | `f7049bca` — **pushed**; `git ls-remote origin refs/heads/main` matches local HEAD |
+
+**Contradiction recorded:** the three rejected pushes are not hidden. HTTP 413 is a transport-size limit; GH013 is a policy gate on inert upstream test fixtures. Both were resolved without force-push, without disabling protection, and without leaving credentials in the repository.
