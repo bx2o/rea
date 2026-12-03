@@ -1,0 +1,897 @@
+{
+  "category": "llm-engineering",
+  "archivedAt": "2026-12-03T13:35:54.943Z",
+  "total": 127,
+  "downloaded": 127,
+  "entries": [
+    {
+      "videoId": "_do3vOopK20",
+      "url": "https://i.ytimg.com/vi/_do3vOopK20/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCZ3WQ8-lbjXril7Jy1mSCAERvA3g",
+      "http": 200,
+      "bytes": 15758,
+      "file": "thumbnails/llm-engineering/_do3vOopK20.jpg"
+    },
+    {
+      "videoId": "_JvTIUhdx-8",
+      "url": "https://i.ytimg.com/vi/_JvTIUhdx-8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD7B8rfkN7214PXJASgEkFqhZpbhQ",
+      "http": 200,
+      "bytes": 17190,
+      "file": "thumbnails/llm-engineering/_JvTIUhdx-8.jpg"
+    },
+    {
+      "videoId": "_WaR2fjZpEQ",
+      "url": "https://i.ytimg.com/vi/_WaR2fjZpEQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCmC0KGBKUod46cRudvdoPjv9gBeg",
+      "http": 200,
+      "bytes": 13000,
+      "file": "thumbnails/llm-engineering/_WaR2fjZpEQ.jpg"
+    },
+    {
+      "videoId": "-DGMjrOiyO8",
+      "url": "https://i.ytimg.com/vi/-DGMjrOiyO8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDd5Tb-Akiy9YmwAuKob-_4NcdJnQ",
+      "http": 200,
+      "bytes": 18028,
+      "file": "thumbnails/llm-engineering/-DGMjrOiyO8.jpg"
+    },
+    {
+      "videoId": "-qm0ln33G24",
+      "url": "https://i.ytimg.com/vi/-qm0ln33G24/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLB-HJAGHlZlEY1CaAqnFamobhpOhw",
+      "http": 200,
+      "bytes": 9328,
+      "file": "thumbnails/llm-engineering/-qm0ln33G24.jpg"
+    },
+    {
+      "videoId": "0BsWItDlpxA",
+      "url": "https://i.ytimg.com/vi/0BsWItDlpxA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLADU9n0-XKhliTDsouSkaNZq83VnQ",
+      "http": 200,
+      "bytes": 16226,
+      "file": "thumbnails/llm-engineering/0BsWItDlpxA.jpg"
+    },
+    {
+      "videoId": "114i2Kz-LZA",
+      "url": "https://i.ytimg.com/vi/114i2Kz-LZA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB9Qh9qas4WOnNd7uCRITQ0fXFCVw",
+      "http": 200,
+      "bytes": 11788,
+      "file": "thumbnails/llm-engineering/114i2Kz-LZA.jpg"
+    },
+    {
+      "videoId": "114i2Kz-LZA",
+      "url": "https://i.ytimg.com/vi/114i2Kz-LZA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB9Qh9qas4WOnNd7uCRITQ0fXFCVw",
+      "http": 200,
+      "bytes": 11788,
+      "file": "thumbnails/llm-engineering/114i2Kz-LZA.jpg"
+    },
+    {
+      "videoId": "1S5nJp-qRs8",
+      "url": "https://i.ytimg.com/vi/1S5nJp-qRs8/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhBIE0ofzAP&rs=AOn4CLC4sFQFYOChKcL6OvkiijOI8F0PSg",
+      "http": 200,
+      "bytes": 6264,
+      "file": "thumbnails/llm-engineering/1S5nJp-qRs8.jpg"
+    },
+    {
+      "videoId": "25KIyaeI_Fg",
+      "url": "https://i.ytimg.com/vi/25KIyaeI_Fg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAxTTSoJPbVz8Z7S6wgysQvdupH5w",
+      "http": 200,
+      "bytes": 12960,
+      "file": "thumbnails/llm-engineering/25KIyaeI_Fg.jpg"
+    },
+    {
+      "videoId": "25KIyaeI_Fg",
+      "url": "https://i.ytimg.com/vi/25KIyaeI_Fg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAxTTSoJPbVz8Z7S6wgysQvdupH5w",
+      "http": 200,
+      "bytes": 12960,
+      "file": "thumbnails/llm-engineering/25KIyaeI_Fg.jpg"
+    },
+    {
+      "videoId": "26FtD08ZpOU",
+      "url": "https://i.ytimg.com/vi/26FtD08ZpOU/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg_IFgocjAP&rs=AOn4CLCw_xNnJob3veVnUyepXZAMIlkQHA",
+      "http": 200,
+      "bytes": 8116,
+      "file": "thumbnails/llm-engineering/26FtD08ZpOU.jpg"
+    },
+    {
+      "videoId": "2oH6PWPrYFo",
+      "url": "https://i.ytimg.com/vi/2oH6PWPrYFo/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCpG_ne73PBBd23fdNbtU0Cyum0-A",
+      "http": 200,
+      "bytes": 7784,
+      "file": "thumbnails/llm-engineering/2oH6PWPrYFo.jpg"
+    },
+    {
+      "videoId": "35X6zlhoCy4",
+      "url": "https://i.ytimg.com/vi/35X6zlhoCy4/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhgIGUoUzAP&rs=AOn4CLDY-E3JlBrqgameCzwuaXIDtfoOGA",
+      "http": 200,
+      "bytes": 6288,
+      "file": "thumbnails/llm-engineering/35X6zlhoCy4.jpg"
+    },
+    {
+      "videoId": "3Vaj0Oka_t4",
+      "url": "https://i.ytimg.com/vi/3Vaj0Oka_t4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCcbMGCUwco4lczFSNH-fbWGn2etA",
+      "http": 200,
+      "bytes": 12880,
+      "file": "thumbnails/llm-engineering/3Vaj0Oka_t4.jpg"
+    },
+    {
+      "videoId": "3Vaj0Oka_t4",
+      "url": "https://i.ytimg.com/vi/3Vaj0Oka_t4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCcbMGCUwco4lczFSNH-fbWGn2etA",
+      "http": 200,
+      "bytes": 12880,
+      "file": "thumbnails/llm-engineering/3Vaj0Oka_t4.jpg"
+    },
+    {
+      "videoId": "46f2QTDB08Q",
+      "url": "https://i.ytimg.com/vi/46f2QTDB08Q/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCizQtVhO1ovIRLjNfJ4pLXEZnHgA",
+      "http": 200,
+      "bytes": 5826,
+      "file": "thumbnails/llm-engineering/46f2QTDB08Q.jpg"
+    },
+    {
+      "videoId": "5fMOJxJ5Ezc",
+      "url": "https://i.ytimg.com/vi/5fMOJxJ5Ezc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDV87ezW_Yfa6j9J-kHpfMz977r_Q",
+      "http": 200,
+      "bytes": 17272,
+      "file": "thumbnails/llm-engineering/5fMOJxJ5Ezc.jpg"
+    },
+    {
+      "videoId": "5sxHosTLPF8",
+      "url": "https://i.ytimg.com/vi/5sxHosTLPF8/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg_IE4ocjAP&rs=AOn4CLB-yK1UKsEDFq_xPt49l4wQCYha8A",
+      "http": 200,
+      "bytes": 7450,
+      "file": "thumbnails/llm-engineering/5sxHosTLPF8.jpg"
+    },
+    {
+      "videoId": "6-cXp-aOmdg",
+      "url": "https://i.ytimg.com/vi/6-cXp-aOmdg/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDN5AY9qPSUM-xd_3wPC9n5P0l02w",
+      "http": 200,
+      "bytes": 5772,
+      "file": "thumbnails/llm-engineering/6-cXp-aOmdg.jpg"
+    },
+    {
+      "videoId": "6BXqKzOwObo",
+      "url": "https://i.ytimg.com/vi/6BXqKzOwObo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA_Ze5-Ygrhw9v9nOofvQpVOfYqTQ",
+      "http": 200,
+      "bytes": 17022,
+      "file": "thumbnails/llm-engineering/6BXqKzOwObo.jpg"
+    },
+    {
+      "videoId": "6OBtO9niT00",
+      "url": "https://i.ytimg.com/vi/6OBtO9niT00/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAFDH11NjBltXsURwYPqEMwVDjoNA",
+      "http": 200,
+      "bytes": 6250,
+      "file": "thumbnails/llm-engineering/6OBtO9niT00.jpg"
+    },
+    {
+      "videoId": "6Q-ESEmDf4Q",
+      "url": "https://i.ytimg.com/vi/6Q-ESEmDf4Q/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBqHSI1ETvfjlwFdBitO21ZHnMvAA",
+      "http": 200,
+      "bytes": 6684,
+      "file": "thumbnails/llm-engineering/6Q-ESEmDf4Q.jpg"
+    },
+    {
+      "videoId": "8fNP4N46RRo",
+      "url": "https://i.ytimg.com/vi/8fNP4N46RRo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBlAltRjXTfahjKGrovlo6WIzQyrQ",
+      "http": 200,
+      "bytes": 11400,
+      "file": "thumbnails/llm-engineering/8fNP4N46RRo.jpg"
+    },
+    {
+      "videoId": "8fNP4N46RRo",
+      "url": "https://i.ytimg.com/vi/8fNP4N46RRo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBlAltRjXTfahjKGrovlo6WIzQyrQ",
+      "http": 200,
+      "bytes": 11400,
+      "file": "thumbnails/llm-engineering/8fNP4N46RRo.jpg"
+    },
+    {
+      "videoId": "9Cd0THLS1t0",
+      "url": "https://i.ytimg.com/vi/9Cd0THLS1t0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBs7eibXZ1g-JxBIGuD1slxuRS_MA",
+      "http": 200,
+      "bytes": 9156,
+      "file": "thumbnails/llm-engineering/9Cd0THLS1t0.jpg"
+    },
+    {
+      "videoId": "9EEm4iMAF5s",
+      "url": "https://i.ytimg.com/vi/9EEm4iMAF5s/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCx97VfvDM72g1u8D5Hdsrz-GYgJw",
+      "http": 200,
+      "bytes": 7354,
+      "file": "thumbnails/llm-engineering/9EEm4iMAF5s.jpg"
+    },
+    {
+      "videoId": "9vM4p9NN0Ts",
+      "url": "https://i.ytimg.com/vi/9vM4p9NN0Ts/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoWDAP&rs=AOn4CLCP3Q0QaqoLWW2d3HlJERU1qK083w",
+      "http": 200,
+      "bytes": 7646,
+      "file": "thumbnails/llm-engineering/9vM4p9NN0Ts.jpg"
+    },
+    {
+      "videoId": "agN3AlfGFrk",
+      "url": "https://i.ytimg.com/vi/agN3AlfGFrk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC7OrD77dyKfyGHbPd8E967x4O-jQ",
+      "http": 200,
+      "bytes": 12190,
+      "file": "thumbnails/llm-engineering/agN3AlfGFrk.jpg"
+    },
+    {
+      "videoId": "ayABIBis9Q0",
+      "url": "https://i.ytimg.com/vi/ayABIBis9Q0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDVfSEEDVF_xydICYdLOwiSEbIf3g",
+      "http": 200,
+      "bytes": 17204,
+      "file": "thumbnails/llm-engineering/ayABIBis9Q0.jpg"
+    },
+    {
+      "videoId": "c_U-6OqbldQ",
+      "url": "https://i.ytimg.com/vi/c_U-6OqbldQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCvMlbMqD8UK2M7f3aCuMBxXmW29w",
+      "http": 200,
+      "bytes": 17506,
+      "file": "thumbnails/llm-engineering/c_U-6OqbldQ.jpg"
+    },
+    {
+      "videoId": "CAIoHdPI5mo",
+      "url": "https://i.ytimg.com/vi/CAIoHdPI5mo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDdcyP2cMrf-EXpXtSii4kG3mqp_A",
+      "http": 200,
+      "bytes": 15922,
+      "file": "thumbnails/llm-engineering/CAIoHdPI5mo.jpg"
+    },
+    {
+      "videoId": "cKSwj_qZ8Jg",
+      "url": "https://i.ytimg.com/vi/cKSwj_qZ8Jg/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgnIFcocjAP&rs=AOn4CLBIjLv3HY6V4GbtKvnB-jWh_nDDpQ",
+      "http": 200,
+      "bytes": 10840,
+      "file": "thumbnails/llm-engineering/cKSwj_qZ8Jg.jpg"
+    },
+    {
+      "videoId": "CqYjJ7MXEeU",
+      "url": "https://i.ytimg.com/vi/CqYjJ7MXEeU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAmOZbHNCFUaGlY9iSviQuMZ1k9iA",
+      "http": 200,
+      "bytes": 15274,
+      "file": "thumbnails/llm-engineering/CqYjJ7MXEeU.jpg"
+    },
+    {
+      "videoId": "Dfu7vC9jo4w",
+      "url": "https://i.ytimg.com/vi/Dfu7vC9jo4w/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLA3TTni77DFPo5Uc8APYXYnLm_m8A",
+      "http": 200,
+      "bytes": 6198,
+      "file": "thumbnails/llm-engineering/Dfu7vC9jo4w.jpg"
+    },
+    {
+      "videoId": "dHqggovEOwk",
+      "url": "https://i.ytimg.com/vi/dHqggovEOwk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCUx3-rY0c-YZkOpDEbb4qkiabFzw",
+      "http": 200,
+      "bytes": 16264,
+      "file": "thumbnails/llm-engineering/dHqggovEOwk.jpg"
+    },
+    {
+      "videoId": "dIFAi87Ws4E",
+      "url": "https://i.ytimg.com/vi/dIFAi87Ws4E/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDaP8Ed9ETh_329LGoj2Ipd6DhuNg",
+      "http": 200,
+      "bytes": 7478,
+      "file": "thumbnails/llm-engineering/dIFAi87Ws4E.jpg"
+    },
+    {
+      "videoId": "E8Mju53VB00",
+      "url": "https://i.ytimg.com/vi/E8Mju53VB00/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBpQNm0nJJS15BAoADrycbGGiU9Lg",
+      "http": 200,
+      "bytes": 6184,
+      "file": "thumbnails/llm-engineering/E8Mju53VB00.jpg"
+    },
+    {
+      "videoId": "ebnX5Ur1hBk",
+      "url": "https://i.ytimg.com/vi/ebnX5Ur1hBk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhSIFcoZTAP&rs=AOn4CLD21hBwEe2-X0IEGrhl1sUw2wVmWg",
+      "http": 200,
+      "bytes": 7308,
+      "file": "thumbnails/llm-engineering/ebnX5Ur1hBk.jpg"
+    },
+    {
+      "videoId": "EfM546A79aM",
+      "url": "https://i.ytimg.com/vi/EfM546A79aM/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLB2pspViKXUdedHF20BEAwS7NNrtg",
+      "http": 200,
+      "bytes": 8936,
+      "file": "thumbnails/llm-engineering/EfM546A79aM.jpg"
+    },
+    {
+      "videoId": "ey3u041VYiM",
+      "url": "https://i.ytimg.com/vi/ey3u041VYiM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfxhof9Tt9d7fNCAU_PY54ShIC_A",
+      "http": 200,
+      "bytes": 16290,
+      "file": "thumbnails/llm-engineering/ey3u041VYiM.jpg"
+    },
+    {
+      "videoId": "fcgPYo3OtV0",
+      "url": "https://i.ytimg.com/vi/fcgPYo3OtV0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLD33zEypEld7ODrYxujwsHAMLNBHw",
+      "http": 200,
+      "bytes": 5936,
+      "file": "thumbnails/llm-engineering/fcgPYo3OtV0.jpg"
+    },
+    {
+      "videoId": "fKlO9Ss5bdA",
+      "url": "https://i.ytimg.com/vi/fKlO9Ss5bdA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBPO8tnTPgLVJgs8IZg03fXPkqtjQ",
+      "http": 200,
+      "bytes": 15866,
+      "file": "thumbnails/llm-engineering/fKlO9Ss5bdA.jpg"
+    },
+    {
+      "videoId": "fpW3m_cEFJs",
+      "url": "https://i.ytimg.com/vi/fpW3m_cEFJs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBuQc--s6q1Y7ha4rkSndjH4FqyeQ",
+      "http": 200,
+      "bytes": 17494,
+      "file": "thumbnails/llm-engineering/fpW3m_cEFJs.jpg"
+    },
+    {
+      "videoId": "GaIeu3npx04",
+      "url": "https://i.ytimg.com/vi/GaIeu3npx04/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBp4-Py852B_WmF6rQKRwIIQM5ppw",
+      "http": 200,
+      "bytes": 12134,
+      "file": "thumbnails/llm-engineering/GaIeu3npx04.jpg"
+    },
+    {
+      "videoId": "GaIeu3npx04",
+      "url": "https://i.ytimg.com/vi/GaIeu3npx04/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBp4-Py852B_WmF6rQKRwIIQM5ppw",
+      "http": 200,
+      "bytes": 12134,
+      "file": "thumbnails/llm-engineering/GaIeu3npx04.jpg"
+    },
+    {
+      "videoId": "guNsMPj1U-c",
+      "url": "https://i.ytimg.com/vi/guNsMPj1U-c/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLArcJYEqLPwL7bTF7ct3-pzaLNrjA",
+      "http": 200,
+      "bytes": 18874,
+      "file": "thumbnails/llm-engineering/guNsMPj1U-c.jpg"
+    },
+    {
+      "videoId": "h-7S6HNq0Vg",
+      "url": "https://i.ytimg.com/vi/h-7S6HNq0Vg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDSyEcwtGWOi1MyJQspVd9UqlXxQA",
+      "http": 200,
+      "bytes": 11356,
+      "file": "thumbnails/llm-engineering/h-7S6HNq0Vg.jpg"
+    },
+    {
+      "videoId": "h-7S6HNq0Vg",
+      "url": "https://i.ytimg.com/vi/h-7S6HNq0Vg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDSyEcwtGWOi1MyJQspVd9UqlXxQA",
+      "http": 200,
+      "bytes": 11356,
+      "file": "thumbnails/llm-engineering/h-7S6HNq0Vg.jpg"
+    },
+    {
+      "videoId": "HpFdSlMeXzQ",
+      "url": "https://i.ytimg.com/vi/HpFdSlMeXzQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCWisBcezOpQpW4WnwG5rYv7Hl3_w",
+      "http": 200,
+      "bytes": 11410,
+      "file": "thumbnails/llm-engineering/HpFdSlMeXzQ.jpg"
+    },
+    {
+      "videoId": "iAvWWIDaUEw",
+      "url": "https://i.ytimg.com/vi/iAvWWIDaUEw/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBpCqBmvi6ValJ5RCbMA9kaov9zuA",
+      "http": 200,
+      "bytes": 18540,
+      "file": "thumbnails/llm-engineering/iAvWWIDaUEw.jpg"
+    },
+    {
+      "videoId": "iNaRBp4T57Q",
+      "url": "https://i.ytimg.com/vi/iNaRBp4T57Q/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBZKESfyTZz3tbJEpKyTAw7w1iCeA",
+      "http": 200,
+      "bytes": 11956,
+      "file": "thumbnails/llm-engineering/iNaRBp4T57Q.jpg"
+    },
+    {
+      "videoId": "Is-1zHabOq8",
+      "url": "https://i.ytimg.com/vi/Is-1zHabOq8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDVcYt91BXtiVxHdlzF-nCoGl9NZA",
+      "http": 200,
+      "bytes": 17130,
+      "file": "thumbnails/llm-engineering/Is-1zHabOq8.jpg"
+    },
+    {
+      "videoId": "IvXTl3yj-4Y",
+      "url": "https://i.ytimg.com/vi/IvXTl3yj-4Y/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBN1pJhd0Xa-5xgN3NCwm-UC_1XOA",
+      "http": 200,
+      "bytes": 12818,
+      "file": "thumbnails/llm-engineering/IvXTl3yj-4Y.jpg"
+    },
+    {
+      "videoId": "izZba4UA7iY",
+      "url": "https://i.ytimg.com/vi/izZba4UA7iY/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGQoWjAP&rs=AOn4CLA3ya-oariHUKIvPoccekmIaaDygg",
+      "http": 200,
+      "bytes": 9458,
+      "file": "thumbnails/llm-engineering/izZba4UA7iY.jpg"
+    },
+    {
+      "videoId": "J7ruSOIzhrE",
+      "url": "https://i.ytimg.com/vi/J7ruSOIzhrE/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhhIGEoYTAP&rs=AOn4CLDZl2D6rx8sIozsDtUdlzNNPoZepQ",
+      "http": 200,
+      "bytes": 4424,
+      "file": "thumbnails/llm-engineering/J7ruSOIzhrE.jpg"
+    },
+    {
+      "videoId": "JdGFdViaOJk",
+      "url": "https://i.ytimg.com/vi/JdGFdViaOJk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLC5eO7lyYZvO7cqOgllLPJJGUs7xQ",
+      "http": 200,
+      "bytes": 6852,
+      "file": "thumbnails/llm-engineering/JdGFdViaOJk.jpg"
+    },
+    {
+      "videoId": "JNnUGln7C58",
+      "url": "https://i.ytimg.com/vi/JNnUGln7C58/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARg2IFoocjAP&rs=AOn4CLBCF4dCvEfDLkByv69FatuJK_K_Pg",
+      "http": 200,
+      "bytes": 5282,
+      "file": "thumbnails/llm-engineering/JNnUGln7C58.jpg"
+    },
+    {
+      "videoId": "JpAxdTWQJxM",
+      "url": "https://i.ytimg.com/vi/JpAxdTWQJxM/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLA41I2S_x3sl-LBpbLTH2DxH0rEaw",
+      "http": 200,
+      "bytes": 6134,
+      "file": "thumbnails/llm-engineering/JpAxdTWQJxM.jpg"
+    },
+    {
+      "videoId": "JuoVZkPBiKk",
+      "url": "https://i.ytimg.com/vi/JuoVZkPBiKk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhYIF0oZTAP&rs=AOn4CLBJCZ9YEwst_eZhG5AmbtBvSfBRig",
+      "http": 200,
+      "bytes": 7194,
+      "file": "thumbnails/llm-engineering/JuoVZkPBiKk.jpg"
+    },
+    {
+      "videoId": "k5Fh-UgTuCo",
+      "url": "https://i.ytimg.com/vi/k5Fh-UgTuCo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCOZMrJTTXqnDVoT8IdnP8QdCVXjA",
+      "http": 200,
+      "bytes": 9874,
+      "file": "thumbnails/llm-engineering/k5Fh-UgTuCo.jpg"
+    },
+    {
+      "videoId": "k5Fh-UgTuCo",
+      "url": "https://i.ytimg.com/vi/k5Fh-UgTuCo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCOZMrJTTXqnDVoT8IdnP8QdCVXjA",
+      "http": 200,
+      "bytes": 9874,
+      "file": "thumbnails/llm-engineering/k5Fh-UgTuCo.jpg"
+    },
+    {
+      "videoId": "KKJxzPxhkdo",
+      "url": "https://i.ytimg.com/vi/KKJxzPxhkdo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAowlBqx3hhRa2ErLQzlnu_HVBtCA",
+      "http": 200,
+      "bytes": 17572,
+      "file": "thumbnails/llm-engineering/KKJxzPxhkdo.jpg"
+    },
+    {
+      "videoId": "kuYAsz7zspQ",
+      "url": "https://i.ytimg.com/vi/kuYAsz7zspQ/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhgIGAoYDAP&rs=AOn4CLAZo1fBzyC8aJNH57BIAVUgAyEBHw",
+      "http": 200,
+      "bytes": 8142,
+      "file": "thumbnails/llm-engineering/kuYAsz7zspQ.jpg"
+    },
+    {
+      "videoId": "Kx5x3HYBDls",
+      "url": "https://i.ytimg.com/vi/Kx5x3HYBDls/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCtZhfEpA6FkqmUSf9ZJYglafDRNQ",
+      "http": 200,
+      "bytes": 17124,
+      "file": "thumbnails/llm-engineering/Kx5x3HYBDls.jpg"
+    },
+    {
+      "videoId": "l07K2cdLofM",
+      "url": "https://i.ytimg.com/vi/l07K2cdLofM/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_IFYoEzAP&rs=AOn4CLA4nUTuBijw2-E3czsip2g7dALTAg",
+      "http": 200,
+      "bytes": 7832,
+      "file": "thumbnails/llm-engineering/l07K2cdLofM.jpg"
+    },
+    {
+      "videoId": "L14XWBvOCcU",
+      "url": "https://i.ytimg.com/vi/L14XWBvOCcU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCBFVRO1zpDkQp9ulKQGGBMsc4U4g",
+      "http": 200,
+      "bytes": 15868,
+      "file": "thumbnails/llm-engineering/L14XWBvOCcU.jpg"
+    },
+    {
+      "videoId": "l1RJcDjzK8M",
+      "url": "https://i.ytimg.com/vi/l1RJcDjzK8M/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCmoUecPrTFO6clibrfMD0vEbWq-A",
+      "http": 200,
+      "bytes": 5686,
+      "file": "thumbnails/llm-engineering/l1RJcDjzK8M.jpg"
+    },
+    {
+      "videoId": "LHpr5ytssLo",
+      "url": "https://i.ytimg.com/vi/LHpr5ytssLo/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBvWLvhCWhO_UGBKuj1DjVPzn-Riw",
+      "http": 200,
+      "bytes": 5324,
+      "file": "thumbnails/llm-engineering/LHpr5ytssLo.jpg"
+    },
+    {
+      "videoId": "LPv1KfUXLCo",
+      "url": "https://i.ytimg.com/vi/LPv1KfUXLCo/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLApC5l_M7cje7HNVnJdBuKq2PP3fA",
+      "http": 200,
+      "bytes": 5602,
+      "file": "thumbnails/llm-engineering/LPv1KfUXLCo.jpg"
+    },
+    {
+      "videoId": "lVynu4bo1rY",
+      "url": "https://i.ytimg.com/vi/lVynu4bo1rY/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLC3vr2h6QTOx5XsLAulpPf-OYIVlA",
+      "http": 200,
+      "bytes": 9344,
+      "file": "thumbnails/llm-engineering/lVynu4bo1rY.jpg"
+    },
+    {
+      "videoId": "mIV5H0tSJPg",
+      "url": "https://i.ytimg.com/vi/mIV5H0tSJPg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBis5ZCEkjZBs_yN_daGe7iSf5aZg",
+      "http": 200,
+      "bytes": 19114,
+      "file": "thumbnails/llm-engineering/mIV5H0tSJPg.jpg"
+    },
+    {
+      "videoId": "msHyYioAyNE",
+      "url": "https://i.ytimg.com/vi/msHyYioAyNE/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDP7sh9YBozHije4ko-VgmN9QS9OQ",
+      "http": 200,
+      "bytes": 6926,
+      "file": "thumbnails/llm-engineering/msHyYioAyNE.jpg"
+    },
+    {
+      "videoId": "NB_4dkfJf_w",
+      "url": "https://i.ytimg.com/vi/NB_4dkfJf_w/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDINKIG57OhTF8sJeoVYhjeyse65Q",
+      "http": 200,
+      "bytes": 19862,
+      "file": "thumbnails/llm-engineering/NB_4dkfJf_w.jpg"
+    },
+    {
+      "videoId": "nU2a2lm6vDE",
+      "url": "https://i.ytimg.com/vi/nU2a2lm6vDE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB7k_XFEpKs3QqehmdHRu9X8A0e3Q",
+      "http": 200,
+      "bytes": 10266,
+      "file": "thumbnails/llm-engineering/nU2a2lm6vDE.jpg"
+    },
+    {
+      "videoId": "nU2a2lm6vDE",
+      "url": "https://i.ytimg.com/vi/nU2a2lm6vDE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB7k_XFEpKs3QqehmdHRu9X8A0e3Q",
+      "http": 200,
+      "bytes": 10266,
+      "file": "thumbnails/llm-engineering/nU2a2lm6vDE.jpg"
+    },
+    {
+      "videoId": "ofsTGSeakbE",
+      "url": "https://i.ytimg.com/vi/ofsTGSeakbE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBLHemPOjMP8xYuC0VCZWrT7f2LtQ",
+      "http": 200,
+      "bytes": 17784,
+      "file": "thumbnails/llm-engineering/ofsTGSeakbE.jpg"
+    },
+    {
+      "videoId": "OSYuUqGBQxw",
+      "url": "https://i.ytimg.com/vi/OSYuUqGBQxw/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBjdxpZkCn327GAHO1WGgdE3NfYDw",
+      "http": 200,
+      "bytes": 7218,
+      "file": "thumbnails/llm-engineering/OSYuUqGBQxw.jpg"
+    },
+    {
+      "videoId": "oyLUvz9nR6E",
+      "url": "https://i.ytimg.com/vi/oyLUvz9nR6E/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDYa4Iz3VjrVtnVje45QVKkCsdcGw",
+      "http": 200,
+      "bytes": 12306,
+      "file": "thumbnails/llm-engineering/oyLUvz9nR6E.jpg"
+    },
+    {
+      "videoId": "PcxUVCmvsAM",
+      "url": "https://i.ytimg.com/vi/PcxUVCmvsAM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLApO4oQyMFQzLEgWkYvpI49NNPQNg",
+      "http": 200,
+      "bytes": 17308,
+      "file": "thumbnails/llm-engineering/PcxUVCmvsAM.jpg"
+    },
+    {
+      "videoId": "PJT7T7cVYSQ",
+      "url": "https://i.ytimg.com/vi/PJT7T7cVYSQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAsuTa0tSYcDov_gXGB0cayJ-TJ0A",
+      "http": 200,
+      "bytes": 16568,
+      "file": "thumbnails/llm-engineering/PJT7T7cVYSQ.jpg"
+    },
+    {
+      "videoId": "PLfVoP3Fn7g",
+      "url": "https://i.ytimg.com/vi/PLfVoP3Fn7g/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBaZeeS22d2ADcpVl1f7m1taPqrlQ",
+      "http": 200,
+      "bytes": 16916,
+      "file": "thumbnails/llm-engineering/PLfVoP3Fn7g.jpg"
+    },
+    {
+      "videoId": "PmW_TMQ3l0I",
+      "url": "https://i.ytimg.com/vi/PmW_TMQ3l0I/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCZWxXx2tXYvpVPbZaKc0tSKZkRwQ",
+      "http": 200,
+      "bytes": 9510,
+      "file": "thumbnails/llm-engineering/PmW_TMQ3l0I.jpg"
+    },
+    {
+      "videoId": "PmW_TMQ3l0I",
+      "url": "https://i.ytimg.com/vi/PmW_TMQ3l0I/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCZWxXx2tXYvpVPbZaKc0tSKZkRwQ",
+      "http": 200,
+      "bytes": 9510,
+      "file": "thumbnails/llm-engineering/PmW_TMQ3l0I.jpg"
+    },
+    {
+      "videoId": "ptFiH_bHnJw",
+      "url": "https://i.ytimg.com/vi/ptFiH_bHnJw/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLA3DQE-pk_o6WzKgyPyw9s5L1p6MA",
+      "http": 200,
+      "bytes": 6228,
+      "file": "thumbnails/llm-engineering/ptFiH_bHnJw.jpg"
+    },
+    {
+      "videoId": "Q15rhEWZPQ4",
+      "url": "https://i.ytimg.com/vi/Q15rhEWZPQ4/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDbWHTRwIocOt_aAJNsZLHw7Kp5Eg",
+      "http": 200,
+      "bytes": 6512,
+      "file": "thumbnails/llm-engineering/Q15rhEWZPQ4.jpg"
+    },
+    {
+      "videoId": "Q5baLehv5So",
+      "url": "https://i.ytimg.com/vi/Q5baLehv5So/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBAmk1XQ9WiAfODMl2cjbiSmegzKw",
+      "http": 200,
+      "bytes": 10222,
+      "file": "thumbnails/llm-engineering/Q5baLehv5So.jpg"
+    },
+    {
+      "videoId": "Q5baLehv5So",
+      "url": "https://i.ytimg.com/vi/Q5baLehv5So/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBAmk1XQ9WiAfODMl2cjbiSmegzKw",
+      "http": 200,
+      "bytes": 10222,
+      "file": "thumbnails/llm-engineering/Q5baLehv5So.jpg"
+    },
+    {
+      "videoId": "q6VDs4B0dsY",
+      "url": "https://i.ytimg.com/vi/q6VDs4B0dsY/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCHD4521UO0qzIkc0xkttpivSvisw",
+      "http": 200,
+      "bytes": 18360,
+      "file": "thumbnails/llm-engineering/q6VDs4B0dsY.jpg"
+    },
+    {
+      "videoId": "Q86qzJ1K1Ss",
+      "url": "https://i.ytimg.com/vi/Q86qzJ1K1Ss/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAO6oJj3eWLh4xoRFxoDTzRPJqpRQ",
+      "http": 200,
+      "bytes": 10970,
+      "file": "thumbnails/llm-engineering/Q86qzJ1K1Ss.jpg"
+    },
+    {
+      "videoId": "Q86qzJ1K1Ss",
+      "url": "https://i.ytimg.com/vi/Q86qzJ1K1Ss/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAO6oJj3eWLh4xoRFxoDTzRPJqpRQ",
+      "http": 200,
+      "bytes": 10970,
+      "file": "thumbnails/llm-engineering/Q86qzJ1K1Ss.jpg"
+    },
+    {
+      "videoId": "QRcjIOnIeOo",
+      "url": "https://i.ytimg.com/vi/QRcjIOnIeOo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC87mq4haiOn9JCZG4NJ1IB92cOjA",
+      "http": 200,
+      "bytes": 19716,
+      "file": "thumbnails/llm-engineering/QRcjIOnIeOo.jpg"
+    },
+    {
+      "videoId": "rkByitBwAQo",
+      "url": "https://i.ytimg.com/vi/rkByitBwAQo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBZfnZ_-LEizkl7ig-sK1SDnf77BQ",
+      "http": 200,
+      "bytes": 11758,
+      "file": "thumbnails/llm-engineering/rkByitBwAQo.jpg"
+    },
+    {
+      "videoId": "rkByitBwAQo",
+      "url": "https://i.ytimg.com/vi/rkByitBwAQo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBZfnZ_-LEizkl7ig-sK1SDnf77BQ",
+      "http": 200,
+      "bytes": 11758,
+      "file": "thumbnails/llm-engineering/rkByitBwAQo.jpg"
+    },
+    {
+      "videoId": "S0l-qUniC54",
+      "url": "https://i.ytimg.com/vi/S0l-qUniC54/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBQ6bOHFHWuK9e_a7laIXCXiE7enA",
+      "http": 200,
+      "bytes": 15860,
+      "file": "thumbnails/llm-engineering/S0l-qUniC54.jpg"
+    },
+    {
+      "videoId": "S3bCDcJhz4s",
+      "url": "https://i.ytimg.com/vi/S3bCDcJhz4s/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBPn5L3fbkwc1jsN_JHtvsy62xu8w",
+      "http": 200,
+      "bytes": 12484,
+      "file": "thumbnails/llm-engineering/S3bCDcJhz4s.jpg"
+    },
+    {
+      "videoId": "S3bCDcJhz4s",
+      "url": "https://i.ytimg.com/vi/S3bCDcJhz4s/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBPn5L3fbkwc1jsN_JHtvsy62xu8w",
+      "http": 200,
+      "bytes": 12484,
+      "file": "thumbnails/llm-engineering/S3bCDcJhz4s.jpg"
+    },
+    {
+      "videoId": "SQ3fZ1sAqXI",
+      "url": "https://i.ytimg.com/vi/SQ3fZ1sAqXI/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBlFYKmqQI77etOQdNqdjnbtfnvfQ",
+      "http": 200,
+      "bytes": 6442,
+      "file": "thumbnails/llm-engineering/SQ3fZ1sAqXI.jpg"
+    },
+    {
+      "videoId": "SQ3fZ1sAqXI",
+      "url": "https://i.ytimg.com/vi/SQ3fZ1sAqXI/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBlFYKmqQI77etOQdNqdjnbtfnvfQ",
+      "http": 200,
+      "bytes": 6442,
+      "file": "thumbnails/llm-engineering/SQ3fZ1sAqXI.jpg"
+    },
+    {
+      "videoId": "sXPggianwos",
+      "url": "https://i.ytimg.com/vi/sXPggianwos/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC1A2ZR_unpcwGACaCkfKeAQR6cHQ",
+      "http": 200,
+      "bytes": 16836,
+      "file": "thumbnails/llm-engineering/sXPggianwos.jpg"
+    },
+    {
+      "videoId": "SzpOcwdIL0Y",
+      "url": "https://i.ytimg.com/vi/SzpOcwdIL0Y/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAIfpOzBd0YvZ8j9njBTJN2wwbd6A",
+      "http": 200,
+      "bytes": 8578,
+      "file": "thumbnails/llm-engineering/SzpOcwdIL0Y.jpg"
+    },
+    {
+      "videoId": "tjiXhpruvkE",
+      "url": "https://i.ytimg.com/vi/tjiXhpruvkE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCapkxYWtOtVumpe0DJtAAXJ_hLhQ",
+      "http": 200,
+      "bytes": 18230,
+      "file": "thumbnails/llm-engineering/tjiXhpruvkE.jpg"
+    },
+    {
+      "videoId": "TO0CqzqiArM",
+      "url": "https://i.ytimg.com/vi/TO0CqzqiArM/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhkIGUoUTAP&rs=AOn4CLC_orNwiJQKrPyT84SAjXWwHUHbXw",
+      "http": 200,
+      "bytes": 4966,
+      "file": "thumbnails/llm-engineering/TO0CqzqiArM.jpg"
+    },
+    {
+      "videoId": "TPDiqPnJDTs",
+      "url": "https://i.ytimg.com/vi/TPDiqPnJDTs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCEy29u6gQUZDQJUcGPoRFMoareEQ",
+      "http": 200,
+      "bytes": 15410,
+      "file": "thumbnails/llm-engineering/TPDiqPnJDTs.jpg"
+    },
+    {
+      "videoId": "tr-CUpw--ck",
+      "url": "https://i.ytimg.com/vi/tr-CUpw--ck/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBBF8rQ_mtwxmNH5LsCatitjavJAQ",
+      "http": 200,
+      "bytes": 10396,
+      "file": "thumbnails/llm-engineering/tr-CUpw--ck.jpg"
+    },
+    {
+      "videoId": "tuAhkRhQq6A",
+      "url": "https://i.ytimg.com/vi/tuAhkRhQq6A/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCtm6begxp3fHtCIO5WcdmrwkM7kg",
+      "http": 200,
+      "bytes": 15926,
+      "file": "thumbnails/llm-engineering/tuAhkRhQq6A.jpg"
+    },
+    {
+      "videoId": "tWAr06PTuiU",
+      "url": "https://i.ytimg.com/vi/tWAr06PTuiU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDBKhdiAi0xy8WHQnertRV0Mke3cw",
+      "http": 200,
+      "bytes": 17050,
+      "file": "thumbnails/llm-engineering/tWAr06PTuiU.jpg"
+    },
+    {
+      "videoId": "Ub3GoFaUcds",
+      "url": "https://i.ytimg.com/vi/Ub3GoFaUcds/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAb9_Dc5-dft-OlNnBtu7KcRoxoKw",
+      "http": 200,
+      "bytes": 9560,
+      "file": "thumbnails/llm-engineering/Ub3GoFaUcds.jpg"
+    },
+    {
+      "videoId": "Ub3GoFaUcds",
+      "url": "https://i.ytimg.com/vi/Ub3GoFaUcds/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAb9_Dc5-dft-OlNnBtu7KcRoxoKw",
+      "http": 200,
+      "bytes": 9560,
+      "file": "thumbnails/llm-engineering/Ub3GoFaUcds.jpg"
+    },
+    {
+      "videoId": "UgOmrFkn9-U",
+      "url": "https://i.ytimg.com/vi/UgOmrFkn9-U/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLApPNK5avMTzDO8XgNQstYaxvvn3w",
+      "http": 200,
+      "bytes": 17158,
+      "file": "thumbnails/llm-engineering/UgOmrFkn9-U.jpg"
+    },
+    {
+      "videoId": "uoSynlTDyMs",
+      "url": "https://i.ytimg.com/vi/uoSynlTDyMs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBRUgWstbedKqx05uiFOVrXxHukdQ",
+      "http": 200,
+      "bytes": 13786,
+      "file": "thumbnails/llm-engineering/uoSynlTDyMs.jpg"
+    },
+    {
+      "videoId": "uoSynlTDyMs",
+      "url": "https://i.ytimg.com/vi/uoSynlTDyMs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBRUgWstbedKqx05uiFOVrXxHukdQ",
+      "http": 200,
+      "bytes": 13786,
+      "file": "thumbnails/llm-engineering/uoSynlTDyMs.jpg"
+    },
+    {
+      "videoId": "UVX7SYGCKkA",
+      "url": "https://i.ytimg.com/vi/UVX7SYGCKkA/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDJ9GwP33mOcEucbhjytsoovnwrgA",
+      "http": 200,
+      "bytes": 5992,
+      "file": "thumbnails/llm-engineering/UVX7SYGCKkA.jpg"
+    },
+    {
+      "videoId": "VlA_jt_3Qc4",
+      "url": "https://i.ytimg.com/vi/VlA_jt_3Qc4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB67enzMCkLgAFAYSj2Be4i036hZQ",
+      "http": 200,
+      "bytes": 9630,
+      "file": "thumbnails/llm-engineering/VlA_jt_3Qc4.jpg"
+    },
+    {
+      "videoId": "VlA_jt_3Qc4",
+      "url": "https://i.ytimg.com/vi/VlA_jt_3Qc4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB67enzMCkLgAFAYSj2Be4i036hZQ",
+      "http": 200,
+      "bytes": 9630,
+      "file": "thumbnails/llm-engineering/VlA_jt_3Qc4.jpg"
+    },
+    {
+      "videoId": "vRQs7qfIDaU",
+      "url": "https://i.ytimg.com/vi/vRQs7qfIDaU/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAEy1eOr2qhrzTj6I-mRk55dDgO-g",
+      "http": 200,
+      "bytes": 6618,
+      "file": "thumbnails/llm-engineering/vRQs7qfIDaU.jpg"
+    },
+    {
+      "videoId": "vRTcE19M-KE",
+      "url": "https://i.ytimg.com/vi/vRTcE19M-KE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBNtxCK3_CvD6fC0zilF5C0v-mA-w",
+      "http": 200,
+      "bytes": 10494,
+      "file": "thumbnails/llm-engineering/vRTcE19M-KE.jpg"
+    },
+    {
+      "videoId": "vTfEyOyzV9E",
+      "url": "https://i.ytimg.com/vi/vTfEyOyzV9E/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLC7SGjz6cBXd_xdywtIaqsv93J36w",
+      "http": 200,
+      "bytes": 5940,
+      "file": "thumbnails/llm-engineering/vTfEyOyzV9E.jpg"
+    },
+    {
+      "videoId": "WePxmeXU1xg",
+      "url": "https://i.ytimg.com/vi/WePxmeXU1xg/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDLQbZmkl8uFx4qD4TI2CSv-c-Hmg",
+      "http": 200,
+      "bytes": 6184,
+      "file": "thumbnails/llm-engineering/WePxmeXU1xg.jpg"
+    },
+    {
+      "videoId": "WUUq6TVAu8U",
+      "url": "https://i.ytimg.com/vi/WUUq6TVAu8U/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD8O2h_KaLozWZjBXyb9JC4Oi_uQQ",
+      "http": 200,
+      "bytes": 12430,
+      "file": "thumbnails/llm-engineering/WUUq6TVAu8U.jpg"
+    },
+    {
+      "videoId": "WZOqXkld9mk",
+      "url": "https://i.ytimg.com/vi/WZOqXkld9mk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBrzJcuSzLDKXp3U-n7GUb_kwD2Iw",
+      "http": 200,
+      "bytes": 17654,
+      "file": "thumbnails/llm-engineering/WZOqXkld9mk.jpg"
+    },
+    {
+      "videoId": "x-R5l2HsXqM",
+      "url": "https://i.ytimg.com/vi/x-R5l2HsXqM/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCEgINiK5FWc6P9sUFyDZXcUbF3NQ",
+      "http": 200,
+      "bytes": 5724,
+      "file": "thumbnails/llm-engineering/x-R5l2HsXqM.jpg"
+    },
+    {
+      "videoId": "xIQcWDrSrwo",
+      "url": "https://i.ytimg.com/vi/xIQcWDrSrwo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD1Sx_aAHavG6F0IEsKoKqYnARvlw",
+      "http": 200,
+      "bytes": 15812,
+      "file": "thumbnails/llm-engineering/xIQcWDrSrwo.jpg"
+    },
+    {
+      "videoId": "xnDHaNUvHBg",
+      "url": "https://i.ytimg.com/vi/xnDHaNUvHBg/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDvvFgc23-stb1rsdl_L4YVtCA-NA",
+      "http": 200,
+      "bytes": 10368,
+      "file": "thumbnails/llm-engineering/xnDHaNUvHBg.jpg"
+    },
+    {
+      "videoId": "YOCwZu0pbPo",
+      "url": "https://i.ytimg.com/vi/YOCwZu0pbPo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAGXAUe_95H060v-szwtfzPn6ZBfA",
+      "http": 200,
+      "bytes": 19732,
+      "file": "thumbnails/llm-engineering/YOCwZu0pbPo.jpg"
+    },
+    {
+      "videoId": "yT84Y5zCnaA",
+      "url": "https://i.ytimg.com/vi/yT84Y5zCnaA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCDk_SF-Kdh_WhETwulOrL80BSv6w",
+      "http": 200,
+      "bytes": 9876,
+      "file": "thumbnails/llm-engineering/yT84Y5zCnaA.jpg"
+    },
+    {
+      "videoId": "yT84Y5zCnaA",
+      "url": "https://i.ytimg.com/vi/yT84Y5zCnaA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCDk_SF-Kdh_WhETwulOrL80BSv6w",
+      "http": 200,
+      "bytes": 9876,
+      "file": "thumbnails/llm-engineering/yT84Y5zCnaA.jpg"
+    }
+  ]
+}

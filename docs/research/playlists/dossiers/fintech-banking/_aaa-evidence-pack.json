@@ -1,0 +1,135 @@
+{
+  "program": "SC-REA-NEOBANK-5.0",
+  "category": "fintech-banking",
+  "generated": "2026-12-03",
+  "source_files": [
+    "docs/research/playlists/fintech-banking.json",
+    "docs/research/playlists/thumbnails/fintech-banking/thumbnail-index.json"
+  ],
+  "dossiers": [
+    {
+      "id": "RND-01",
+      "file": "01-link-inventory.md",
+      "focus": "videoId, canonical URL, playlist position and membership"
+    },
+    {
+      "id": "RND-02",
+      "file": "02-title-semantics.md",
+      "focus": "title tokens, claims, named entities and framing"
+    },
+    {
+      "id": "RND-03",
+      "file": "03-provenance.md",
+      "focus": "channel string, channelUrl presence and authority signals"
+    },
+    {
+      "id": "RND-04",
+      "file": "04-duration-pacing.md",
+      "focus": "duration, durationSeconds and cohort distribution"
+    },
+    {
+      "id": "RND-05",
+      "file": "05-thumbnail-evidence.md",
+      "focus": "thumbnail URL and archived image artefact"
+    },
+    {
+      "id": "RND-06",
+      "file": "06-taxonomy.md",
+      "focus": "category fit, sub-theme and overlap"
+    },
+    {
+      "id": "RND-07",
+      "file": "07-sequence.md",
+      "focus": "lecture order, prerequisite chain and gaps"
+    },
+    {
+      "id": "RND-08",
+      "file": "08-reconstruction.md",
+      "focus": "what can and cannot be reconstructed from metadata"
+    },
+    {
+      "id": "RND-09",
+      "file": "09-artifact-hunt.md",
+      "focus": "code, repos, diagrams and graphs named in titles/thumbnails"
+    },
+    {
+      "id": "RND-10",
+      "file": "10-security.md",
+      "focus": "security-relevant claims and safe handling"
+    },
+    {
+      "id": "RND-11",
+      "file": "11-infrastructure.md",
+      "focus": "infra/tooling signals and deployment topics"
+    },
+    {
+      "id": "RND-12",
+      "file": "12-cost.md",
+      "focus": "effort, duration cost and series size"
+    },
+    {
+      "id": "RND-13",
+      "file": "13-regulatory.md",
+      "focus": "FSCA / FICA / POPIA / CARF relevance where finance or data is touched"
+    },
+    {
+      "id": "RND-14",
+      "file": "14-data-quality.md",
+      "focus": "duplicates, missing fields, count mismatches"
+    },
+    {
+      "id": "RND-15",
+      "file": "15-evidence-ledger.md",
+      "focus": "ledger schema validity and class discipline"
+    },
+    {
+      "id": "RND-16",
+      "file": "16-skill-candidates.md",
+      "focus": "reusable techniques converted into concrete skill candidates"
+    },
+    {
+      "id": "RND-17",
+      "file": "17-workflow-candidates.md",
+      "focus": "reusable sequences converted into concrete workflow candidates"
+    },
+    {
+      "id": "RND-18",
+      "file": "18-optimisation-log.md",
+      "focus": "one measured improvement per iteration"
+    },
+    {
+      "id": "RND-19",
+      "file": "19-contradictions.md",
+      "focus": "conflicts between sources, recorded never harmonised"
+    }
+  ],
+  "counts": {
+    "links": 141,
+    "unique_ids": 141,
+    "playlists": 6,
+    "thumbnails_archived": 141,
+    "thumbnails_http_200": 141,
+    "ledger_entries": 2826,
+    "contradictions": 11,
+    "specialist_dossiers": 19,
+    "dossier_readme": 1,
+    "framing_classes": 7,
+    "theme_classes": 10,
+    "duration_buckets": 6,
+    "multi_theme_rows": 34,
+    "numeric_like_channel_rows": 59,
+    "missing_channel_url_rows": 59,
+    "no_regulatory_trigger_rows": 25,
+    "sampled_motifs_seen": 4,
+    "total_runtime_seconds": 171127,
+    "min_duration": 28,
+    "max_duration": 4013
+  },
+  "regulatory_hits": {
+    "FSCA": 101,
+    "FICA": 12,
+    "POPIA": 11,
+    "CARF": 12
+  },
+  "in_video_status": "UNKNOWN for all 141 links; resolution step named in every dossier and ledger entry"
+}

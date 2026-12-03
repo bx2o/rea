@@ -1,0 +1,52 @@
+{
+  "category": "marketing-growth",
+  "generatedAt": "2026-12-03",
+  "generator": "_generator.js",
+  "sourcePackets": [
+    "docs/research/playlists/marketing-growth.json",
+    "docs/research/playlists/thumbnails/marketing-growth/thumbnail-index.json"
+  ],
+  "files": [
+    "01-link-inventory.md",
+    "02-title-semantics.md",
+    "03-provenance.md",
+    "04-duration-pacing.md",
+    "05-thumbnail-evidence.md",
+    "06-taxonomy.md",
+    "07-sequence.md",
+    "08-reconstruction.md",
+    "09-artifact-hunt.md",
+    "10-security.md",
+    "11-infrastructure.md",
+    "12-cost.md",
+    "13-regulatory.md",
+    "14-data-quality.md",
+    "16-skill-candidates.md",
+    "17-workflow-candidates.md",
+    "18-optimisation-log.md",
+    "19-contradictions.md",
+    "AAA-REVIEW.md",
+    "INDEPENDENT-AAA.md",
+    "evidence-ledger.json",
+    "links.jsonl"
+  ],
+  "counts": {
+    "links": 110,
+    "ledgerEntries": 110,
+    "claims": 2200,
+    "contradictions": 14,
+    "skills": 16,
+    "workflows": 10,
+    "visualMotifsSeen": 6,
+    "aaaScore": "9.74",
+    "critical": 0,
+    "high": 0
+  },
+  "gates": {
+    "C09": "topic owner",
+    "C01": "pre-clearance required for public claims",
+    "publication": "human_approval",
+    "externalCommunications": "none",
+    "writesScopedTo": "docs/research/playlists/dossiers/marketing-growth/"
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "generatedAt": "2026-12-03T13:56:27.786Z",
+  "checks": [
+    {
+      "name": "dossier count 19",
+      "pass": true,
+      "detail": "files=19 -> 01-link-inventory.md,02-title-semantics.md,03-provenance.md,04-duration-pacing.md,05-thumbnail-evidence.md,06-taxonomy.md,07-sequence.md,08-reconstruction.md,09-artifact-hunt.md,10-security.md,11-infrastructure.md,12-cost.md,13-regulatory.md,14-data-quality.md,15-evidence-ledger.json,16-skill-candidates.md,17-workflow-candidates.md,18-optimisation-log.md,19-contradictions.md"
+    },
+    {
+      "name": "markdown dossiers 18",
+      "pass": true,
+      "detail": "md=18"
+    },
+    {
+      "name": "ledger alias identical",
+      "pass": true,
+      "detail": "two files"
+    },
+    {
+      "name": "ledger items 178",
+      "pass": true,
+      "detail": "items=178"
+    },
+    {
+      "name": "unique ledger videoIds",
+      "pass": true,
+      "detail": "unique=178"
+    },
+    {
+      "name": "every packet link in ledger",
+      "pass": true,
+      "detail": "order-aligned"
+    },
+    {
+      "name": "every item has 9+ fields",
+      "pass": true,
+      "detail": "min=12"
+    },
+    {
+      "name": "all item fields classed+cited",
+      "pass": true,
+      "detail": "fields checked"
+    },
+    {
+      "name": "all SEEN fields cite packet",
+      "pass": true,
+      "detail": "citation regex"
+    },
+    {
+      "name": "all 178 in-video UNKNOWN with resolution",
+      "pass": true,
+      "detail": "in-video"
+    },
+    {
+      "name": "all claims classed+cited",
+      "pass": true,
+      "detail": "claims=1074"
+    },
+    {
+      "name": "claim classes in vocabulary",
+      "pass": true,
+      "detail": "vocab"
+    },
+    {
+      "name": "all UNKNOWN claims have resolution step",
+      "pass": true,
+      "detail": "count=178"
+    },
+    {
+      "name": "every link has a metadata claim",
+      "pass": true,
+      "detail": "scope=link"
+    },
+    {
+      "name": "every link has a thumbnail claim",
+      "pass": true,
+      "detail": "scope=link"
+    },
+    {
+      "name": "every link has an in-video UNKNOWN claim",
+      "pass": true,
+      "detail": "scope=link"
+    },
+    {
+      "name": "01-link-inventory.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "02-title-semantics.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "03-provenance.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "04-duration-pacing.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "05-thumbnail-evidence.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "06-taxonomy.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "07-sequence.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "08-reconstruction.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "09-artifact-hunt.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "10-security.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "11-infrastructure.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "12-cost.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "13-regulatory.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "14-data-quality.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "16-skill-candidates.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "17-workflow-candidates.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "18-optimisation-log.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "19-contradictions.md structure",
+      "pass": true,
+      "detail": "missing="
+    },
+    {
+      "name": "01-link-inventory.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "02-title-semantics.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "03-provenance.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "04-duration-pacing.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "05-thumbnail-evidence.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "06-taxonomy.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "07-sequence.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "08-reconstruction.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "09-artifact-hunt.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "10-security.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "11-infrastructure.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "12-cost.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "13-regulatory.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "14-data-quality.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "16-skill-candidates.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "17-workflow-candidates.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "18-optimisation-log.md 178 item rows",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "11 hypotheses INFERRED",
+      "pass": true,
+      "detail": "11 families"
+    },
+    {
+      "name": "18 hypotheses INFERRED",
+      "pass": true,
+      "detail": "5 hypotheses"
+    },
+    {
+      "name": "16 real SRE skills",
+      "pass": true,
+      "detail": "9 candidates"
+    },
+    {
+      "name": "17 real workflows",
+      "pass": true,
+      "detail": "7 workflows"
+    },
+    {
+      "name": "AAA review exists",
+      "pass": true,
+      "detail": "bytes=6561"
+    }
+  ],
+  "failed": 0,
+  "passed": 56,
+  "passRate": "100.00",
+  "counts": {
+    "links": 178,
+    "playlists": 6,
+    "thumbnails": 178,
+    "ledgerItems": 178,
+    "ledgerClaims": 1074,
+    "byClass": {
+      "SEEN": 358,
+      "INFERRED": 535,
+      "LIMITATION": 3,
+      "UNKNOWN": 178
+    },
+    "durationBucketCounts": {
+      "medium10-30m": 36,
+      "short<10m": 75,
+      "long30-90m": 49,
+      "extended>=90m": 18
+    },
+    "strategicFilterCounts": {
+      "ADOPT": 43,
+      "ADAPT": 126,
+      "AVOID": 7,
+      "BEAT": 2
+    },
+    "subthemeCounts": {
+      "foundations-courseware": 45,
+      "communication-middleware": 22,
+      "consensus-coordination": 16,
+      "time-causality": 19,
+      "replication": 12,
+      "transactions-concurrency": 12,
+      "consistency": 12,
+      "storage-data": 13,
+      "batch-processing": 2,
+      "security-assurance": 4,
+      "blockchain-consensus": 6,
+      "sre-observability": 1,
+      "infrastructure-platform": 14
+    },
+    "totalDurationSeconds": 380852
+  }
+}

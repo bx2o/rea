@@ -1,0 +1,48 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+const ROOT='/workspace/app';
+const OUT=path.join(ROOT,'docs/research/playlists/dossiers/dev-infrastructure');
+const packet=JSON.parse(fs.readFileSync(path.join(ROOT,'docs/research/playlists/dev-infrastructure.json'),'utf8'));
+const led=JSON.parse(fs.readFileSync(path.join(OUT,'evidence-ledger.json'),'utf8'));
+const files=fs.readdirSync(OUT).filter(f=>/^(0[1-9]|1[0-9])-.*\.(md|json)$/.test(f)).sort();
+const mds=files.filter(f=>f.endsWith('.md'));
+const checks=[];
+const ck=(name,pass,detail)=>checks.push({name,pass:!!pass,detail});
+ck('dossier count 19',files.length===19,'files='+files.length+' -> '+files.join(','));
+ck('markdown dossiers 18',mds.length===18,'md='+mds.length);
+ck('ledger alias identical',fs.readFileSync(path.join(OUT,'15-evidence-ledger.json'),'utf8')===fs.readFileSync(path.join(OUT,'evidence-ledger.json'),'utf8'),'two files');
+ck('ledger items 178',led.items.length===178,'items='+led.items.length);
+ck('unique ledger videoIds',new Set(led.items.map(i=>i.videoId)).size===178,'unique='+new Set(led.items.map(i=>i.videoId)).size);
+ck('every packet link in ledger',packet.links.every((l,i)=>led.items[i]&&led.items[i].videoId===l.videoId),'order-aligned');
+ck('every item has 9+ fields',led.items.every(i=>Object.keys(i.fields).length>=9),'min='+Math.min(...led.items.map(i=>Object.keys(i.fields).length)));
+ck('all item fields classed+cited',led.items.every(i=>Object.values(i.fields).every(f=>f.class&&f.citation)),'fields checked');
+ck('all SEEN fields cite packet',led.items.every(i=>Object.values(i.fields).filter(f=>f.class==='SEEN').every(f=>/dev-infrastructure\.json#|thumbnail-index\.json#|\.jpg$/.test(f.citation))),'citation regex');
+ck('all 178 in-video UNKNOWN with resolution',led.items.every(i=>i.fields.inVideoContent.class==='UNKNOWN'&&/yt-dlp/.test(i.fields.inVideoContent.resolutionStep)),'in-video');
+ck('all claims classed+cited',led.claims.every(c=>c.class&&c.citation),'claims='+led.claims.length);
+ck('claim classes in vocabulary',led.claims.every(c=>['SEEN','INFERRED','LIMITATION','UNKNOWN'].includes(c.class)),'vocab');
+ck('all UNKNOWN claims have resolution step',led.claims.filter(c=>c.class==='UNKNOWN').every(c=>c.resolutionStep),'count='+led.claims.filter(c=>c.class==='UNKNOWN').length);
+ck('every link has a metadata claim',new Set(led.claims.filter(c=>c.dossier==='15-evidence-ledger.json'&&c.scope==='link').map(c=>c.videoId)).size===178,'scope=link');
+ck('every link has a thumbnail claim',new Set(led.claims.filter(c=>c.dossier==='05-thumbnail-evidence.md'&&c.scope==='link').map(c=>c.videoId)).size===178,'scope=link');
+ck('every link has an in-video UNKNOWN claim',new Set(led.claims.filter(c=>c.dossier==='08-reconstruction.md'&&c.scope==='link').map(c=>c.videoId)).size===178,'scope=link');
+const required=['Six-field record','## Step log','## Four evidentiary buckets','## Evidence (Seen)','## Recovered Graph (Synthesised)','## Limitations','## Unknowns','## Strategic filter','## Closing report'];
+for(const f of mds){const t=fs.readFileSync(path.join(OUT,f),'utf8');ck(f+' structure',required.every(r=>t.includes(r)),'missing='+required.filter(r=>!t.includes(r)).join('|'));}
+for(const f of ['01-link-inventory.md','02-title-semantics.md','03-provenance.md','04-duration-pacing.md','05-thumbnail-evidence.md','06-taxonomy.md','07-sequence.md','08-reconstruction.md','09-artifact-hunt.md','10-security.md','11-infrastructure.md','12-cost.md','13-regulatory.md','14-data-quality.md','16-skill-candidates.md','17-workflow-candidates.md','18-optimisation-log.md']){
+ const t=fs.readFileSync(path.join(OUT,f),'utf8');
+ const missing=packet.links.filter(l=>!t.includes('| '+l.videoId+' |')).map(l=>l.videoId);
+ ck(f+' 178 item rows',missing.length===0,'missing='+missing.length+(missing.length?' e.g. '+missing.slice(0,3).join(','):''));
+}
+const i11=fs.readFileSync(path.join(OUT,'11-infrastructure.md'),'utf8');
+ck('11 hypotheses INFERRED',/Every improvement hypothesis below is labelled \`INFERRED\`/.test(i11)&&/IH-11/.test(i11),'11 families');
+const i18=fs.readFileSync(path.join(OUT,'18-optimisation-log.md'),'utf8');
+ck('18 hypotheses INFERRED',/never claimed as observed from videos/.test(i18)&&/OPT-H5/.test(i18),'5 hypotheses');
+const i16=fs.readFileSync(path.join(OUT,'16-skill-candidates.md'),'utf8');
+const i17=fs.readFileSync(path.join(OUT,'17-workflow-candidates.md'),'utf8');
+ck('16 real SRE skills',/slo-error-budget-runbook/.test(i16)&&/consensus-failure-drill/.test(i16),'9 candidates');
+ck('17 real workflows',/SLO definition/.test(i17)&&/incident causality reconstruction/.test(i17),'7 workflows');
+const aa=fs.existsSync(path.join(OUT,'AAA-REVIEW.md'))?fs.readFileSync(path.join(OUT,'AAA-REVIEW.md'),'utf8'):'';
+ck('AAA review exists',aa.length>0,'bytes='+aa.length);
+const failed=checks.filter(c=>!c.pass);
+const out={generatedAt:new Date().toISOString(),checks,failed:failed.length,passed:checks.length-failed.length,passRate:((checks.length-failed.length)/checks.length*100).toFixed(2),counts:led.counts};
+fs.writeFileSync(path.join(OUT,'_validation.json'),JSON.stringify(out,null,2)+'\n');
+console.log('checks='+checks.length+' passed='+out.passed+' failed='+failed.length+' passRate='+out.passRate+'%');
+for(const f of failed)console.log('FAIL '+f.name+' :: '+f.detail);

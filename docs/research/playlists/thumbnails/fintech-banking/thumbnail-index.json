@@ -1,0 +1,995 @@
+{
+  "category": "fintech-banking",
+  "archivedAt": "2026-12-03T13:35:53.530Z",
+  "total": 141,
+  "downloaded": 141,
+  "entries": [
+    {
+      "videoId": "_a6X_RYKccE",
+      "url": "https://i.ytimg.com/vi/_a6X_RYKccE/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgZIFEofzAP&rs=AOn4CLB1iCV7fDM-cUG1N8mKbrZuLXm3pg",
+      "http": 200,
+      "bytes": 9814,
+      "file": "thumbnails/fintech-banking/_a6X_RYKccE.jpg"
+    },
+    {
+      "videoId": "_AIC15rJ2WQ",
+      "url": "https://i.ytimg.com/vi/_AIC15rJ2WQ/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAFEVLuNHMNazQqWxzfwdT1fEIj7A",
+      "http": 200,
+      "bytes": 8786,
+      "file": "thumbnails/fintech-banking/_AIC15rJ2WQ.jpg"
+    },
+    {
+      "videoId": "_B_p5pz_64c",
+      "url": "https://i.ytimg.com/vi/_B_p5pz_64c/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC3vyNPkMg0stBivELe3xTI-JG4fA",
+      "http": 200,
+      "bytes": 10402,
+      "file": "thumbnails/fintech-banking/_B_p5pz_64c.jpg"
+    },
+    {
+      "videoId": "_h0l6xldPiY",
+      "url": "https://i.ytimg.com/vi/_h0l6xldPiY/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEsofzAPuALzGA==&rs=AOn4CLCPgHG209y71iEYgfYvI0_r6M3yVg",
+      "http": 200,
+      "bytes": 20362,
+      "file": "thumbnails/fintech-banking/_h0l6xldPiY.jpg"
+    },
+    {
+      "videoId": "_lbzpyHRV5M",
+      "url": "https://i.ytimg.com/vi/_lbzpyHRV5M/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC6w0Zjq-Wr7XQHNvVKQMGUS36o6A",
+      "http": 200,
+      "bytes": 12498,
+      "file": "thumbnails/fintech-banking/_lbzpyHRV5M.jpg"
+    },
+    {
+      "videoId": "-W6ufoIaubE",
+      "url": "https://i.ytimg.com/vi/-W6ufoIaubE/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDDvVg7qH1tCDSgmL_liw3rwVmaJw",
+      "http": 200,
+      "bytes": 10282,
+      "file": "thumbnails/fintech-banking/-W6ufoIaubE.jpg"
+    },
+    {
+      "videoId": "0w2Yd-DBkFk",
+      "url": "https://i.ytimg.com/vi/0w2Yd-DBkFk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgqIFcocjAP&rs=AOn4CLBkUJRbVQyU-UnygZdq9CJ1Ley71w",
+      "http": 200,
+      "bytes": 8240,
+      "file": "thumbnails/fintech-banking/0w2Yd-DBkFk.jpg"
+    },
+    {
+      "videoId": "1J85HXjgqMI",
+      "url": "https://i.ytimg.com/vi/1J85HXjgqMI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBhsvCDiUMr1OoeHYjP5q71gcr0BA",
+      "http": 200,
+      "bytes": 9916,
+      "file": "thumbnails/fintech-banking/1J85HXjgqMI.jpg"
+    },
+    {
+      "videoId": "1w2UF25nld0",
+      "url": "https://i.ytimg.com/vi/1w2UF25nld0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBwZHIxT7EVcaxQETIf9bmhEB0scg",
+      "http": 200,
+      "bytes": 10910,
+      "file": "thumbnails/fintech-banking/1w2UF25nld0.jpg"
+    },
+    {
+      "videoId": "2bDDpvxCEmA",
+      "url": "https://i.ytimg.com/vi/2bDDpvxCEmA/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIDUofzAPuALzGA==&rs=AOn4CLAdrPmEKU83Ec7nSAhoGoaUFIbDVg",
+      "http": 200,
+      "bytes": 14934,
+      "file": "thumbnails/fintech-banking/2bDDpvxCEmA.jpg"
+    },
+    {
+      "videoId": "2cHhayrgI7w",
+      "url": "https://i.ytimg.com/vi/2cHhayrgI7w/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgvIFkofzAP&rs=AOn4CLDiUAACpvgAeazB7B2kDrOYy4jrVA",
+      "http": 200,
+      "bytes": 8446,
+      "file": "thumbnails/fintech-banking/2cHhayrgI7w.jpg"
+    },
+    {
+      "videoId": "3eEbB0pHW3M",
+      "url": "https://i.ytimg.com/vi/3eEbB0pHW3M/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhaIGIoZTAP&rs=AOn4CLDfNpuX_DCzWmOjgFf8j-_ug3fYlw",
+      "http": 200,
+      "bytes": 5080,
+      "file": "thumbnails/fintech-banking/3eEbB0pHW3M.jpg"
+    },
+    {
+      "videoId": "3Wl_BywchBU",
+      "url": "https://i.ytimg.com/vi/3Wl_BywchBU/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgnIEgofzAP&rs=AOn4CLCfVWWiqNij5NwA1TVUT4ny1sJgOw",
+      "http": 200,
+      "bytes": 9826,
+      "file": "thumbnails/fintech-banking/3Wl_BywchBU.jpg"
+    },
+    {
+      "videoId": "4mlZPnl9HCA",
+      "url": "https://i.ytimg.com/vi/4mlZPnl9HCA/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEAofzAPuALzGA==&rs=AOn4CLAbHw5CkY2BP58QO5TSxDQtb2WACg",
+      "http": 200,
+      "bytes": 16880,
+      "file": "thumbnails/fintech-banking/4mlZPnl9HCA.jpg"
+    },
+    {
+      "videoId": "5_xI1OvG4tI",
+      "url": "https://i.ytimg.com/vi/5_xI1OvG4tI/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhFIGUoODAP&rs=AOn4CLAAR5StJ4L1-n8R9GphPIyXJY1ubQ",
+      "http": 200,
+      "bytes": 6484,
+      "file": "thumbnails/fintech-banking/5_xI1OvG4tI.jpg"
+    },
+    {
+      "videoId": "67RYnDBIKiA",
+      "url": "https://i.ytimg.com/vi/67RYnDBIKiA/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgaIDkofzAPuALzGA==&rs=AOn4CLDIgzsZUnD4yjIadTou0lfDWWnfiw",
+      "http": 200,
+      "bytes": 12910,
+      "file": "thumbnails/fintech-banking/67RYnDBIKiA.jpg"
+    },
+    {
+      "videoId": "734rJXGD1-g",
+      "url": "https://i.ytimg.com/vi/734rJXGD1-g/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCtHi8l7jnVVVqX97EpY_LbSg5buw",
+      "http": 200,
+      "bytes": 14042,
+      "file": "thumbnails/fintech-banking/734rJXGD1-g.jpg"
+    },
+    {
+      "videoId": "96VRaOszHF8",
+      "url": "https://i.ytimg.com/vi/96VRaOszHF8/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhDIGUoNzAP&rs=AOn4CLDhdLf84s8KtDMcS-i2JKwFBN4wTA",
+      "http": 200,
+      "bytes": 7450,
+      "file": "thumbnails/fintech-banking/96VRaOszHF8.jpg"
+    },
+    {
+      "videoId": "9W9Le1eqKAA",
+      "url": "https://i.ytimg.com/vi/9W9Le1eqKAA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDfnjDIbXX2xFNpJfMCg7UaIheWjQ",
+      "http": 200,
+      "bytes": 8968,
+      "file": "thumbnails/fintech-banking/9W9Le1eqKAA.jpg"
+    },
+    {
+      "videoId": "AeOWJZjPYN0",
+      "url": "https://i.ytimg.com/vi/AeOWJZjPYN0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhEIGUoNzAP&rs=AOn4CLASNIEP3ck0xscd63P8vOEaujQvOw",
+      "http": 200,
+      "bytes": 6226,
+      "file": "thumbnails/fintech-banking/AeOWJZjPYN0.jpg"
+    },
+    {
+      "videoId": "akmoETV9oBA",
+      "url": "https://i.ytimg.com/vi/akmoETV9oBA/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhEIGUoNzAP&rs=AOn4CLCvizQ2stEoZuOHKOTes-tqGvB32Q",
+      "http": 200,
+      "bytes": 7116,
+      "file": "thumbnails/fintech-banking/akmoETV9oBA.jpg"
+    },
+    {
+      "videoId": "BAfpRzexfQg",
+      "url": "https://i.ytimg.com/vi/BAfpRzexfQg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBgDsrFEKypMaLvTfY7CA2oK6yPtw",
+      "http": 200,
+      "bytes": 9602,
+      "file": "thumbnails/fintech-banking/BAfpRzexfQg.jpg"
+    },
+    {
+      "videoId": "BbFRoy8mUes",
+      "url": "https://i.ytimg.com/vi/BbFRoy8mUes/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEEofzAPuALzGA==&rs=AOn4CLA_TRrT1F4l-fHntMvDMdWnMjLisw",
+      "http": 200,
+      "bytes": 23262,
+      "file": "thumbnails/fintech-banking/BbFRoy8mUes.jpg"
+    },
+    {
+      "videoId": "BePX8ry--7A",
+      "url": "https://i.ytimg.com/vi/BePX8ry--7A/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgBvgeAAtAFigIMCAAQARgTID8ofzAPuALzGA==&rs=AOn4CLANDlRrcLWtTEueEtCizPGyTbaodg",
+      "http": 200,
+      "bytes": 16820,
+      "file": "thumbnails/fintech-banking/BePX8ry--7A.jpg"
+    },
+    {
+      "videoId": "bQVMNtcWU2U",
+      "url": "https://i.ytimg.com/vi/bQVMNtcWU2U/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEcofzAPuALzGA==&rs=AOn4CLDZucnyya_p0799NGvJ0DyJtUR05g",
+      "http": 200,
+      "bytes": 20362,
+      "file": "thumbnails/fintech-banking/bQVMNtcWU2U.jpg"
+    },
+    {
+      "videoId": "c2nPXBPtRqY",
+      "url": "https://i.ytimg.com/vi/c2nPXBPtRqY/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_IBcoKDAP&rs=AOn4CLCRGE1TCS0AyJJF9LY4dSjSIFCVxg",
+      "http": 200,
+      "bytes": 11600,
+      "file": "thumbnails/fintech-banking/c2nPXBPtRqY.jpg"
+    },
+    {
+      "videoId": "c4mh2_RsXXw",
+      "url": "https://i.ytimg.com/vi/c4mh2_RsXXw/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAPAouFIe0HbAV-zG1v7YkSW75Agg",
+      "http": 200,
+      "bytes": 12770,
+      "file": "thumbnails/fintech-banking/c4mh2_RsXXw.jpg"
+    },
+    {
+      "videoId": "CDq5UzDsCqc",
+      "url": "https://i.ytimg.com/vi/CDq5UzDsCqc/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhZIGUoZTAP&rs=AOn4CLCVKdjwumh8333OtAG2DW-XyCWbNQ",
+      "http": 200,
+      "bytes": 14264,
+      "file": "thumbnails/fintech-banking/CDq5UzDsCqc.jpg"
+    },
+    {
+      "videoId": "cLf0-Kckfkw",
+      "url": "https://i.ytimg.com/vi/cLf0-Kckfkw/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAv5Bz3dHM5ETmyy9MBxA5vVF7uMQ",
+      "http": 200,
+      "bytes": 9704,
+      "file": "thumbnails/fintech-banking/cLf0-Kckfkw.jpg"
+    },
+    {
+      "videoId": "D1qsJs1GAdk",
+      "url": "https://i.ytimg.com/vi/D1qsJs1GAdk/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARghICQofzAPuALzGA==&rs=AOn4CLAkDrV1vzrklttlYErpON5fp5IWbA",
+      "http": 200,
+      "bytes": 24714,
+      "file": "thumbnails/fintech-banking/D1qsJs1GAdk.jpg"
+    },
+    {
+      "videoId": "dJN_UwWVgcg",
+      "url": "https://i.ytimg.com/vi/dJN_UwWVgcg/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIFIofzAPuALzGA==&rs=AOn4CLBx_qfJ1HJ4hwccGOz3BoUi5zcz5g",
+      "http": 200,
+      "bytes": 16388,
+      "file": "thumbnails/fintech-banking/dJN_UwWVgcg.jpg"
+    },
+    {
+      "videoId": "DPeAfrAMMWw",
+      "url": "https://i.ytimg.com/vi/DPeAfrAMMWw/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDW9aXGGdBahAiQ0owXvL8qFUkvww",
+      "http": 200,
+      "bytes": 8664,
+      "file": "thumbnails/fintech-banking/DPeAfrAMMWw.jpg"
+    },
+    {
+      "videoId": "dROwPOkzG2I",
+      "url": "https://i.ytimg.com/vi/dROwPOkzG2I/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDRhsf1Unfw7WQWRpAqFvoOqgWFyw",
+      "http": 200,
+      "bytes": 8576,
+      "file": "thumbnails/fintech-banking/dROwPOkzG2I.jpg"
+    },
+    {
+      "videoId": "Dx_zbGsQpGk",
+      "url": "https://i.ytimg.com/vi/Dx_zbGsQpGk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAVCKctdMNUANBX07ovVRCdZpNvLw",
+      "http": 200,
+      "bytes": 10638,
+      "file": "thumbnails/fintech-banking/Dx_zbGsQpGk.jpg"
+    },
+    {
+      "videoId": "DyWLzyQ7CFQ",
+      "url": "https://i.ytimg.com/vi/DyWLzyQ7CFQ/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBkbVCx8YVH0C7eswsqeUxrIoxTSA",
+      "http": 200,
+      "bytes": 14618,
+      "file": "thumbnails/fintech-banking/DyWLzyQ7CFQ.jpg"
+    },
+    {
+      "videoId": "E0wwuIam9yI",
+      "url": "https://i.ytimg.com/vi/E0wwuIam9yI/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTID4ofzAPuALzGA==&rs=AOn4CLBx976Xzk_wVO0KuIXDrRV1GOa1zA",
+      "http": 200,
+      "bytes": 15284,
+      "file": "thumbnails/fintech-banking/E0wwuIam9yI.jpg"
+    },
+    {
+      "videoId": "E1DKI35b0J4",
+      "url": "https://i.ytimg.com/vi/E1DKI35b0J4/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgyIGAoZTAPuALzGA==&rs=AOn4CLCu9ktd4FxUeEzDo8ZlGfLpzRVJeg",
+      "http": 200,
+      "bytes": 15010,
+      "file": "thumbnails/fintech-banking/E1DKI35b0J4.jpg"
+    },
+    {
+      "videoId": "e4CCVa8y4zU",
+      "url": "https://i.ytimg.com/vi/e4CCVa8y4zU/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEUofzAPuALzGA==&rs=AOn4CLDTYzUnLD5uwNsWbM_lTtxReJMbsg",
+      "http": 200,
+      "bytes": 15770,
+      "file": "thumbnails/fintech-banking/e4CCVa8y4zU.jpg"
+    },
+    {
+      "videoId": "eEOjQLNzB2M",
+      "url": "https://i.ytimg.com/vi/eEOjQLNzB2M/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAkreYdHXN4qbOyOhOOYEf4E1k2Hg",
+      "http": 200,
+      "bytes": 11490,
+      "file": "thumbnails/fintech-banking/eEOjQLNzB2M.jpg"
+    },
+    {
+      "videoId": "EphqevLViZ0",
+      "url": "https://i.ytimg.com/vi/EphqevLViZ0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCYmU1T1o4e_KdINoIIsELciU6i9A",
+      "http": 200,
+      "bytes": 7808,
+      "file": "thumbnails/fintech-banking/EphqevLViZ0.jpg"
+    },
+    {
+      "videoId": "EsNAC6ExDBk",
+      "url": "https://i.ytimg.com/vi/EsNAC6ExDBk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBwTBcAGOhmpVb17qi7dWiP6gTB2Q",
+      "http": 200,
+      "bytes": 7978,
+      "file": "thumbnails/fintech-banking/EsNAC6ExDBk.jpg"
+    },
+    {
+      "videoId": "etR4MQblj6g",
+      "url": "https://i.ytimg.com/vi/etR4MQblj6g/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB3bYlasA2SnavBQPL3G7z2jNBkxA",
+      "http": 200,
+      "bytes": 8226,
+      "file": "thumbnails/fintech-banking/etR4MQblj6g.jpg"
+    },
+    {
+      "videoId": "fAz8NUGFqMI",
+      "url": "https://i.ytimg.com/vi/fAz8NUGFqMI/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg8IGIoZTAP&rs=AOn4CLBL1FWF7rLZD-nt1e7jpM6o57p3-w",
+      "http": 200,
+      "bytes": 7240,
+      "file": "thumbnails/fintech-banking/fAz8NUGFqMI.jpg"
+    },
+    {
+      "videoId": "FEUiKE85RrA",
+      "url": "https://i.ytimg.com/vi/FEUiKE85RrA/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgRIGIocjAPuALzGA==&rs=AOn4CLCF7wK8opBFcVBCGgmTZsXNTXlEqg",
+      "http": 200,
+      "bytes": 21774,
+      "file": "thumbnails/fintech-banking/FEUiKE85RrA.jpg"
+    },
+    {
+      "videoId": "FfVdZvJxLcI",
+      "url": "https://i.ytimg.com/vi/FfVdZvJxLcI/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLD55fri_y-NYVNrKEm4r3J1nyFFYA",
+      "http": 200,
+      "bytes": 13678,
+      "file": "thumbnails/fintech-banking/FfVdZvJxLcI.jpg"
+    },
+    {
+      "videoId": "flOnse5gE1Q",
+      "url": "https://i.ytimg.com/vi/flOnse5gE1Q/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgaIFUofzAPuALzGA==&rs=AOn4CLDwXxkiFeglfZCbUWrQkTX6nWDRsw",
+      "http": 200,
+      "bytes": 23888,
+      "file": "thumbnails/fintech-banking/flOnse5gE1Q.jpg"
+    },
+    {
+      "videoId": "fqDNDgWI390",
+      "url": "https://i.ytimg.com/vi/fqDNDgWI390/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhEIGUoNzAP&rs=AOn4CLBVYS2gubuP6q9uooMroZilTayL1g",
+      "http": 200,
+      "bytes": 6320,
+      "file": "thumbnails/fintech-banking/fqDNDgWI390.jpg"
+    },
+    {
+      "videoId": "fTd54i5TEoQ",
+      "url": "https://i.ytimg.com/vi/fTd54i5TEoQ/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDaxBXjEYKuo0mHITdCfIXuBdZPSQ",
+      "http": 200,
+      "bytes": 10002,
+      "file": "thumbnails/fintech-banking/fTd54i5TEoQ.jpg"
+    },
+    {
+      "videoId": "g5hEdxlwyzk",
+      "url": "https://i.ytimg.com/vi/g5hEdxlwyzk/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEYofzAPuALzGA==&rs=AOn4CLBURl6PSJsw3PVmx8Ly0oXj2Spd3Q",
+      "http": 200,
+      "bytes": 20308,
+      "file": "thumbnails/fintech-banking/g5hEdxlwyzk.jpg"
+    },
+    {
+      "videoId": "G8YSINrm2FM",
+      "url": "https://i.ytimg.com/vi/G8YSINrm2FM/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_IEQoEzAPuALzGA==&rs=AOn4CLC3_qui5sbuAwy88I7xgtENoppxsg",
+      "http": 200,
+      "bytes": 15946,
+      "file": "thumbnails/fintech-banking/G8YSINrm2FM.jpg"
+    },
+    {
+      "videoId": "gfJKv5s0ZO8",
+      "url": "https://i.ytimg.com/vi/gfJKv5s0ZO8/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDx6gK9C4rpHIO-jeaGXIFb3hggSQ",
+      "http": 200,
+      "bytes": 12528,
+      "file": "thumbnails/fintech-banking/gfJKv5s0ZO8.jpg"
+    },
+    {
+      "videoId": "gjd6nn0uN0Q",
+      "url": "https://i.ytimg.com/vi/gjd6nn0uN0Q/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEMofzAPuALzGA==&rs=AOn4CLDZ01fd-lZqqI9yW-J3mLiD9fnB4g",
+      "http": 200,
+      "bytes": 17736,
+      "file": "thumbnails/fintech-banking/gjd6nn0uN0Q.jpg"
+    },
+    {
+      "videoId": "gKAoUWeLYz0",
+      "url": "https://i.ytimg.com/vi/gKAoUWeLYz0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhEIGUoNjAP&rs=AOn4CLD7dKa799qbMpGs-aIJascpWsrJbQ",
+      "http": 200,
+      "bytes": 5980,
+      "file": "thumbnails/fintech-banking/gKAoUWeLYz0.jpg"
+    },
+    {
+      "videoId": "gTsCWeBBVyw",
+      "url": "https://i.ytimg.com/vi/gTsCWeBBVyw/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgbIFEofzAPuALzGA==&rs=AOn4CLC1eiS0LLb13HLLPglKqgx82HATrg",
+      "http": 200,
+      "bytes": 25394,
+      "file": "thumbnails/fintech-banking/gTsCWeBBVyw.jpg"
+    },
+    {
+      "videoId": "HgriR8eQNj8",
+      "url": "https://i.ytimg.com/vi/HgriR8eQNj8/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhZIGUoUzAP&rs=AOn4CLBgOGuTNj8fJVfdGMYpaG1LzwSlZw",
+      "http": 200,
+      "bytes": 14322,
+      "file": "thumbnails/fintech-banking/HgriR8eQNj8.jpg"
+    },
+    {
+      "videoId": "hjTLzfC_kjg",
+      "url": "https://i.ytimg.com/vi/hjTLzfC_kjg/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgzIFYocjAP&rs=AOn4CLD2gbASCn76io0mgJWuYqMKTE6zPA",
+      "http": 200,
+      "bytes": 6598,
+      "file": "thumbnails/fintech-banking/hjTLzfC_kjg.jpg"
+    },
+    {
+      "videoId": "hPCBs7ar8pM",
+      "url": "https://i.ytimg.com/vi/hPCBs7ar8pM/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIGMoITAPuALzGA==&rs=AOn4CLBpEv4-D8y7S0Z_9_5eWCDBTemyDg",
+      "http": 200,
+      "bytes": 16764,
+      "file": "thumbnails/fintech-banking/hPCBs7ar8pM.jpg"
+    },
+    {
+      "videoId": "i-So5GlqTEE",
+      "url": "https://i.ytimg.com/vi/i-So5GlqTEE/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIE4ofzAPuALzGA==&rs=AOn4CLBsPiDPJr8Ie64oGjZLYmtOSKYgOA",
+      "http": 200,
+      "bytes": 16638,
+      "file": "thumbnails/fintech-banking/i-So5GlqTEE.jpg"
+    },
+    {
+      "videoId": "i5M-W8iEBRM",
+      "url": "https://i.ytimg.com/vi/i5M-W8iEBRM/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgfIEsofzAPuALzGA==&rs=AOn4CLAFjOs9rT0R82XaYRp6DfbIa6qySg",
+      "http": 200,
+      "bytes": 27592,
+      "file": "thumbnails/fintech-banking/i5M-W8iEBRM.jpg"
+    },
+    {
+      "videoId": "i8yNNOqeE9M",
+      "url": "https://i.ytimg.com/vi/i8yNNOqeE9M/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgYIEwofzAPuALzGA==&rs=AOn4CLB2QHHKevMeWFeVMc9CbwN07Lr-gg",
+      "http": 200,
+      "bytes": 25602,
+      "file": "thumbnails/fintech-banking/i8yNNOqeE9M.jpg"
+    },
+    {
+      "videoId": "iE58wF79vVQ",
+      "url": "https://i.ytimg.com/vi/iE58wF79vVQ/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_IBMoFjAPuALzGA==&rs=AOn4CLC9vTwZjK16Po3cGRcK5xuory8zJQ",
+      "http": 200,
+      "bytes": 16866,
+      "file": "thumbnails/fintech-banking/iE58wF79vVQ.jpg"
+    },
+    {
+      "videoId": "igAy12dAgoo",
+      "url": "https://i.ytimg.com/vi/igAy12dAgoo/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIFIofzAPuALzGA==&rs=AOn4CLCyaokSfjk38IwAoih2DklIIgFhSw",
+      "http": 200,
+      "bytes": 16226,
+      "file": "thumbnails/fintech-banking/igAy12dAgoo.jpg"
+    },
+    {
+      "videoId": "iPtxI-54VC4",
+      "url": "https://i.ytimg.com/vi/iPtxI-54VC4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCIHzkTZb1KK7zv2n90YPfEuFZRtA",
+      "http": 200,
+      "bytes": 14164,
+      "file": "thumbnails/fintech-banking/iPtxI-54VC4.jpg"
+    },
+    {
+      "videoId": "iUFdiI_CWPQ",
+      "url": "https://i.ytimg.com/vi/iUFdiI_CWPQ/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEwofzAPuALzGA==&rs=AOn4CLCQe6OqF6zndDhT1SBXyDvyI8VBDw",
+      "http": 200,
+      "bytes": 18014,
+      "file": "thumbnails/fintech-banking/iUFdiI_CWPQ.jpg"
+    },
+    {
+      "videoId": "iws71BOd0-E",
+      "url": "https://i.ytimg.com/vi/iws71BOd0-E/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg3IFgocjAP&rs=AOn4CLCPap0oGueZ_7xfaWZYizm9rfX1Ng",
+      "http": 200,
+      "bytes": 5762,
+      "file": "thumbnails/fintech-banking/iws71BOd0-E.jpg"
+    },
+    {
+      "videoId": "jObFuaT1F1c",
+      "url": "https://i.ytimg.com/vi/jObFuaT1F1c/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBehWyuyn7t0BxNgKWenEdkKLHw6Q",
+      "http": 200,
+      "bytes": 8612,
+      "file": "thumbnails/fintech-banking/jObFuaT1F1c.jpg"
+    },
+    {
+      "videoId": "jxRvHrMoMo0",
+      "url": "https://i.ytimg.com/vi/jxRvHrMoMo0/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIFcofzAPuALzGA==&rs=AOn4CLAI9dnNJVTm9XsXknAMjBpeelrJUw",
+      "http": 200,
+      "bytes": 21550,
+      "file": "thumbnails/fintech-banking/jxRvHrMoMo0.jpg"
+    },
+    {
+      "videoId": "kaCsFASoGA0",
+      "url": "https://i.ytimg.com/vi/kaCsFASoGA0/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgVIEkofzAPuALzGA==&rs=AOn4CLAw2NusnYwrj_Ib37phfxdhdmVgww",
+      "http": 200,
+      "bytes": 26056,
+      "file": "thumbnails/fintech-banking/kaCsFASoGA0.jpg"
+    },
+    {
+      "videoId": "KAF2tnJt0e4",
+      "url": "https://i.ytimg.com/vi/KAF2tnJt0e4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAacU6gLorux9bGJ1zXxpWDPn4Gng",
+      "http": 200,
+      "bytes": 8494,
+      "file": "thumbnails/fintech-banking/KAF2tnJt0e4.jpg"
+    },
+    {
+      "videoId": "Kg0InMDIg8E",
+      "url": "https://i.ytimg.com/vi/Kg0InMDIg8E/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhEIGUoNzAP&rs=AOn4CLCSH-8QO095tQbiqhqcy9V19M0yjw",
+      "http": 200,
+      "bytes": 6800,
+      "file": "thumbnails/fintech-banking/Kg0InMDIg8E.jpg"
+    },
+    {
+      "videoId": "KGQgcVwc40c",
+      "url": "https://i.ytimg.com/vi/KGQgcVwc40c/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgyIFcofzAP&rs=AOn4CLCAshJpcUsF2zmxBzsMkrlvE_4J3g",
+      "http": 200,
+      "bytes": 8584,
+      "file": "thumbnails/fintech-banking/KGQgcVwc40c.jpg"
+    },
+    {
+      "videoId": "kVwblK2J-FI",
+      "url": "https://i.ytimg.com/vi/kVwblK2J-FI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDi-EOReNbPtD_FJ2wfrh6db_G9Bw",
+      "http": 200,
+      "bytes": 8446,
+      "file": "thumbnails/fintech-banking/kVwblK2J-FI.jpg"
+    },
+    {
+      "videoId": "L__ngaWwUos",
+      "url": "https://i.ytimg.com/vi/L__ngaWwUos/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIF0ofzAPuALzGA==&rs=AOn4CLAQ8vPuwd7KFgU16LEu8foSDhyRQA",
+      "http": 200,
+      "bytes": 21620,
+      "file": "thumbnails/fintech-banking/L__ngaWwUos.jpg"
+    },
+    {
+      "videoId": "lch3519LkqY",
+      "url": "https://i.ytimg.com/vi/lch3519LkqY/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIFMofzAPuALzGA==&rs=AOn4CLB20UayEZhcD9GQXH29-xsiGzgqYA",
+      "http": 200,
+      "bytes": 16072,
+      "file": "thumbnails/fintech-banking/lch3519LkqY.jpg"
+    },
+    {
+      "videoId": "LdU1CKXHMuQ",
+      "url": "https://i.ytimg.com/vi/LdU1CKXHMuQ/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLANkJ0w9ql01VSDwUUKBE3RzliJew",
+      "http": 200,
+      "bytes": 10710,
+      "file": "thumbnails/fintech-banking/LdU1CKXHMuQ.jpg"
+    },
+    {
+      "videoId": "LIT0EE7U_xU",
+      "url": "https://i.ytimg.com/vi/LIT0EE7U_xU/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgfIFYofzAPuALzGA==&rs=AOn4CLAd3XM7IFdnRoVwHaM2A_aT9AUEtA",
+      "http": 200,
+      "bytes": 23812,
+      "file": "thumbnails/fintech-banking/LIT0EE7U_xU.jpg"
+    },
+    {
+      "videoId": "lNIg-dAau5g",
+      "url": "https://i.ytimg.com/vi/lNIg-dAau5g/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAJ_pDFv_hDDMloaDUBwFFFTr10lQ",
+      "http": 200,
+      "bytes": 12046,
+      "file": "thumbnails/fintech-banking/lNIg-dAau5g.jpg"
+    },
+    {
+      "videoId": "lOPRyv7FadQ",
+      "url": "https://i.ytimg.com/vi/lOPRyv7FadQ/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgaIEwofzAPuALzGA==&rs=AOn4CLAZndbSGOYZQLih6rAiIpPY7GbWyQ",
+      "http": 200,
+      "bytes": 28004,
+      "file": "thumbnails/fintech-banking/lOPRyv7FadQ.jpg"
+    },
+    {
+      "videoId": "m4Cfvh2CSQ0",
+      "url": "https://i.ytimg.com/vi/m4Cfvh2CSQ0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDlhH59oBVrQ1fySZJ1X7M7k2Q7hg",
+      "http": 200,
+      "bytes": 11728,
+      "file": "thumbnails/fintech-banking/m4Cfvh2CSQ0.jpg"
+    },
+    {
+      "videoId": "M6fTIUtQ0lE",
+      "url": "https://i.ytimg.com/vi/M6fTIUtQ0lE/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEwofzAPuALzGA==&rs=AOn4CLAiMsl1rtx1NJhAyqYZPgwtScuyzg",
+      "http": 200,
+      "bytes": 20398,
+      "file": "thumbnails/fintech-banking/M6fTIUtQ0lE.jpg"
+    },
+    {
+      "videoId": "mgE6lNtjxj8",
+      "url": "https://i.ytimg.com/vi/mgE6lNtjxj8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDtGs0Tu7OX3mf4lEFfEeBgf2-XFw",
+      "http": 200,
+      "bytes": 9500,
+      "file": "thumbnails/fintech-banking/mgE6lNtjxj8.jpg"
+    },
+    {
+      "videoId": "mGFjoYyYFaY",
+      "url": "https://i.ytimg.com/vi/mGFjoYyYFaY/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAdLiZkVcLY99ILMe_j9H29OCW83Q",
+      "http": 200,
+      "bytes": 11838,
+      "file": "thumbnails/fintech-banking/mGFjoYyYFaY.jpg"
+    },
+    {
+      "videoId": "mHnrbyOcK6I",
+      "url": "https://i.ytimg.com/vi/mHnrbyOcK6I/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEQofzAPuALzGA==&rs=AOn4CLAJ_5jmf-QnamsVkZrCdAQ8KJtyIA",
+      "http": 200,
+      "bytes": 17290,
+      "file": "thumbnails/fintech-banking/mHnrbyOcK6I.jpg"
+    },
+    {
+      "videoId": "MjlQ2Dnmfg4",
+      "url": "https://i.ytimg.com/vi/MjlQ2Dnmfg4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBuFEqP9IToPCIcVymaJtspAT0KfA",
+      "http": 200,
+      "bytes": 8960,
+      "file": "thumbnails/fintech-banking/MjlQ2Dnmfg4.jpg"
+    },
+    {
+      "videoId": "mUYqXHMhJ1w",
+      "url": "https://i.ytimg.com/vi/mUYqXHMhJ1w/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgkICQofzAPuALzGA==&rs=AOn4CLAqGW86BNaD9EL8ySyHP26h1Ywhfg",
+      "http": 200,
+      "bytes": 26126,
+      "file": "thumbnails/fintech-banking/mUYqXHMhJ1w.jpg"
+    },
+    {
+      "videoId": "mVat7hWgrO4",
+      "url": "https://i.ytimg.com/vi/mVat7hWgrO4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLADMbbPMKR7WQ4S8tfQaqS8pD0mZg",
+      "http": 200,
+      "bytes": 9098,
+      "file": "thumbnails/fintech-banking/mVat7hWgrO4.jpg"
+    },
+    {
+      "videoId": "mVZewdfNT3c",
+      "url": "https://i.ytimg.com/vi/mVZewdfNT3c/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEsofzAP&rs=AOn4CLDoj2KuCAv_VFwTuHLQfVZs2YVWtw",
+      "http": 200,
+      "bytes": 6522,
+      "file": "thumbnails/fintech-banking/mVZewdfNT3c.jpg"
+    },
+    {
+      "videoId": "MXkALS-sWys",
+      "url": "https://i.ytimg.com/vi/MXkALS-sWys/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBmFVCeGja9nMXjcd1S5GMEP8ccCA",
+      "http": 200,
+      "bytes": 15160,
+      "file": "thumbnails/fintech-banking/MXkALS-sWys.jpg"
+    },
+    {
+      "videoId": "nCUUpjckHfQ",
+      "url": "https://i.ytimg.com/vi/nCUUpjckHfQ/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLB2FMstNr4RIzdmeTHD5Az8UWgyGw",
+      "http": 200,
+      "bytes": 10710,
+      "file": "thumbnails/fintech-banking/nCUUpjckHfQ.jpg"
+    },
+    {
+      "videoId": "Ne5YnNe0wRM",
+      "url": "https://i.ytimg.com/vi/Ne5YnNe0wRM/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLAbL34MpqAl6yH7-QMEY9rqel7qwg",
+      "http": 200,
+      "bytes": 12040,
+      "file": "thumbnails/fintech-banking/Ne5YnNe0wRM.jpg"
+    },
+    {
+      "videoId": "nL6hG9OUmO0",
+      "url": "https://i.ytimg.com/vi/nL6hG9OUmO0/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgaIFIofzAPuALzGA==&rs=AOn4CLASEVhXXsuJLu9m192dm33JPw7zQg",
+      "http": 200,
+      "bytes": 25218,
+      "file": "thumbnails/fintech-banking/nL6hG9OUmO0.jpg"
+    },
+    {
+      "videoId": "nzz9BCAtqws",
+      "url": "https://i.ytimg.com/vi/nzz9BCAtqws/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARggIF4ocjAP&rs=AOn4CLDrvAKE58BSJ1bcHdX8MgNgJ3SoDg",
+      "http": 200,
+      "bytes": 7146,
+      "file": "thumbnails/fintech-banking/nzz9BCAtqws.jpg"
+    },
+    {
+      "videoId": "ocIoSRN_nMk",
+      "url": "https://i.ytimg.com/vi/ocIoSRN_nMk/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEAofzAPuALzGA==&rs=AOn4CLA7EtyKv0ZYs0FQdIP58oJz8V3sPQ",
+      "http": 200,
+      "bytes": 19264,
+      "file": "thumbnails/fintech-banking/ocIoSRN_nMk.jpg"
+    },
+    {
+      "videoId": "oJ8ekAOLu1I",
+      "url": "https://i.ytimg.com/vi/oJ8ekAOLu1I/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEwofzAPuALzGA==&rs=AOn4CLAUFFRcTia08lL0Oo3FssUbRRXr2g",
+      "http": 200,
+      "bytes": 16848,
+      "file": "thumbnails/fintech-banking/oJ8ekAOLu1I.jpg"
+    },
+    {
+      "videoId": "OyE-IWkeEjc",
+      "url": "https://i.ytimg.com/vi/OyE-IWkeEjc/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhTIFsoZTAP&rs=AOn4CLAaAXCz8nYP7_qETinLodhL0nHtwA",
+      "http": 200,
+      "bytes": 7544,
+      "file": "thumbnails/fintech-banking/OyE-IWkeEjc.jpg"
+    },
+    {
+      "videoId": "PzLLXtzFuDk",
+      "url": "https://i.ytimg.com/vi/PzLLXtzFuDk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBZW-Z_mF-jp5etUeT0Y0mOdW6lpw",
+      "http": 200,
+      "bytes": 12308,
+      "file": "thumbnails/fintech-banking/PzLLXtzFuDk.jpg"
+    },
+    {
+      "videoId": "qNZ2EoStIAM",
+      "url": "https://i.ytimg.com/vi/qNZ2EoStIAM/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEIofzAPuALzGA==&rs=AOn4CLAMkJv7bx8RfwOQdv5F12rQLt017A",
+      "http": 200,
+      "bytes": 13540,
+      "file": "thumbnails/fintech-banking/qNZ2EoStIAM.jpg"
+    },
+    {
+      "videoId": "QTeBYePYgck",
+      "url": "https://i.ytimg.com/vi/QTeBYePYgck/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLD1i80mY5J_c4uViCNh_vTNxME_ww",
+      "http": 200,
+      "bytes": 12660,
+      "file": "thumbnails/fintech-banking/QTeBYePYgck.jpg"
+    },
+    {
+      "videoId": "QvOrJ91eL1Q",
+      "url": "https://i.ytimg.com/vi/QvOrJ91eL1Q/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAZfUOKYxscbskczztYMX4qjPG0cQ",
+      "http": 200,
+      "bytes": 9500,
+      "file": "thumbnails/fintech-banking/QvOrJ91eL1Q.jpg"
+    },
+    {
+      "videoId": "r0PaBslRJeM",
+      "url": "https://i.ytimg.com/vi/r0PaBslRJeM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCIgbsQosWgNorhXCP1OHrCpU6xFA",
+      "http": 200,
+      "bytes": 10086,
+      "file": "thumbnails/fintech-banking/r0PaBslRJeM.jpg"
+    },
+    {
+      "videoId": "r58Pd_Q4TXk",
+      "url": "https://i.ytimg.com/vi/r58Pd_Q4TXk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDd3KZkrIFjxPzrDCRbQ8tfY33byg",
+      "http": 200,
+      "bytes": 10234,
+      "file": "thumbnails/fintech-banking/r58Pd_Q4TXk.jpg"
+    },
+    {
+      "videoId": "RTITPH1a_jQ",
+      "url": "https://i.ytimg.com/vi/RTITPH1a_jQ/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLAnJ2W5aVFDyhmtWyMj_Ny2LzpEYA",
+      "http": 200,
+      "bytes": 10710,
+      "file": "thumbnails/fintech-banking/RTITPH1a_jQ.jpg"
+    },
+    {
+      "videoId": "Rx0Vc0EKbfU",
+      "url": "https://i.ytimg.com/vi/Rx0Vc0EKbfU/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEsofzAPuALzGA==&rs=AOn4CLB5M0saMZHtGNG_9hq-UP_Xbw-Wjg",
+      "http": 200,
+      "bytes": 20936,
+      "file": "thumbnails/fintech-banking/Rx0Vc0EKbfU.jpg"
+    },
+    {
+      "videoId": "sbTX21WHtDM",
+      "url": "https://i.ytimg.com/vi/sbTX21WHtDM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBbhFU2JkQpJ9RUDzkWH-lmNVu96g",
+      "http": 200,
+      "bytes": 10120,
+      "file": "thumbnails/fintech-banking/sbTX21WHtDM.jpg"
+    },
+    {
+      "videoId": "SVQBLgeD-5g",
+      "url": "https://i.ytimg.com/vi/SVQBLgeD-5g/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgcIEsofzAPuALzGA==&rs=AOn4CLBv7yT93KpOP0wG4sdESBckCXsQyg",
+      "http": 200,
+      "bytes": 28358,
+      "file": "thumbnails/fintech-banking/SVQBLgeD-5g.jpg"
+    },
+    {
+      "videoId": "t-dNQeot2q4",
+      "url": "https://i.ytimg.com/vi/t-dNQeot2q4/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCovsD9FS6v9nwp8bQoLRDc3yTL7Q",
+      "http": 200,
+      "bytes": 12542,
+      "file": "thumbnails/fintech-banking/t-dNQeot2q4.jpg"
+    },
+    {
+      "videoId": "T8VC9O0NYnk",
+      "url": "https://i.ytimg.com/vi/T8VC9O0NYnk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDPqusk2B4AYgtgS5hQ6jCQ1lsUvA",
+      "http": 200,
+      "bytes": 8602,
+      "file": "thumbnails/fintech-banking/T8VC9O0NYnk.jpg"
+    },
+    {
+      "videoId": "tDcCkD0vCIw",
+      "url": "https://i.ytimg.com/vi/tDcCkD0vCIw/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDLktN5JmNs7vivrHBH8KGztCyCQw",
+      "http": 200,
+      "bytes": 6864,
+      "file": "thumbnails/fintech-banking/tDcCkD0vCIw.jpg"
+    },
+    {
+      "videoId": "tDwDrwjFFlw",
+      "url": "https://i.ytimg.com/vi/tDwDrwjFFlw/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBJx_K6PSDwSz3uK1KiTPl2LbntBg",
+      "http": 200,
+      "bytes": 9422,
+      "file": "thumbnails/fintech-banking/tDwDrwjFFlw.jpg"
+    },
+    {
+      "videoId": "TmfejLH09zs",
+      "url": "https://i.ytimg.com/vi/TmfejLH09zs/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhEIGUoNzAP&rs=AOn4CLB6H-dT5RphxjQIHvnHHU8cpgYW5Q",
+      "http": 200,
+      "bytes": 5818,
+      "file": "thumbnails/fintech-banking/TmfejLH09zs.jpg"
+    },
+    {
+      "videoId": "u08VfWxz-9o",
+      "url": "https://i.ytimg.com/vi/u08VfWxz-9o/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIFIofzAPuALzGA==&rs=AOn4CLAsaI6NbEfFzJKd0dWjyhsuNLNWuA",
+      "http": 200,
+      "bytes": 24122,
+      "file": "thumbnails/fintech-banking/u08VfWxz-9o.jpg"
+    },
+    {
+      "videoId": "U3FHua_KUcQ",
+      "url": "https://i.ytimg.com/vi/U3FHua_KUcQ/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLD-wWQkK8XNIweEUM9PLB9ueSwBvg",
+      "http": 200,
+      "bytes": 11406,
+      "file": "thumbnails/fintech-banking/U3FHua_KUcQ.jpg"
+    },
+    {
+      "videoId": "utzm18CXzCM",
+      "url": "https://i.ytimg.com/vi/utzm18CXzCM/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCrz9_wvHCM54ZqCVE7yfpLWpPYLA",
+      "http": 200,
+      "bytes": 11670,
+      "file": "thumbnails/fintech-banking/utzm18CXzCM.jpg"
+    },
+    {
+      "videoId": "vBlRYvIvhu8",
+      "url": "https://i.ytimg.com/vi/vBlRYvIvhu8/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgcIB8ofzAPuALzGA==&rs=AOn4CLC-So8w_Iz9NGijWpgCdET7loEsxg",
+      "http": 200,
+      "bytes": 26284,
+      "file": "thumbnails/fintech-banking/vBlRYvIvhu8.jpg"
+    },
+    {
+      "videoId": "vpnlBHJe87Q",
+      "url": "https://i.ytimg.com/vi/vpnlBHJe87Q/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBPYszgzAVrCJHyE2-PaOsSPsLXVA",
+      "http": 200,
+      "bytes": 8074,
+      "file": "thumbnails/fintech-banking/vpnlBHJe87Q.jpg"
+    },
+    {
+      "videoId": "vQIKpEv3CdM",
+      "url": "https://i.ytimg.com/vi/vQIKpEv3CdM/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLChw28IzFe4aCLn12SAHfUi23JQcA",
+      "http": 200,
+      "bytes": 10710,
+      "file": "thumbnails/fintech-banking/vQIKpEv3CdM.jpg"
+    },
+    {
+      "videoId": "vvXMo-SZRhI",
+      "url": "https://i.ytimg.com/vi/vvXMo-SZRhI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDqNTbRWhzlObp6Bu1md9zCuqZXCA",
+      "http": 200,
+      "bytes": 9788,
+      "file": "thumbnails/fintech-banking/vvXMo-SZRhI.jpg"
+    },
+    {
+      "videoId": "VyBwgjk8Jf0",
+      "url": "https://i.ytimg.com/vi/VyBwgjk8Jf0/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgiIFEofzAPuALzGA==&rs=AOn4CLBqWqjT5A_FE5jB81Au_Hm__RNLpg",
+      "http": 200,
+      "bytes": 26670,
+      "file": "thumbnails/fintech-banking/VyBwgjk8Jf0.jpg"
+    },
+    {
+      "videoId": "WKGRacGgmEA",
+      "url": "https://i.ytimg.com/vi/WKGRacGgmEA/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGAoUTAP&rs=AOn4CLCdjF8y9u7kaxmgsXxERG6GAeb7qA",
+      "http": 200,
+      "bytes": 7098,
+      "file": "thumbnails/fintech-banking/WKGRacGgmEA.jpg"
+    },
+    {
+      "videoId": "WnC4iZSSV7I",
+      "url": "https://i.ytimg.com/vi/WnC4iZSSV7I/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEcofzAPuALzGA==&rs=AOn4CLAu8naCJWblOUOb5bpRfnbWwS1YWA",
+      "http": 200,
+      "bytes": 19452,
+      "file": "thumbnails/fintech-banking/WnC4iZSSV7I.jpg"
+    },
+    {
+      "videoId": "wOLonOJpdO0",
+      "url": "https://i.ytimg.com/vi/wOLonOJpdO0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLB8MvsrRR_XTOU0nIIavTlNH5_Weg",
+      "http": 200,
+      "bytes": 13450,
+      "file": "thumbnails/fintech-banking/wOLonOJpdO0.jpg"
+    },
+    {
+      "videoId": "WZqv3YU1UxA",
+      "url": "https://i.ytimg.com/vi/WZqv3YU1UxA/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBHlfdNMEmepGXk_lXqBSi54d6h9w",
+      "http": 200,
+      "bytes": 8098,
+      "file": "thumbnails/fintech-banking/WZqv3YU1UxA.jpg"
+    },
+    {
+      "videoId": "xBfkTCxJIk4",
+      "url": "https://i.ytimg.com/vi/xBfkTCxJIk4/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLA1nrx0wLja6_R-prly_S4--8lgvQ",
+      "http": 200,
+      "bytes": 9642,
+      "file": "thumbnails/fintech-banking/xBfkTCxJIk4.jpg"
+    },
+    {
+      "videoId": "xK5uQxM4VfE",
+      "url": "https://i.ytimg.com/vi/xK5uQxM4VfE/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg5IEMofzAPuALzGA==&rs=AOn4CLBaxgwJLg0LSFdSywNe8iAvJCRMzw",
+      "http": 200,
+      "bytes": 26250,
+      "file": "thumbnails/fintech-banking/xK5uQxM4VfE.jpg"
+    },
+    {
+      "videoId": "xLQMf0Z_ErQ",
+      "url": "https://i.ytimg.com/vi/xLQMf0Z_ErQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAUwsHRd8Fagvp8wFPMIRh5-G87eA",
+      "http": 200,
+      "bytes": 10190,
+      "file": "thumbnails/fintech-banking/xLQMf0Z_ErQ.jpg"
+    },
+    {
+      "videoId": "XMUPiHSkAtc",
+      "url": "https://i.ytimg.com/vi/XMUPiHSkAtc/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg6IGUoWDAP&rs=AOn4CLC8lpQm4isf3uupTT7NjuH8dtcy4w",
+      "http": 200,
+      "bytes": 5506,
+      "file": "thumbnails/fintech-banking/XMUPiHSkAtc.jpg"
+    },
+    {
+      "videoId": "XSyH7jNIkK8",
+      "url": "https://i.ytimg.com/vi/XSyH7jNIkK8/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhEIGUoNzAP&rs=AOn4CLBXVOoRgTVJJxFT3xbL9ip5tvJqCA",
+      "http": 200,
+      "bytes": 6222,
+      "file": "thumbnails/fintech-banking/XSyH7jNIkK8.jpg"
+    },
+    {
+      "videoId": "XxkXJnHm2_s",
+      "url": "https://i.ytimg.com/vi/XxkXJnHm2_s/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLCCI05LkgcapkYR6uoA1iAqCELLPw",
+      "http": 200,
+      "bytes": 10710,
+      "file": "thumbnails/fintech-banking/XxkXJnHm2_s.jpg"
+    },
+    {
+      "videoId": "XYaDwpRCewk",
+      "url": "https://i.ytimg.com/vi/XYaDwpRCewk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDpqOqKvGewF3bguZA5ABHzsyNAwg",
+      "http": 200,
+      "bytes": 11270,
+      "file": "thumbnails/fintech-banking/XYaDwpRCewk.jpg"
+    },
+    {
+      "videoId": "y4E0Pt1cM-A",
+      "url": "https://i.ytimg.com/vi/y4E0Pt1cM-A/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIEkoMDAPuALzGA==&rs=AOn4CLCbyp__sxkTGbhNliLJthmgtCYtjQ",
+      "http": 200,
+      "bytes": 21626,
+      "file": "thumbnails/fintech-banking/y4E0Pt1cM-A.jpg"
+    },
+    {
+      "videoId": "y5LZF68lBQg",
+      "url": "https://i.ytimg.com/vi/y5LZF68lBQg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAblwDw_T2IC0jqR1svRtytWJInWw",
+      "http": 200,
+      "bytes": 8686,
+      "file": "thumbnails/fintech-banking/y5LZF68lBQg.jpg"
+    },
+    {
+      "videoId": "Y7l5HkDTlrQ",
+      "url": "https://i.ytimg.com/vi/Y7l5HkDTlrQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAOGt9OdMy9pUGbcPW_hhPBJ04nuQ",
+      "http": 200,
+      "bytes": 11480,
+      "file": "thumbnails/fintech-banking/Y7l5HkDTlrQ.jpg"
+    },
+    {
+      "videoId": "YItZg-9zhpY",
+      "url": "https://i.ytimg.com/vi/YItZg-9zhpY/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhZIGAoZTAPuALzGA==&rs=AOn4CLBB4RKWd5yaP7BvCrGGnXblhjOLEQ",
+      "http": 200,
+      "bytes": 22770,
+      "file": "thumbnails/fintech-banking/YItZg-9zhpY.jpg"
+    },
+    {
+      "videoId": "yoVQxoHO4Cw",
+      "url": "https://i.ytimg.com/vi/yoVQxoHO4Cw/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLDVYyXPmHE9cHg9tuGa8q5XZzWK3A",
+      "http": 200,
+      "bytes": 10710,
+      "file": "thumbnails/fintech-banking/yoVQxoHO4Cw.jpg"
+    },
+    {
+      "videoId": "yqbGO44_XlM",
+      "url": "https://i.ytimg.com/vi/yqbGO44_XlM/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhbIF8oZTAP&rs=AOn4CLBnYuWYHYlJFwsom5I1oVWMtBucEw",
+      "http": 200,
+      "bytes": 12108,
+      "file": "thumbnails/fintech-banking/yqbGO44_XlM.jpg"
+    },
+    {
+      "videoId": "yQmskOsK0hI",
+      "url": "https://i.ytimg.com/vi/yQmskOsK0hI/hqdefault.jpg?sqp=-oaymwE6CNACELwBSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEMofzAPuALzGA==&rs=AOn4CLB16YffsVRegWAQQrPwDXYZgnrOYQ",
+      "http": 200,
+      "bytes": 15998,
+      "file": "thumbnails/fintech-banking/yQmskOsK0hI.jpg"
+    },
+    {
+      "videoId": "zAoyaKATyqQ",
+      "url": "https://i.ytimg.com/vi/zAoyaKATyqQ/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARhYIGUoSjAP&rs=AOn4CLCBziHnVse2f_ifhgjMrEZ_e9aleA",
+      "http": 200,
+      "bytes": 7686,
+      "file": "thumbnails/fintech-banking/zAoyaKATyqQ.jpg"
+    },
+    {
+      "videoId": "ZCIs0urYcy0",
+      "url": "https://i.ytimg.com/vi/ZCIs0urYcy0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDjiGv7bMJV6txi3ObHLzd10v78iA",
+      "http": 200,
+      "bytes": 7464,
+      "file": "thumbnails/fintech-banking/ZCIs0urYcy0.jpg"
+    },
+    {
+      "videoId": "zeQjHYHNocg",
+      "url": "https://i.ytimg.com/vi/zeQjHYHNocg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBkENUo14ORhDuTCqI_ZFGxObXqaA",
+      "http": 200,
+      "bytes": 10672,
+      "file": "thumbnails/fintech-banking/zeQjHYHNocg.jpg"
+    },
+    {
+      "videoId": "zOZ-p_cbalU",
+      "url": "https://i.ytimg.com/vi/zOZ-p_cbalU/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTIEMofzAP&rs=AOn4CLC7TS4Isw6-93cf7BYijS7OcYbo8A",
+      "http": 200,
+      "bytes": 10146,
+      "file": "thumbnails/fintech-banking/zOZ-p_cbalU.jpg"
+    },
+    {
+      "videoId": "ZY6Y6AcDZrY",
+      "url": "https://i.ytimg.com/vi/ZY6Y6AcDZrY/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB8vRBS3Y6nmp_gGahYGMmzXR2rbQ",
+      "http": 200,
+      "bytes": 8942,
+      "file": "thumbnails/fintech-banking/ZY6Y6AcDZrY.jpg"
+    }
+  ]
+}

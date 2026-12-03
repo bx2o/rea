@@ -451,5 +451,22 @@ skill:
 
 ---
 
-_Last Updated: February 22, 2026_  
+## RnD / Playlist Research Skills (added 2026-12-03)
+
+| Skill ID | Activation keywords | Purpose |
+|---|---|---|
+| `rnd-single-focus-loop` | one variable, RnD iteration, specialist loop | SpaceX-style single-focus research loop |
+| `video-metadata-forensics` | youtube, playlist, video metadata, thumbnail | Grade harvested video fields without inventing content |
+| `unconsolidated-dossier-builder` | unconsolidated, dossier, six-field record, four buckets | Atomic research document construction |
+| `playlist-pagination-guard` | playlist, continuation, extracted count, delta | Prove extraction reached advertised count |
+| `playlist-crosslist-deduper` | duplicate links, unique video id, crosslist | Distinguish link rows from unique IDs without deleting rows |
+| `title-topic-router` | title classification, topic taxonomy, keyword rule | Deterministic INFERRED theme assignment from titles |
+| `evidence-class-discipline-checker` | evidence ledger, SEEN, UNKNOWN, fail closed | Machine-check evidence-class validity |
+| `caption-frame-enrichment-gate` | captions, transcript, frames, login required | Enforce metadata vs in-video boundary |
+| `capability-boundary-recorder` | missing tool, command -v, limitation | Record capability absence with evidence and resolution step |
+| `series-ordinal-sequencer` | lecture order, prerequisite, ordinal, gaps | Reconstruct course sequence from titles only |
+
+Workflow: `.stremiium/workflows/playlist-research-workflow.md` — trigger: playlist/category research requiring item-level UnConsolidated dossiers.
+
+_Last Updated: February 22, 2026; RnD section added 2026-12-03_  
 _Phase 2 Status: Skills Activation Index Complete - Ready for Algorithm_

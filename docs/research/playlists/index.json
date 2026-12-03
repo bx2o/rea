@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-03T13:35:31.866Z",
+  "maxVideosPerPlaylist": 2800,
+  "categories": [
+    {
+      "category": "llm-engineering",
+      "name": "LLM Engineering & Foundation Models",
+      "playlists": 6,
+      "totalLinks": 127,
+      "file": "../docs/research/playlists/llm-engineering.json"
+    },
+    {
+      "category": "venture-capital",
+      "name": "Venture Capital & Startup Funding",
+      "playlists": 6,
+      "totalLinks": 114,
+      "file": "../docs/research/playlists/venture-capital.json"
+    },
+    {
+      "category": "marketing-growth",
+      "name": "Marketing, Growth & Demand",
+      "playlists": 6,
+      "totalLinks": 110,
+      "file": "../docs/research/playlists/marketing-growth.json"
+    },
+    {
+      "category": "stanford-lectures",
+      "name": "Stanford Lectures & Academic Foundations",
+      "playlists": 6,
+      "totalLinks": 223,
+      "file": "../docs/research/playlists/stanford-lectures.json"
+    },
+    {
+      "category": "ai-security-redteam",
+      "name": "AI Security & Red Teaming",
+      "playlists": 6,
+      "totalLinks": 156,
+      "file": "../docs/research/playlists/ai-security-redteam.json"
+    },
+    {
+      "category": "dev-infrastructure",
+      "name": "Software Engineering & Infrastructure",
+      "playlists": 6,
+      "totalLinks": 178,
+      "file": "../docs/research/playlists/dev-infrastructure.json"
+    },
+    {
+      "category": "fintech-banking",
+      "name": "Fintech, Banking & Payments",
+      "playlists": 6,
+      "totalLinks": 141,
+      "file": "../docs/research/playlists/fintech-banking.json"
+    },
+    {
+      "category": "web3-blockchain",
+      "name": "Web3, Blockchain & Smart Contracts",
+      "playlists": 6,
+      "totalLinks": 629,
+      "file": "../docs/research/playlists/web3-blockchain.json"
+    },
+    {
+      "category": "data-ml-ops",
+      "name": "Data Engineering & MLOps",
+      "playlists": 6,
+      "totalLinks": 102,
+      "file": "../docs/research/playlists/data-ml-ops.json"
+    },
+    {
+      "category": "product-design-ux",
+      "name": "Product, Design & UX Research",
+      "playlists": 6,
+      "totalLinks": 100,
+      "file": "../docs/research/playlists/product-design-ux.json"
+    }
+  ]
+}
