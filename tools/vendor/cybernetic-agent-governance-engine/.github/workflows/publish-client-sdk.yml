@@ -1,0 +1,264 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Publish CAGE Client SDK & Conformance Verifier
+
+on:
+  push:
+    tags:
+      - 'client-v*'
+      - 'conformance-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Verify release tag matches package version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GIT_REF: ${{ github.ref }}
+        run: |
+          python3 - <<'EOF'
+          import os
+          import pathlib
+          import sys
+          import tomllib
+
+          event_name = os.environ.get("EVENT_NAME", "")
+          git_ref = os.environ.get("GIT_REF", "")
+
+          def read_version(pyproject_rel: str) -> str:
+              data = tomllib.loads(pathlib.Path(pyproject_rel).read_text(encoding="utf-8"))
+              return str(data["project"]["version"]).strip()
+
+          if git_ref.startswith("refs/tags/client-v"):
+              tag_version = git_ref.removeprefix("refs/tags/client-v")
+              pkg_version = read_version("packages/cage-client/pyproject.toml")
+              if not tag_version or tag_version != pkg_version:
+                  print(
+                      f"::error::Tag {git_ref!r} version {tag_version!r} does not match "
+                      f"packages/cage-client/pyproject.toml version {pkg_version!r}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              print(f"Verified cage-client tag {git_ref} == {pkg_version}")
+          elif git_ref.startswith("refs/tags/conformance-v"):
+              tag_version = git_ref.removeprefix("refs/tags/conformance-v")
+              pkg_version = read_version("packages/cage-conformance/pyproject.toml")
+              if not tag_version or tag_version != pkg_version:
+                  print(
+                      f"::error::Tag {git_ref!r} version {tag_version!r} does not match "
+                      f"packages/cage-conformance/pyproject.toml version {pkg_version!r}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              print(f"Verified cage-conformance tag {git_ref} == {pkg_version}")
+          elif event_name == "workflow_dispatch":
+              client_ver = read_version("packages/cage-client/pyproject.toml")
+              conf_ver = read_version("packages/cage-conformance/pyproject.toml")
+              if not client_ver or not conf_ver:
+                  print("::error::Empty package version in pyproject.toml", file=sys.stderr)
+                  sys.exit(1)
+              print(
+                  f"workflow_dispatch build: cage-client={client_ver}, "
+                  f"cage-conformance={conf_ver}"
+              )
+          else:
+              print(
+                  f"::error::Unsupported trigger event={event_name!r} ref={git_ref!r}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          EOF
+
+      - name: Verify cage-client SDK sync
+        env:
+          GIT_REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$GIT_REF" == refs/tags/client-v* ]]; then
+            python3 scripts/check_client_sdk_sync.py --verbose --cutting-release-tag "$REF_NAME"
+          else
+            python3 scripts/check_client_sdk_sync.py --verbose
+          fi
+
+      - name: Verify cage-conformance proof sync
+        env:
+          GIT_REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$GIT_REF" == refs/tags/conformance-v* ]]; then
+            python3 scripts/check_conformance_sync.py --cutting-release-tag "$REF_NAME"
+          else
+            python3 scripts/check_conformance_sync.py
+          fi
+
+      - name: Build CAGE Client SDK Wheel & Sdist (Two-Phase Smoke)
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/client-v')
+        run: bash scripts/smoke_test_client_wheel.sh
+
+      - name: Build CAGE Conformance Verifier Wheel & Sdist (Two-Phase Smoke)
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/conformance-v')
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: bash scripts/smoke_test_conformance_wheel.sh
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          startsWith(github.ref, 'refs/tags/client-v') ||
+          startsWith(github.ref, 'refs/tags/conformance-v')
+        env:
+          GH_ACTOR: ${{ github.actor }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s\n' "$GH_TOKEN" | docker login ghcr.io -u "$GH_ACTOR" --password-stdin
+
+      - name: Publish CAGE Client SDK to GitHub Packages (GHCR)
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/client-v')
+        run: |
+          VERSION=$(python3 -c 'import tomllib; print(tomllib.load(open("packages/cage-client/pyproject.toml", "rb"))["project"]["version"])')
+          IMAGE="ghcr.io/google/cybernetic-agent-governance-engine/cage-client"
+          cat > packages/cage-client/Dockerfile.pkg <<'EOF'
+          FROM scratch
+          LABEL org.opencontainers.image.title="cage-client"
+          LABEL org.opencontainers.image.description="Lightweight LangGraph / LangChain PEP Client for CAGE Governance Gateway"
+          LABEL org.opencontainers.image.source="https://github.com/google/cybernetic-agent-governance-engine"
+          LABEL org.opencontainers.image.licenses="Apache-2.0"
+          COPY dist/ /dist/
+          EOF
+          docker build -f packages/cage-client/Dockerfile.pkg -t "${IMAGE}:${VERSION}" -t "${IMAGE}:latest" packages/cage-client
+          docker push "${IMAGE}:${VERSION}"
+          docker push "${IMAGE}:latest"
+          rm -f packages/cage-client/Dockerfile.pkg
+
+      - name: Publish CAGE Conformance Verifier to GitHub Packages (GHCR)
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/conformance-v')
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          CONF_VERSION=$(python3 -c 'import tomllib; print(tomllib.load(open("packages/cage-conformance/pyproject.toml", "rb"))["project"]["version"])')
+          CONF_IMAGE="ghcr.io/google/cybernetic-agent-governance-engine/cage-conformance"
+          docker build \
+            -f packages/cage-conformance/Dockerfile \
+            --build-arg "CONF_VERSION=${CONF_VERSION}" \
+            --build-arg "COMMIT_SHA=${COMMIT_SHA}" \
+            -t "${CONF_IMAGE}:${CONF_VERSION}" \
+            -t "${CONF_IMAGE}:latest" \
+            packages/cage-conformance
+          docker run --rm "${CONF_IMAGE}:${CONF_VERSION}" --version | grep -Fx "${CONF_VERSION}"
+          docker run --rm \
+            -v "$PWD/packages/cage-conformance/src/cage_conformance/vectors:/vectors:ro" \
+            "${CONF_IMAGE}:${CONF_VERSION}" verify \
+            --trace /vectors/trace_v1.json \
+            --provider-id cage-conformance-ghcr-smoke \
+            --adapter-author-org "Google LLC" \
+            --counterparty-org "Google LLC" \
+            --adapter-version "$CONF_VERSION" \
+            --adapter-commit "${COMMIT_SHA::12}" \
+            --runner-org "Google LLC" \
+            --runner-identity "publish-client-sdk@github-actions"
+          TRIVY_VERSION="0.69.3"
+          TRIVY_SHA256="1816b632dfe529869c740c0913e36bd1629cb7688bd5634f4a858c1d57c88b75"
+          curl --proto '=https' --tlsv1.2 -sSfL --retry 5 --retry-connrefused \
+            -o "${RUNNER_TEMP}/trivy.tar.gz" \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  ${RUNNER_TEMP}/trivy.tar.gz" | sha256sum -c -
+          sudo tar -xzf "${RUNNER_TEMP}/trivy.tar.gz" -C /usr/local/bin trivy
+          rm -f "${RUNNER_TEMP}/trivy.tar.gz"
+          trivy image \
+            --format cyclonedx \
+            --output sbom-cage-conformance.cdx.json \
+            "${CONF_IMAGE}:${CONF_VERSION}"
+          trivy image \
+            --format table \
+            --severity CRITICAL,HIGH \
+            --ignore-unfixed \
+            --ignorefile .trivyignore \
+            --show-suppressed \
+            --exit-code 1 \
+            "${CONF_IMAGE}:${CONF_VERSION}"
+          docker push "${CONF_IMAGE}:${CONF_VERSION}"
+          docker push "${CONF_IMAGE}:latest"
+
+      - name: Upload cage-conformance SBOM artifact
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/conformance-v')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-cage-conformance-${{ github.sha }}
+          path: sbom-cage-conformance.cdx.json
+          retention-days: 90
+
+      # Intentionally disabled: PYPI_TRUSTED_PUBLISHING_ENABLED is left unset by policy
+      # (see SECURITY.md § Package Distribution Channels — GitHub Releases & GHCR only).
+      - name: Publish cage-client to PyPI (OIDC Trusted Publishing)
+        if: vars.PYPI_TRUSTED_PUBLISHING_ENABLED == 'true' && startsWith(github.ref, 'refs/tags/client-v')
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: packages/cage-client/dist/
+          skip-existing: true
+
+      - name: Publish cage-conformance to PyPI (OIDC Trusted Publishing)
+        if: vars.PYPI_TRUSTED_PUBLISHING_ENABLED == 'true' && startsWith(github.ref, 'refs/tags/conformance-v')
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: packages/cage-conformance/dist/
+          skip-existing: true
+
+      - name: Attach cage-client Wheels to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/client-v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" packages/cage-client/dist/* --clobber
+          else
+            gh release create "$RELEASE_TAG" packages/cage-client/dist/* --generate-notes
+          fi
+
+      - name: Attach cage-conformance Wheels to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/conformance-v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" packages/cage-conformance/dist/* --clobber
+          else
+            gh release create "$RELEASE_TAG" packages/cage-conformance/dist/* --generate-notes
+          fi

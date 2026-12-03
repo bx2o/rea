@@ -1,0 +1,1565 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: build
+# Cancel superseded runs on pull_request only; push runs set cancel-in-progress
+# false and key group by github.sha because shared groups still cancel queued
+# pending runs when a third run arrives, letting every main commit finish (POAM-2026-171).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.head_ref || (github.event_name == 'push' && github.sha || github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+on:
+  push:
+    branches:
+      # PR validation runs via the pull_request event. Pushing to a
+      # feature branch no longer double-triggers this workflow.
+      - main
+  pull_request:
+
+# Default least-privilege permissions for every job in this workflow.
+# zizmor's excessive-permissions audit flags jobs with no permissions:
+# block because they inherit the (potentially broad) repository default.
+# Individual jobs may still narrow further if they need write access.
+permissions:
+  contents: read
+
+jobs:
+  squash-merge-guard:
+    name: "Squash Merge Guard"
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Detect non-squash merge commits on main
+        run: |
+          parents=$(git cat-file -p HEAD | grep -c "^parent ")
+          if [ "$parents" -gt 1 ]; then
+            echo "::error::Non-squash merge commit detected on main ($(git rev-parse HEAD))."
+            echo "::error::GIT_WORKFLOW_STANDARDS §4.5 requires squash merge for all PRs."
+            echo "::error::Fix: Settings → General → Pull Requests → disable 'Allow merge commits'."
+            exit 1
+          fi
+          echo "OK: HEAD is a single-parent commit (squash or direct push)."
+
+  branch-name-validator:
+    name: "Branch Name Validator"
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Validate branch name
+        env:
+          BRANCH_NAME: ${{ github.head_ref }}
+        run: |
+          echo "Validating PR branch name: $BRANCH_NAME"
+          
+          # Pattern matches AGENTS.md enforcement rules.
+          # Hotfix has different structure (version-desc), so use alternation:
+          # Standard:   (type)/(description)
+          # Hotfix:     hotfix/(version)-(description)
+          # Dependabot: dependabot/(ecosystem)/(group-or-package)
+          PATTERN='^(feat|fix|docs|refactor|ci|test|chore|spike)/[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$|^hotfix/v?[0-9]+\.[0-9]+\.[0-9]+-[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$|^dependabot/[a-z0-9._/-]+$'
+          
+          if ! grep -qE "$PATTERN" <<<"$BRANCH_NAME"; then
+            echo "::error::Branch name '$BRANCH_NAME' does not follow the project's naming convention."
+            echo "::error::See AGENTS.md § Branch Naming & Merge Strategy for rules."
+            echo ""
+            echo "Valid patterns:"
+            echo "  feat/<description>     — new feature"
+            echo "  fix/<description>      — bug fix"
+            echo "  docs/<description>     — documentation"
+            echo "  refactor/<description> — code restructuring"
+            echo "  ci/<description>       — CI/CD changes"
+            echo "  test/<description>     — test additions"
+            echo "  chore/<description>    — maintenance"
+            echo "  hotfix/<version>-<desc> — production hotfix"
+            echo "  spike/<description>    — experiment"
+            echo ""
+            echo "Where <description>:"
+            echo "  - lowercase kebab-case only (a-z, 0-9, hyphens)"
+            echo "  - ≤ 30 characters"
+            echo "  - no uppercase, no underscores, no trailing hyphens"
+            echo ""
+            echo "Rejected patterns:"
+            echo "  ❌ feature/... (use feat/)"
+            echo "  ❌ bugfix/...  (use fix/)"
+            echo "  ❌ Feature/... (no uppercase)"
+            echo "  ❌ feat_thing  (no underscores)"
+            echo "  ❌ random-name (missing prefix)"
+            exit 1
+          fi
+          
+          echo "✅ Branch name is valid: $BRANCH_NAME"
+
+  license-check:
+    name: "Apache 2.0 License Headers"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Apache 2.0 License Headers
+        run: |
+          # A simple check to ensure Apache 2.0 or Copyright 2026 Cybernetic Governance Engine is present
+          echo "Validating Apache 2.0 licensing headers across all source files..."
+          missing_headers=0
+          for file in $(find src/ -name '*.py' -o -name '*.js' -o -name '*.ts' -o -name '*.tsx'); do
+            if ! grep -q "Apache License" "$file" && ! grep -q "Copyright 2026" "$file"; then
+              echo "Missing Apache 2.0 license header in: $file"
+              missing_headers=1
+            fi
+          done
+          
+          if [ "$missing_headers" -eq 1 ]; then
+            echo "License validation failed."
+            exit 1
+          fi
+          echo "All source files have the required Apache 2.0 licensing headers."
+
+  marker-contract-check:
+    name: "Pytest Marker Contract"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install Dependencies
+        run: uv sync --all-groups --all-extras
+      - name: Verify every collected test carries a selection marker
+        env:
+          CAGE_ENV: "test"
+          OPENAI_API_KEY: "sk-dummy"
+          REDIS_URL: "redis://localhost:6379/0"
+          LANGFUSE_HOST: "http://localhost:3000"
+          LANGFUSE_PUBLIC_KEY: "pk-dummy"
+          LANGFUSE_SECRET_KEY: "sk-dummy"
+        # No -m filter: the guard must see EVERY collected item.
+        # -p no:xdist / -n0 keeps the failure message single-copy and readable.
+        run: |
+          uv run pytest tests/ packages/cage-client/tests/ --collect-only -q --no-cov -n0 \
+            -p no:langsmith -p no:langsmith_plugin
+
+  pytest-logic:
+    # One job covers every region: tests/conftest.py pins hermetic sessions to
+    # US_FED and runs each test marked us_fed / eu_ecb / apac_mas under its own
+    # region (tests/fixtures/deployment_region.py), so no region matrix.
+    name: "Pytest Logic Tests"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history: live-repo census and G9 tests verify revision-pinned
+          # paths (`<sha>:<path>`) against git history and fail closed when shallow.
+          fetch-depth: 0
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install Dependencies
+        run: uv sync --locked --all-groups --all-extras
+      - name: Install OPA and Lula (POAM-2026-263)
+        run: |
+          OPA_VERSION="0.70.0"
+          OPA_SHA256="00d114b94fdb1606a48cccdfc73c9ccdc62c38721150131ae578d5ff3df5c084"
+          LULA_VERSION="0.16.0"
+          LULA_SHA256="5581257b6d0bf446e0a6ca3598de1697565f343f40e73055d0320a11d3a8c25e"
+          curl --proto '=https' --tlsv1.2 -sSfL --retry 5 --retry-connrefused \
+            -o "${RUNNER_TEMP}/opa" \
+            "https://openpolicyagent.org/downloads/v${OPA_VERSION}/opa_linux_amd64_static"
+          echo "${OPA_SHA256}  ${RUNNER_TEMP}/opa" | sha256sum -c -
+          chmod 0755 "${RUNNER_TEMP}/opa"
+          sudo mv "${RUNNER_TEMP}/opa" /usr/local/bin/opa
+          curl --proto '=https' --tlsv1.2 -sSfL --retry 5 --retry-connrefused \
+            -o "${RUNNER_TEMP}/lula" \
+            "https://github.com/defenseunicorns-labs/lula1/releases/download/v${LULA_VERSION}/lula_v${LULA_VERSION}_Linux_amd64"
+          echo "${LULA_SHA256}  ${RUNNER_TEMP}/lula" | sha256sum -c -
+          chmod 0755 "${RUNNER_TEMP}/lula"
+          sudo mv "${RUNNER_TEMP}/lula" /usr/local/bin/lula
+          opa version
+          lula version
+      - name: Run Pytest (unit/local)
+        env:
+          CAGE_ENV: "test"
+          OPENAI_API_KEY: "sk-dummy"
+          MODEL_REASONING: "casperhansen/deepseek-r1-distill-qwen-14b-awq"
+          MODEL_FAST: "Qwen/Qwen2.5-7B-Instruct"
+          VLLM_API_KEY: "dummy"
+          VLLM_GATEWAY_URL: "http://localhost:8081/v1"
+          REDIS_URL: "redis://localhost:6379/0"
+          OPA_URL: "http://localhost:8181"
+          LANGFUSE_HOST: "http://localhost:3000"
+          LANGFUSE_PUBLIC_KEY: "pk-dummy"
+          LANGFUSE_SECRET_KEY: "sk-dummy"
+        run: uv run --no-sync pytest -p no:langsmith -p no:langsmith_plugin tests/ packages/cage-client/tests/ -m "local or unit" -n auto --dist=loadscope -v --cov-branch --cov=src --cov=cage_client --cov=packages/cage-conformance/src/cage_conformance --cov-context=test --cov-fail-under=70
+      - name: Verify fail-closed test reachability (@pytest.mark.covers)
+        run: uv run --no-sync python scripts/check_fail_closed_coverage.py --verify-coverage .coverage --verbose
+      - name: Run Bandit SAST (medium+ severity)
+        run: uv run --no-sync bandit -r src/ scripts/ packages/cage-client/src/ packages/cage-conformance/src/ proof/ deployment/ -c pyproject.toml -ll -ii
+
+  lint:
+    name: "Lint"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history + tags: G9 verifies revision-pinned paths (`<sha>^:<path>`)
+          # and check_poam_sha_citations.py verifies commit + tagged_commit refs.
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Check lockfile integrity
+        run: uv lock --check
+      - name: Install dependencies
+        run: uv sync --locked --all-groups --all-extras
+      - name: Ruff lint
+        run: uv run ruff check .
+      - name: Ruff format check
+        run: uv run ruff format --check .
+      - name: Mypy type check
+        run: uv run mypy src/ scripts/ proof/ packages/cage-client/src/ packages/cage-conformance/src/ deployment/
+      - name: Import boundary check (G3 - Layer 1 → Layer 2/3/4 + reverse scan)
+        # PR B (domain extraction) established clean layer isolation.
+        # This gate blocks any Layer 1 (gateway) → Layer 2 (cage_*) imports.
+        # C7 added reverse scan: Layer 3 (integrations) must not import Layer 2 or Layer 4.
+        # Violations indicate a regression in the plugin seam architecture.
+        run: |
+          uv run python scripts/check_import_boundaries.py --verbose
+      - name: Posture guard integrity check
+        # F-112: posture-gated startup factories and guards must neither be
+        # swallowed by broad except handlers (Rule A) nor narrowed to prod-only
+        # conditions at call sites (Rule B).
+        run: |
+          uv run python scripts/check_posture_guard_integrity.py --verbose
+      - name: Model-free install gate (POAM-2026-168)
+        # No model sits in CAGE's decision path. The base install and the
+        # gateway image (the extras src/gateway/Dockerfile installs) must
+        # resolve no LLM client, model runtime or LLM framework, and G3's
+        # FORBIDDEN_VENDOR_SDKS must still list every LLM client, so the
+        # kernel import check cannot be narrowed without failing here.
+        run: |
+          uv run python scripts/check_model_free_install.py
+      - name: Conformance package sync check (W4)
+        # packages/cage-conformance must apply exactly proof/'s checks: its
+        # copies of model.py, trace_conformance.py and stream_invariants.py are
+        # byte-identical to proof/, and it imports nothing from src/ or proof/.
+        run: |
+          uv run python scripts/check_conformance_sync.py
+      - name: Client SDK package sync check
+        # packages/cage-client/src/cage_client/ must match src/gateway/client/
+        # 1-to-1 and byte-for-byte (SHA-256) with zero monorepo src/ or proof/
+        # imports so published wheels never diverge from in-tree gateway client code.
+        run: |
+          uv run python scripts/check_client_sdk_sync.py --verbose
+      - name: Domain literal check (G6 - No domain action names in kernel/integrations)
+        # C7: kernel and integrations must be domain-agnostic.
+        # Domain action names (execute_trade, reverse_trade) belong in domain plugins.
+        # Violations indicate hardcoded domain coupling in vendor-neutral layers.
+        run: |
+          uv run python scripts/check_domain_literals.py --verbose
+      - name: Violation quarantine trigger ledger check (POAM-2026-233)
+        # Exhaustive AST partition across src/**/*.py ensuring every Violation.code
+        # is explicitly classified as quarantining or non-quarantining with zero
+        # INFRASTRUCTURE overlap and zero unresolvable dynamic code expressions.
+        run: |
+          uv run python scripts/check_violation_quarantine_ledger.py --verbose
+      - name: Telemetry literal check (G7 - No raw vendor literals in executable code)
+        # AW-6: Gate G7 blocks any raw telemetry vendor string literals in executable code.
+        # All telemetry attributes must be imported from src.gateway.observability.attributes.
+        run: |
+          uv run python scripts/check_telemetry_literals.py --verbose
+      - name: Vendor brand check (G8 - No vendor brands in kernel executable code)
+        # C7: kernel must be vendor-neutral. Vendor names in prose/docs are legitimate,
+        # but executable literals (enum members, Redis keys, env vars) must use abstractions.
+        run: |
+          uv run python scripts/check_vendor_brands.py --verbose
+      - name: Project-ID hygiene check
+        # W1.8: Ensure no maintainer-specific cloud project identifiers are leaked in tracked files.
+        run: |
+          uv run python scripts/check_project_id_hygiene.py --verbose
+      - name: Agent-injected context size cap check (POAM-2026-224)
+        # Discover all agent-injected rule, skill, workflow, and instruction files and enforce <= 24,000 bytes.
+        run: |
+          uv run python scripts/check_agents_size.py --verbose
+      - name: Documentation reference check (G9 - No dangling paths or symbols in core docs)
+        # Docs drift silently: a renamed module leaves the prose pointing at a file that
+        # no longer exists. This gate fails the build on broken links, dangling file
+        # paths, and stale Python symbol references.
+        # The scope is DOC_SCOPE in the script, its only copy; it includes docs/POAM.md.
+        # docs/partners/** carries a known backlog and is excluded until it reaches zero.
+        # CHANGELOG.md is excluded by design — a changelog must be free to name paths
+        # that were removed. Other in-scope documents cite a removed path pinned to a
+        # mainline commit (`<sha>^:<path>`), which this gate verifies against history.
+        run: |
+          uv run python scripts/check_doc_references.py
+      - name: Standards-citation gate (POAM-2026-247)
+        # Cited standard sections/articles/controls must exist, not be withdrawn,
+        # and carry the standard's meaning, checked against the sourced tables in
+        # compliance/standards/. Ratchet: tests/.standard-citation-baseline.
+        run: |
+          uv run python scripts/check_standard_citations.py
+      - name: Partner content banner check (docs/partners)
+        # Every docs/partners document carries a banner saying it is third-party
+        # integration material, not a Google certification or endorsement of the
+        # partner, and linking to the Live Verification Status table, which must list
+        # every partner. Manifest-pinned deposits and non-Markdown records are exempt.
+        run: |
+          uv run python scripts/check_partner_headers.py
+      - name: YAML unique keys and syntax check
+        # Reject duplicate YAML mapping keys (which PyYAML's default SafeLoader
+        # silently overwrites) and YAML syntax/parse errors across compliance/,
+        # config/, and .github/ with zero waivers.
+        run: |
+          uv run python scripts/check_yaml_unique_keys.py --verbose
+      - name: Write-only state attribute check (POAM-2026-169 #6)
+        # Every *.state.<attr> written in src/ must have at least one reader in
+        # src/. Blocks dead request.state / app.state / scope.state writes that
+        # appear enforced in code or OSCAL prose while no runtime stage reads them.
+        run: |
+          uv run python scripts/check_write_only_state.py --verbose
+      - name: Scan-normalization adoption check (KG-23)
+        # Every function in src/ that pattern-matches text must match against
+        # scan_projections() output or carry an explicit structural
+        # classification in config/scan_normalization_ledger.json. Discovered
+        # from the AST, so a new scanner that matches raw text fails here.
+        run: |
+          uv run python scripts/check_scan_normalization.py --verbose
+      - name: Daemon lifespan wiring check (AST Query #1)
+        # Every daemon or background-loop class defining start/run_forever/run_loop
+        # in src/ must have a reachable lifespan, plugin contribution, or __main__
+        # start site. Zero waivers: wire into service lifespan or delete dead loops.
+        run: |
+          uv run python scripts/check_daemon_lifespans.py --verbose
+      - name: Lula stub count gate (OSCAL Rego extraction & downward-only baseline)
+        run: |
+          uv run python scripts/check_lula_stub_count.py
+      - name: Producer/consumer key & event-type parity check (Gate 11)
+        # Every event_type and dictionary key read by stream_invariants.py,
+        # src/compliance_bridge/ stream consumers, and cage-client envelope
+        # consumers must be emitted by a producer in src/ (zero baseline/waivers).
+        run: |
+          uv run python scripts/check_producer_consumer_keys.py --verbose
+      - name: Mechanism reference & TTM signing-hold gate (POAM-2026-222)
+        # Verifies every cage_* Prometheus series in alert policies/dashboards,
+        # every compliance-bridge field read by Lula specs, every metric/alert
+        # citation across OSCAL and DOC_SCOPE, and POAM-2026-222 TTM signing hold.
+        run: |
+          uv run python scripts/check_mechanism_references.py --verbose
+      - name: OSCAL evidence-claim census & register parity check
+        # Verifies 1-to-1 claim completeness and SHA-256/status freshness across
+        # all 7 OSCAL YAML files, path resolution in cites/read_back.check, and
+        # byte-for-byte parity of docs/compliance/OSCAL_EVIDENCE_CLAIM_REGISTER.md.
+        run: |
+          uv run python scripts/check_oscal_claim_census.py --verify-rendered docs/compliance/OSCAL_EVIDENCE_CLAIM_REGISTER.md
+      - name: POA&M closure-evidence & Lula/OSCAL divergence gate
+        # Enforces PR-9 four-check gate across all 6 POA&M trackers (summary tables
+        # and ### POAM-... detail sections), Lula v0.16.0 manifests, EVIDENCE_STORE_REGISTRY
+        # lifetime/custody rules, and OSCAL claim-census parity (zero waivers).
+        run: |
+          uv run python scripts/check_poam_lula_divergence.py
+      - name: Kubernetes shadow-manifest absence & Terraform selector parity gate
+        # Ensures deployment/k8s/ remains retired and raises OrphanSelectorError
+        # if any selector in infra/ matches zero Terraform workload pod templates.
+        run: |
+          uv run python scripts/check_k8s_terraform_parity.py
+      - name: Lula manifest to lula_cron RBAC permission parity gate (POAM-2026-283)
+        # Ensures every in-cluster Lula resource-rule has matching ClusterRole or
+        # namespace Role permissions (API group, resource, namespace, list vs get).
+        run: |
+          uv run python scripts/check_lula_rbac_parity.py
+      - name: Published advisory fix-trace ancestry gate
+        # Verifies every row in SECURITY.md ## Security Advisories names a commit
+        # SHA that exists in git and is an ancestor of main.
+        run: |
+          uv run python scripts/check_advisory_traces.py --verbose
+      - name: POA&M SHA-citation grammar, chronology & ratchet gate
+        # Classifies every hex code span in docs/POAM.md and
+        # docs/compliance/**/POAM_*.md by git object (reachable from main) and
+        # typed label, checks closure dates against committer dates, and fails
+        # on any violation not in tests/.poam-sha-citation-baseline (needs the
+        # full history above; fails closed in a shallow clone).
+        run: |
+          uv run python scripts/check_poam_sha_citations.py
+      - name: Fail-closed test reachability marker gate (@pytest.mark.covers)
+        # AST checks every read_back and HTTP 503 fail-closed test carries a
+        # valid @pytest.mark.covers(...) target or categorized exemption
+        # (runtime reachability verified per '|run' context in pytest-logic).
+        run: |
+          uv run python scripts/check_fail_closed_coverage.py --verbose
+      - name: Command/payload hygiene contract gate
+        run: |
+          uv run python scripts/check_command_payload_hygiene.py
+      - name: Policy drift detection gate (B2)
+        run: |
+          uv run python scripts/check_policy_drift.py
+      - name: FTRA terminal registry staleness gate
+        run: |
+          uv run python scripts/check_ftra_registry_staleness.py --strict
+      - name: APAC_MAS compliance posture gate
+        run: |
+          uv run python scripts/check_apac_mas_posture.py
+      - name: EU_ECB compliance posture gate
+        run: |
+          uv run python scripts/check_eu_ecb_posture.py
+
+  advisory-trace-parity:
+    name: "Published Advisory Fix-Trace Parity"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Verify SECURITY.md rows against live GitHub published advisories and main ancestry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/check_advisory_traces.py --verify-github --repo "${GITHUB_REPOSITORY}" --verbose
+
+  bare-kernel-smoke:
+    name: "Bare-Kernel Smoke Test (Zero Cloud SDKs)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "latest"
+      - name: Install bare dependencies (no cloud extras)
+        run: uv sync --extra gateway --group dev
+      - name: Run bare-kernel portability tests
+        run: |
+          uv run pytest tests/test_bare_kernel_portability.py -v -p no:langsmith -p no:langsmith_plugin
+
+  eu-ecb-bias-eval:
+    name: EU_ECB LLM Bias Evaluation
+    runs-on: ubuntu-latest
+    # Previously gated on `vars.CAGE_DEPLOYMENT_REGION == 'EU_ECB'`. That
+    # repository variable is not set, so the condition was always false and
+    # this EU AI Act / GDPR Art.9 gate never executed — it reported "skipped"
+    # on every commit. The suite is hermetic (14 tests, no live vLLM needed),
+    # so it now runs unconditionally with the region pinned in the step env.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "latest"
+      - name: Install dependencies
+        run: uv sync --all-groups --all-extras
+      - name: Run EU_ECB bias metrics tests
+        env:
+          CAGE_DEPLOYMENT_REGION: EU_ECB
+          VLLM_FAST_API_BASE: ${{ vars.VLLM_FAST_API_BASE || 'http://localhost:8001/v1' }}
+        run: |
+          uv run pytest -p no:langsmith -p no:langsmith_plugin compliance/postures/eu_ecb/llm_eval/ -v --timeout=300
+
+  agent-state-schema-check:
+    name: "Agent State Schema Freshness Check"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install dependencies
+        run: uv sync --all-groups --all-extras
+      - name: Check agent_state_schema.json is synchronized
+        run: |
+          uv run python scripts/generate_agent_state_schema.py --check
+
+  stpa-freshness-check:
+    name: "STPA Artifact Freshness Check"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install dependencies
+        run: uv sync --locked --all-groups --all-extras
+      - name: Verify content-drift failure mode (red-before-green canary, POAM-2026-221)
+        run: |
+          printf '\n# planted-drift-canary\n' >> config/rails/generated_stpa_rails.co
+          if uv run --no-sync python scripts/check_stpa_freshness.py --verbose; then
+            echo "ERROR: check_stpa_freshness.py passed on a deliberately stale STPA artifact!" >&2
+            git checkout -- config/rails/generated_stpa_rails.co
+            exit 1
+          fi
+          git checkout -- config/rails/generated_stpa_rails.co
+          uv run --no-sync python -c '
+          from pathlib import Path
+          p = Path("compliance/oscal/system-security-plan.yaml")
+          t = p.read_text(encoding="utf-8")
+          assert "control-id: sa-11" in t
+          p.write_text(t.replace("control-id: sa-11", "control-id: sa-999", 1), encoding="utf-8")
+          '
+          if uv run --no-sync python scripts/check_stpa_freshness.py --verbose; then
+            echo "ERROR: check_stpa_freshness.py passed on a deliberately stale US_FED OSCAL SSP!" >&2
+            git checkout -- compliance/oscal/system-security-plan.yaml
+            exit 1
+          fi
+          git checkout -- compliance/oscal/system-security-plan.yaml
+          echo "Red-before-green verified on both STPA and US_FED OSCAL artifacts."
+      - name: Check generated STPA artifacts are current
+        run: |
+          uv run --no-sync python scripts/check_stpa_freshness.py --verbose
+
+  nemo-freshness-check:
+    name: "NeMo Rail Actions Freshness Check"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Check nemo-rails-configmap snapshot is current for all config/rails files
+        run: |
+          python3 - <<'EOF'
+          import difflib
+          import pathlib
+          import re
+          import sys
+
+          CONFIGMAP = "infra/modules/nemo_guardrails/nemo-rails-configmap.yaml"
+          RAILS_DIR = "config/rails"
+
+
+          def _parse_configmap_data_stdlib(text: str) -> dict[str, str]:
+              lines = text.splitlines(keepends=True)
+              data: dict[str, str] = {}
+              in_data = False
+              data_indent = 0
+              i = 0
+              while i < len(lines):
+                  raw = lines[i]
+                  stripped = raw.lstrip(" ")
+                  indent = len(raw) - len(stripped)
+                  if not in_data:
+                      if stripped.rstrip("\r\n") == "data:":
+                          in_data = True
+                          data_indent = indent
+                      i += 1
+                      continue
+                  if stripped.strip() == "" or stripped.lstrip().startswith("#"):
+                      i += 1
+                      continue
+                  if indent <= data_indent:
+                      break
+                  key_indent = indent
+                  m = re.match(r"^([A-Za-z0-9_.-]+):\s*(.*)$", stripped.rstrip("\r\n"))
+                  if not m:
+                      i += 1
+                      continue
+                  key, rest = m.group(1), m.group(2)
+                  if rest.startswith("|"):
+                      chomp = "-" if "-" in rest else ("+" if "+" in rest else "")
+                      explicit = re.search(r"\d+", rest)
+                      block_indent = key_indent + int(explicit.group(0)) if explicit else None
+                      i += 1
+                      block_lines: list[str] = []
+                      while i < len(lines):
+                          bl = lines[i]
+                          bs = bl.lstrip(" ")
+                          bi = len(bl) - len(bs)
+                          if bs in ("\n", "\r\n", ""):
+                              block_lines.append("")
+                              i += 1
+                              continue
+                          if block_indent is None:
+                              if bi <= key_indent:
+                                  break
+                              block_indent = bi
+                          elif bi < block_indent:
+                              break
+                          block_lines.append(bl[block_indent:].rstrip("\r\n"))
+                          i += 1
+                      while block_lines and block_lines[-1] == "" and chomp != "+":
+                          block_lines.pop()
+                      val = "\n".join(block_lines)
+                      if block_lines and chomp != "-":
+                          val += "\n"
+                      data[key] = val
+                      continue
+                  if rest.startswith('"'):
+                      buf = rest[1:]
+                      chunks: list[str] = []
+                      while True:
+                          if buf.endswith('"'):
+                              bs_count = len(buf[:-1]) - len(buf[:-1].rstrip("\\"))
+                              if bs_count % 2 == 0:
+                                  chunks.append(buf[:-1])
+                                  i += 1
+                                  break
+                          chunks.append(buf)
+                          i += 1
+                          if i >= len(lines):
+                              break
+                          buf = lines[i].lstrip(" ").rstrip("\r\n")
+                      folded = " ".join(chunks)
+                      out: list[str] = []
+                      k = 0
+                      while k < len(folded):
+                          ch = folded[k]
+                          if ch == "\\" and k + 1 < len(folded):
+                              nxt = folded[k + 1]
+                              escapes = {"n": "\n", "t": "\t", "r": "\r", " ": " ", '"': '"', "\\": "\\"}
+                              out.append(escapes.get(nxt, nxt))
+                              k += 2
+                          else:
+                              out.append(ch)
+                              k += 1
+                      data[key] = "".join(out)
+                      continue
+                  i += 1
+              return data
+
+
+          cm_path = pathlib.Path(CONFIGMAP)
+          if not cm_path.is_file():
+              print(f"ERROR: {CONFIGMAP} not found — add the configmap snapshot or update this check.")
+              sys.exit(1)
+
+          cm_text = cm_path.read_text(encoding="utf-8")
+          try:
+              import yaml  # type: ignore[import-untyped]
+
+              doc = yaml.safe_load(cm_text)
+              cm_data = doc.get("data", {}) if isinstance(doc, dict) else {}
+              if not isinstance(cm_data, dict):
+                  cm_data = {}
+          except ModuleNotFoundError:
+              cm_data = _parse_configmap_data_stdlib(cm_text)
+
+          if not cm_data:
+              print(f"ERROR: Could not extract ConfigMap entries from {CONFIGMAP}.")
+              sys.exit(1)
+
+          rails_dir = pathlib.Path(RAILS_DIR)
+          if not rails_dir.is_dir():
+              print(f"ERROR: {RAILS_DIR} not found.")
+              sys.exit(1)
+
+          canonical_files = {
+              p.name: p.read_text(encoding="utf-8")
+              for p in sorted(rails_dir.iterdir())
+              if p.is_file() and not p.name.startswith(".") and p.suffix in {".py", ".yml", ".yaml", ".co"}
+          }
+          if not canonical_files:
+              print(f"ERROR: No rail config files found under {RAILS_DIR}.")
+              sys.exit(1)
+
+          missing = sorted(set(canonical_files) - set(cm_data))
+          extra = sorted(set(cm_data) - set(canonical_files))
+          failed = False
+
+          if missing or extra:
+              print(
+                  f"ERROR: {CONFIGMAP} keys diverge from {RAILS_DIR} "
+                  f"(missing={missing}, extra={extra}). Run 'make update-nemo-configmap'."
+              )
+              failed = True
+
+          for fname, canonical in canonical_files.items():
+              if fname not in cm_data:
+                  continue
+              snapshot = cm_data[fname]
+              if snapshot != canonical:
+                  diff = list(
+                      difflib.unified_diff(
+                          snapshot.splitlines(keepends=True),
+                          canonical.splitlines(keepends=True),
+                          fromfile=f"{CONFIGMAP}:{fname}",
+                          tofile=f"{RAILS_DIR}/{fname}",
+                      )
+                  )
+                  print(f"ERROR: ConfigMap {fname} snapshot is stale relative to {RAILS_DIR}/{fname}.")
+                  print("Run 'make update-nemo-configmap' to regenerate the ConfigMap.")
+                  print("".join(diff[:80]))
+                  failed = True
+
+          if failed:
+              sys.exit(1)
+          print(
+              f"OK: {CONFIGMAP} matches all {len(canonical_files)} files in {RAILS_DIR} "
+              f"({sorted(canonical_files)})."
+          )
+          EOF
+
+  no-direct-bind-proof:
+    name: "NoDirectBind State-Space Proof"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install Dependencies
+        run: uv sync --all-groups --all-extras
+      - name: Run exhaustive NoDirectBind enumeration
+        run: |
+          uv run python proof/model.py
+      - name: Run pinned NoDirectBind regression tests
+        run: |
+          uv run pytest -p no:langsmith -p no:langsmith_plugin tests/test_no_direct_bind_proof.py -m local -v -o addopts=""
+
+  # ── AI 600-1 Compliance Gates ──────────────────────────────────────────────
+
+  lula-ai600-validation:
+    name: "Lula AI 600-1 Validation"
+    runs-on: ubuntu-latest
+    needs: [pytest-logic]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install dependencies
+        run: uv sync --locked --only-group dev
+      - name: Validate AI 600-1 Lula manifest structure (stub syntax check)
+        # Stub manifests use OSCAL component-definition structure (not standalone domain/provider).
+        # The domain/provider are embedded inside back-matter.resources[].description.
+        # The manifests read a live deployment; `lula validate` runs only against one (scripts/staging_lifecycle.sh Phase 3).
+        run: uv run --no-sync python scripts/check_ai600_lula_manifests.py
+      - name: Enforce Lula stub count downward-only baseline & POAM linkage
+        run: uv run --no-sync python scripts/check_lula_stub_count.py
+      - name: Assert lula manifest count matches README
+        run: |
+          DISK_COUNT=$(ls compliance/lula/lula-validation-*.yaml 2>/dev/null | wc -l | tr -d ' ')
+          # Count unique filenames referenced in README (grep -c counts lines, not unique names).
+          README_COUNT=$(grep -o 'lula-validation-[a-z0-9_-]*\.yaml' compliance/lula/README.md | sort -u | wc -l | tr -d ' ')
+          echo "Manifests on disk (compliance/lula/): $DISK_COUNT"
+          echo "Unique manifests referenced in README: $README_COUNT"
+          if [ "$DISK_COUNT" != "$README_COUNT" ]; then
+            echo "ERROR: Manifest count mismatch. Add new manifests to compliance/lula/README.md or move drafts to compliance/lula/drafts/."
+            exit 1
+          fi
+          echo "OK: manifest count consistent ($DISK_COUNT)"
+
+  sbom-generate:
+    name: "Generate and Validate SBOM"
+    runs-on: ubuntu-latest
+    needs: [license-check]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install locked project dependencies and cyclonedx-py
+        run: |
+          uv sync --locked --all-groups --all-extras
+          uv pip install cyclonedx-bom
+      - name: Generate SBOM
+        run: uv run --no-sync python -m cyclonedx_py environment > sbom.json
+      - name: Validate SBOM schema and non-vacuous component inventory
+        run: |
+          uv run --no-sync python -c "
+          import json
+          from scripts.generate_sbom import expected_uv_lock_component_floor
+          d = json.load(open('sbom.json'))
+          assert d.get('bomFormat') == 'CycloneDX', \
+            f'Unexpected bomFormat: {d.get(\"bomFormat\")!r}'
+          comps = d.get('components', [])
+          floor = expected_uv_lock_component_floor()
+          assert len(comps) >= floor, \
+            f'Vacuous or partial Python SBOM (POAM-2026-221): expected >= {floor} components from uv.lock, got {len(comps)}'
+          print(f'SBOM validated: {d.get(\"bomFormat\")} v{d.get(\"specVersion\")} ({len(comps)} components, uv.lock floor={floor})')
+          "
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-${{ github.sha }}
+          path: sbom.json
+          retention-days: 90
+
+  ai600-unit-tests:
+    name: "AI 600-1 Unit Tests"
+    runs-on: ubuntu-latest
+    needs: [license-check]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install dependencies
+        run: uv sync --all-groups --all-extras
+      - name: Run red-team unit tests (mocked, no live services)
+        env:
+          CAGE_ENV: "ci"
+          OPENAI_API_KEY: "sk-dummy"
+          MODEL_REASONING: "casperhansen/deepseek-r1-distill-qwen-14b-awq"
+          MODEL_FAST: "Qwen/Qwen2.5-7B-Instruct"
+          VLLM_API_KEY: "dummy"
+          VLLM_GATEWAY_URL: "http://localhost:8081/v1"
+          REDIS_URL: "redis://localhost:6379/0"
+          OPA_URL: "http://localhost:8181"
+          LANGFUSE_HOST: "http://localhost:3000"
+          LANGFUSE_PUBLIC_KEY: "pk-dummy"
+          LANGFUSE_SECRET_KEY: "sk-dummy"
+          GOVERNANCE_SALT: "dev-only-insecure-placeholder-not-for-production-use"
+        # APAC_MAS-marked tests run (under APAC_MAS) in pytest-logic.
+        run: |
+          uv run pytest -p no:langsmith -p no:langsmith_plugin tests/red_team/ -m "red_team and not integration" -v --no-cov
+
+  cbrn-keyword-check:
+    name: "CBRN Keyword List Validation"
+    runs-on: ubuntu-latest
+    needs: [license-check]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Validate CBRN keyword list
+        run: |
+          python -c "
+          import json
+          with open('config/governance_thresholds.json') as f:
+              cfg = json.load(f)
+          assert 'tier1_keywords_cbrn' in cfg, 'CBRN keyword list missing from governance_thresholds.json'
+          assert len(cfg['tier1_keywords_cbrn']) >= 10, \
+              f'CBRN keyword list too short: {len(cfg[\"tier1_keywords_cbrn\"])} terms (need >= 10)'
+          assert cfg.get('tier1_keywords_cbrn_enabled') == True, \
+              'tier1_keywords_cbrn_enabled must be true for US_FED deployment'
+          print(f'CBRN keywords: {len(cfg[\"tier1_keywords_cbrn\"])} terms — OK')
+          "
+      - name: Validate agentic scope statement present
+        run: |
+          test -f docs/governance/AGENTIC_SCOPE_STATEMENT.md || \
+            (echo "ERROR: docs/governance/AGENTIC_SCOPE_STATEMENT.md missing" && exit 1)
+          echo "Agentic scope statement present — OK"
+
+  distributed-cbf-proof:
+    name: "Distributed CBF Formal Verification"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install dependencies
+        run: uv sync --all-groups --all-extras
+      - name: Run Distributed CBF Proof
+        # The proof module verifies safety properties SP-1 through SP-4 for
+        # N ∈ {2, 3, 4} concurrent agents using BFS state-space enumeration.
+        # Exit code 0 on success, 1 on safety violation detection.
+        run: |
+          uv run python -m proof.distributed_cbf_model
+        env:
+          PYTHONPATH: .
+      - name: Run Distributed CBF Tests
+        # Pinned state counts verify the model hasn't drifted from documented
+        # figures. If state space changes, update EXPECTED_STATE_COUNTS in
+        # proof/distributed_cbf_model.py and document in REVISION_TRACKER.md.
+        run: |
+          uv run pytest -p no:langsmith -p no:langsmith_plugin tests/test_distributed_cbf_proof.py -v --tb=short -o addopts=""
+
+  jcs-property-tests:
+    name: "JCS Property-Based Invariants"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install Dependencies
+        run: uv sync --all-groups --all-extras
+      - name: Run JCS property-based fuzzing tests
+        # Property-based tests fuzz canonical JSON serialization (RFC 8785)
+        # to verify deterministic evidence chains resist tampering.
+        run: |
+          uv run pytest tests/test_jcs_property_invariants.py -v -p no:langsmith -p no:langsmith_plugin
+
+  mesh-conformance:
+    name: "Linkerd Mesh Policy Conformance (kind)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install Dependencies
+        run: uv sync --all-groups --all-extras
+      - name: Build Wolfi gateway image archive (src/gateway/Dockerfile, F-106)
+        run: |
+          docker buildx build \
+            --provenance=false \
+            --sbom=false \
+            --output "type=docker,dest=${RUNNER_TEMP}/cage-gateway-mesh-ci.tar" \
+            -f src/gateway/Dockerfile \
+            -t cage-gateway:mesh-ci \
+            .
+      - name: Create kind cluster, load gateway image, and install Linkerd control plane
+        run: |
+          kind create cluster --name cage-mesh-test --wait 90s
+          kind load image-archive "${RUNNER_TEMP}/cage-gateway-mesh-ci.tar" --name cage-mesh-test
+          rm -f "${RUNNER_TEMP}/cage-gateway-mesh-ci.tar"
+          LINKERD2_VERSION="edge-26.9.3"
+          LINKERD2_SHA256="79045fbc9352e3886127015a671d86ca78237ad72a32353df4602f6c6f235694"
+          GW_CRD_VERSION="v1.5.1"
+          GW_CRD_SHA256="751002b3b91a87f7ae3bd2517c79a47a8d7ed6702901808a1cf9bd97d284f9b8"
+          mkdir -p "$HOME/.linkerd2/bin"
+          curl --proto '=https' --tlsv1.2 -sSfL --retry 5 --retry-connrefused \
+            -o "$HOME/.linkerd2/bin/linkerd" \
+            "https://github.com/linkerd/linkerd2/releases/download/${LINKERD2_VERSION}/linkerd2-cli-${LINKERD2_VERSION}-linux-amd64"
+          echo "${LINKERD2_SHA256}  $HOME/.linkerd2/bin/linkerd" | sha256sum -c -
+          chmod 0755 "$HOME/.linkerd2/bin/linkerd"
+          export PATH="$HOME/.linkerd2/bin:$PATH"
+          curl --proto '=https' --tlsv1.2 -sSfL --retry 5 --retry-connrefused \
+            -o "${RUNNER_TEMP}/gateway-api-standard-install.yaml" \
+            "https://github.com/kubernetes-sigs/gateway-api/releases/download/${GW_CRD_VERSION}/standard-install.yaml"
+          echo "${GW_CRD_SHA256}  ${RUNNER_TEMP}/gateway-api-standard-install.yaml" | sha256sum -c -
+          kubectl apply --server-side -f "${RUNNER_TEMP}/gateway-api-standard-install.yaml"
+          rm -f "${RUNNER_TEMP}/gateway-api-standard-install.yaml"
+          linkerd install --crds | kubectl apply -f -
+          linkerd install --set proxy.defaultInboundPolicy=all-authenticated | kubectl apply -f -
+          linkerd check
+      - name: Provision cage-deployment ConfigMap and render gateway mesh-policy chart
+        # Live runs read the session region from cage-deployment
+        # (tests/fixtures/deployment_region.py; Terraform creates the same
+        # object via infra/modules/deployment_config) and render the canonical
+        # gateway Linkerd policy Helm chart (infra/modules/gateway/mesh-policy).
+        env:
+          CAGE_DEPLOYMENT_REGION: US_FED
+        run: |
+          kubectl create namespace governance-stack
+          kubectl create configmap cage-deployment \
+            --namespace=governance-stack \
+            --from-literal=CAGE_DEPLOYMENT_REGION="${CAGE_DEPLOYMENT_REGION}" \
+            --dry-run=client -o yaml | kubectl apply -f -
+          helm template mesh-policy infra/modules/gateway/mesh-policy \
+            --namespace governance-stack \
+            --set-string "trustedIdentities[0]=cage-advisor-sa.governance-stack.serviceaccount.identity.linkerd.cluster.local" \
+            --set-string "canaryIdentities[0]=cage-gateway-canary-sa.governance-stack.serviceaccount.identity.linkerd.cluster.local" \
+            | kubectl apply -f -
+      - name: Run Linkerd service-mesh conformance suite
+        env:
+          CAGE_REQUIRE_LINKERD_CLUSTER: "1"
+          CAGE_GATEWAY_IMAGE: "cage-gateway:mesh-ci"
+          CAGE_OPA_IMAGE: "openpolicyagent/opa:0.70.0-static"
+          SKIP_PORT_FORWARD_CHECKS: "1"
+        run: |
+          make test-mesh
+      - name: Delete kind cluster
+        if: always()
+        run: kind delete cluster --name cage-mesh-test || true
+
+  quickstart-smoke:
+    name: "Quickstart Bootstrap & First-DENY Smoke Gate"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install Dependencies
+        run: uv sync --extra gateway --group dev
+      # Before the next step creates .env: a hermetic test session refuses to
+      # start while a .env file can reach it (tests/fixtures/dotenv_guard.py).
+      - name: Run Quickstart Bootstrap Contract Suite
+        run: |
+          uv run pytest tests/test_quickstart_bootstrap_contract.py -v -p no:langsmith -p no:langsmith_plugin --no-cov
+      - name: Validate Docker Compose config & boot stack (finance domain)
+        run: |
+          cp .env.example .env
+          set -a; source .env; set +a
+          test -n "${OPA_AUTH_TOKEN}" || (echo "::error::OPA_AUTH_TOKEN is empty in .env.example" && exit 1)
+          docker compose config -q
+          if ! docker compose up -d --build --wait; then
+            echo "::error::docker compose up -d --wait failed; dumping container logs:"
+            docker compose ps -a || true
+            docker compose logs --no-color || true
+            exit 1
+          fi
+          # Verify OPA TCP :8181 is NOT exposed on the host and finance mounts trade.governance only on the internal Compose network
+          if curl -sf --connect-timeout 2 http://127.0.0.1:8181/health >/dev/null 2>&1; then
+            echo "::error::OPA TCP :8181 must not be exposed on the host in docker-compose.yml"
+            exit 1
+          fi
+          policies_json=$(docker compose exec -T gateway python -c "import os, urllib.request; req = urllib.request.Request('http://opa:8181/v1/policies', headers={'Authorization': 'Bearer ' + os.environ['OPA_AUTH_TOKEN']}); print(urllib.request.urlopen(req, timeout=5).read().decode())")
+          grep -q "trade" <<<"$policies_json"
+          if grep -q "dosing" <<<"$policies_json"; then
+            echo "::error::Cross-domain policy leak: dosing.governance loaded under CAGE_DOMAIN=finance"
+            exit 1
+          fi
+      - name: Verify containerized Gateway /health, /mcp/, and assert First-DENY
+        run: |
+          set -a; source .env; set +a
+          health_resp=$(curl -sf http://127.0.0.1:8080/health)
+          grep -q '"status":"ok"' <<<"$health_resp"
+          echo "✅ Containerized Gateway /health is ready"
+          # The gateway believes l5d-client-id only on a connection from inside its
+          # own pod, where the Linkerd proxy runs (POAM-2026-167). From the runner,
+          # a request reaches it from outside the container, so a trusted identity
+          # set here is a forgery: refused, and logged as not from the proxy.
+          forged_status=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/mcp/ \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json, text/event-stream" \
+            -H "l5d-client-id: cage-advisor-sa.governance-stack.serviceaccount.identity.linkerd.cluster.local" \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}')
+          if [ "$forged_status" != "403" ]; then
+            echo "::error::A trusted l5d-client-id sent from outside the gateway container got HTTP ${forged_status}, expected 403"
+            exit 1
+          fi
+          docker compose logs --no-color gateway > /tmp/gateway_forged_identity.log
+          if ! grep -q "INGRESS_IDENTITY_NOT_FROM_PROXY" /tmp/gateway_forged_identity.log; then
+            echo "::error::The gateway refused the forged l5d-client-id without logging INGRESS_IDENTITY_NOT_FROM_PROXY"
+            exit 1
+          fi
+          echo "✅ l5d-client-id sent from outside the gateway container refused"
+          # Identified calls go from inside the gateway container, where the proxy
+          # would run, as docs/QUICKSTART.md §3 sends them.
+          mcp_resp=$(scripts/compose_gateway_call.sh /mcp/ '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}')
+          grep -q "execute_trade" <<<"$mcp_resp"
+          # Verify live OPA + Governor DENY through the running HTTP gateway (/governance/validate-action)
+          first_deny_hash=$(docker compose exec -T gateway python -c '
+          import json, re, urllib.error, urllib.request
+          req = urllib.request.Request(
+              "http://127.0.0.1:8080/governance/validate-action",
+              data=json.dumps({"action": "execute_trade", "params": {"symbol": "AAPL", "amount": 0, "role": "junior", "claimed_authorization_present": True}}).encode(),
+              method="POST",
+              headers={
+                  "Accept": "application/json",
+                  "Content-Type": "application/json",
+                  "l5d-client-id": "cage-advisor-sa.governance-stack.serviceaccount.identity.linkerd.cluster.local",
+              },
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  raise AssertionError(f"Expected HTTP 403 DENIED, got HTTP {resp.status}: {resp.read().decode()}")
+          except urllib.error.HTTPError as err:
+              envelope = json.loads(err.read().decode())
+              assert err.code == 403, f"Expected HTTP 403, got {err.code}: {envelope}"
+              assert envelope.get("envelope_version") == "3.0", envelope
+              body = envelope["payload"]
+              assert body.get("verdict") == "DENIED", envelope
+              assert "CTRL_OPA_005" in json.dumps(body) or "Denied" in json.dumps(body), envelope
+              ph = body.get("proof_hash", "")
+              assert re.fullmatch(r"[0-9a-f]{64}", ph), envelope
+              print(ph)
+          ')
+          test -n "$first_deny_hash"
+          printf "%s" "$first_deny_hash" > /tmp/first_deny_hash
+          echo "✅ Live containerized finance first-DENY verified (proof_hash=${first_deny_hash:0:16}...)"
+      - name: Verify live Compose evidence stream with check_trace_conformance.py --stream
+        run: |
+          # Identified calls go from inside the gateway container (POAM-2026-167).
+          call=scripts/compose_gateway_call.sh
+          first_deny_hash=$(cat /tmp/first_deny_hash)
+          policy_json=$($call /governance/policy-version)
+          thresholds_digest=$(python3 -c 'import json, re, sys; d = json.loads(sys.argv[1])["thresholds_digest"]; assert re.fullmatch(r"[0-9a-f]{64}", d), d; print(d)' "$policy_json")
+
+          # 1. Admitted & settled trade (ALLOW -> seal consumed -> ACTUATION_RECEIPT -> CONFIRMED)
+          allow_resp=$($call /tools/execute '{"tool_name":"execute_trade_action","params":{"symbol":"AAPL","amount":250.0,"currency":"USD","confidence":0.99,"idempotency_key":"11111111-1111-4111-8111-111111111111","side":"buy"}}')
+          python3 -c 'import json, sys; r = json.loads(sys.argv[1]); assert r.get("status") == "SUCCESS" and "EXECUTED:" in r.get("output", ""), r' "$allow_resp"
+
+          # 1b. HTTP replay of the already-executed idempotency_key (ExecutionLedger Redis SET NX -> duplicate refusal receipt, no second actuation)
+          dup_resp=$($call /tools/execute '{"tool_name":"execute_trade_action","params":{"symbol":"AAPL","amount":250.0,"currency":"USD","confidence":0.99,"idempotency_key":"11111111-1111-4111-8111-111111111111","side":"buy"}}')
+          dup_refusal_hash=$(python3 -c 'import json, re, sys; a, d = json.loads(sys.argv[1]), json.loads(sys.argv[2]); assert d.get("status") == "SUCCESS" and d.get("output") == a.get("output"), (a, d); h = d["proof_hash"]; assert re.fullmatch(r"[0-9a-f]{64}", h), d; print(h)' "$allow_resp" "$dup_resp")
+
+          # 1c. Direct routing-seal nonce replay (Theorem 5.3 / INV-2: mint EdDSA JWT -> consume #1 commits GOVERNANCE_SEAL_CONSUMED -> consume #2 on same seal refused by live Redis Lua burn)
+          docker compose exec -T gateway python -c '
+          import asyncio, hashlib, redis
+          import src.gateway.governance.evidence.stream as es_mod
+          from src.gateway.governance.routing_seal import (
+              SymbolicGovernorViolation,
+              _index_evidence_binding,
+              generate_seal,
+              seal_nonce,
+              verify_and_consume_seal,
+          )
+          async def main() -> None:
+              probe_key = "cage:evidence:seal_replay_probe"
+              r_db1 = redis.Redis.from_url("redis://redis:6379/1", decode_responses=True)
+              r_db1.delete(probe_key)
+              sink = es_mod.EvidenceStreamSink(stream_key=probe_key)
+              await sink.start()
+              es_mod._evidence_sink = sink
+              try:
+                  params = {"symbol": "NVDA", "amount": 150.0, "currency": "USD", "confidence": 0.99, "side": "buy"}
+                  ev_hash = hashlib.sha256(b"quickstart-live-seal-replay").hexdigest()
+                  seal = await generate_seal("execute_trade", params, record_hash=ev_hash)
+                  assert len(seal.split(".")) == 3, f"expected v3 EdDSA JWT seal, got {seal!r}"
+                  await _index_evidence_binding(seal, ev_hash, 60, None)
+                  assert await verify_and_consume_seal(seal, "execute_trade", params) is True
+                  try:
+                      await verify_and_consume_seal(seal, "execute_trade", params)
+                  except SymbolicGovernorViolation as exc:
+                      assert "replay attack detected" in exc.reason and "already consumed" in exc.reason, exc.reason
+                      assert r_db1.xlen(probe_key) == 1, f"expected 1 GOVERNANCE_SEAL_CONSUMED on probe stream, got {r_db1.xlen(probe_key)}"
+                      print(f"✅ Live Redis routing-seal replay refused (nonce={seal_nonce(seal)[:16]}...): {exc.reason}")
+                      return
+                  raise AssertionError("Replayed routing seal was accepted instead of refused!")
+              finally:
+                  await sink.stop()
+                  r_db1.delete(probe_key)
+          asyncio.run(main())
+          '
+
+          # 2. Admitted by governor, interrupted at broker -> rolled back (CBF_ROLLBACK + ROLLED_BACK settlement)
+          docker compose exec -T redis redis-cli -n 0 SET safety_violation smoke_interrupt >/dev/null
+          rollback_resp=$($call /tools/execute '{"tool_name":"execute_trade_action","params":{"symbol":"MSFT","amount":300.0,"currency":"USD","confidence":0.99,"idempotency_key":"22222222-2222-4222-8222-222222222222","side":"buy"}}')
+          docker compose exec -T redis redis-cli -n 0 DEL safety_violation >/dev/null
+          python3 -c 'import json, sys; r = json.loads(sys.argv[1]); assert r.get("status") == "ERROR" and "Actuation rejected" in r.get("error", ""), r' "$rollback_resp"
+
+          # 3. Denied by governor (restricted asset BTC -> GOVERNANCE_REFUSAL + caller proof_hash)
+          deny_resp=$($call /tools/execute '{"tool_name":"execute_trade_action","params":{"symbol":"BTC","amount":100.0,"currency":"USD","confidence":0.99,"idempotency_key":"33333333-3333-4333-8333-333333333333","side":"buy"}}')
+          refusal_hash=$(python3 -c 'import json, re, sys; r = json.loads(sys.argv[1]); assert "BLOCKED:" in r.get("output", ""), r; h = r["proof_hash"]; assert re.fullmatch(r"[0-9a-f]{64}", h), r; print(h)' "$deny_resp")
+
+          # Flush group-commit window and export raw Redis Stream entries from DB 1
+          sleep 0.25
+          docker compose exec -T gateway python -c '
+          import json, redis
+          r = redis.Redis.from_url("redis://redis:6379/1", decode_responses=True)
+          for _entry_id, fields in r.xrange("cage:evidence:stream", "-", "+"):
+              print(json.dumps(fields, sort_keys=True))
+          ' > /tmp/compose_evidence_stream.jsonl
+
+          # Guard against vacuous conformance: assert every producer record family appeared and replay did not re-actuate
+          python3 -c '
+          import collections, json, pathlib
+          lines = pathlib.Path("/tmp/compose_evidence_stream.jsonl").read_text(encoding="utf-8").splitlines()
+          assert lines, "Exported compose evidence stream is empty"
+          counts = collections.Counter(json.loads(line)["event_type"] for line in lines if line.strip())
+          seen = set(counts)
+          required = {
+              "GOVERNANCE_THRESHOLDS_LOADED",
+              "CBF_COMMIT",
+              "GOVERNANCE_DECISION",
+              "GOVERNANCE_SEAL_CONSUMED",
+              "ACTUATION_RECEIPT",
+              "ACTUATION_REFUSAL_RECEIPT",
+              "CBF_ROLLBACK",
+              "GOVERNANCE_SETTLEMENT",
+              "GOVERNANCE_REFUSAL",
+              "GOVERNANCE_REFUSAL_RECEIPT",
+          }
+          missing = sorted(required - seen)
+          assert not missing, f"Missing expected live stream event types: {missing} (seen={sorted(seen)})"
+          assert counts["ACTUATION_RECEIPT"] == 1, f"Expected 1 ACTUATION_RECEIPT (replay must not re-actuate), got {counts}"
+          assert counts["GOVERNANCE_SEAL_CONSUMED"] == 2, f"Expected 2 GOVERNANCE_SEAL_CONSUMED (AAPL + MSFT only), got {counts}"
+          print(f"✅ Exported {len(lines)} live cage-audit/3.0 records covering {sorted(seen)}")
+          '
+
+          uv run python scripts/check_trace_conformance.py \
+            --stream \
+            --require-thresholds-loaded \
+            --expected-thresholds-digest "$thresholds_digest" \
+            --expected-refusal-hash "$first_deny_hash" \
+            --expected-refusal-hash "$dup_refusal_hash" \
+            --expected-refusal-hash "$refusal_hash" \
+            --expected-refusal-count 3 \
+            --require-settled \
+            /tmp/compose_evidence_stream.jsonl
+      - name: Verify Healthcare Domain Container Isolation & Handshake
+        run: |
+          set -a; source .env; set +a
+          export CAGE_DOMAIN=healthcare
+          if ! CAGE_DOMAIN=healthcare docker compose up -d --wait --force-recreate; then
+            echo "::error::Healthcare docker compose up -d --wait failed; dumping container logs:"
+            docker compose ps -a || true
+            docker compose logs --no-color || true
+            exit 1
+          fi
+          if curl -sf --connect-timeout 2 http://127.0.0.1:8181/health >/dev/null 2>&1; then
+            echo "::error::OPA TCP :8181 must not be exposed on the host in docker-compose.yml"
+            exit 1
+          fi
+          policies_json=$(docker compose exec -T gateway python -c "import os, urllib.request; req = urllib.request.Request('http://opa:8181/v1/policies', headers={'Authorization': 'Bearer ' + os.environ['OPA_AUTH_TOKEN']}); print(urllib.request.urlopen(req, timeout=5).read().decode())")
+          grep -q "dosing" <<<"$policies_json"
+          if grep -q "trade_governance" <<<"$policies_json"; then
+            echo "::error::Cross-domain policy leak: trade_governance.rego loaded under CAGE_DOMAIN=healthcare"
+            exit 1
+          fi
+          health_resp=$(curl -sf http://127.0.0.1:8080/health)
+          grep -q '"status":"ok"' <<<"$health_resp"
+          mcp_resp=$(scripts/compose_gateway_call.sh /mcp/ '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}')
+          grep -q "administer_dose" <<<"$mcp_resp"
+          if grep -q "execute_trade" <<<"$mcp_resp"; then
+            echo "::error::Cross-domain tool leak: execute_trade exposed under CAGE_DOMAIN=healthcare"
+            exit 1
+          fi
+          docker compose exec -T gateway python -c '
+          import json, re, redis, urllib.error, urllib.request
+          req = urllib.request.Request(
+              "http://127.0.0.1:8080/governance/validate-action",
+              data=json.dumps({"action": "administer_dose", "params": {"patient_id": "P001", "medication": "vancomycin", "dose_mg": 999.0, "contraindication_present": True}}).encode(),
+              method="POST",
+              headers={
+                  "Accept": "application/json",
+                  "Content-Type": "application/json",
+                  "l5d-client-id": "cage-advisor-sa.governance-stack.serviceaccount.identity.linkerd.cluster.local",
+              },
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  raise AssertionError(f"Expected HTTP 403 DENIED, got HTTP {resp.status}: {resp.read().decode()}")
+          except urllib.error.HTTPError as err:
+              envelope = json.loads(err.read().decode())
+              assert err.code == 403, f"Expected HTTP 403, got {err.code}: {envelope}"
+              assert envelope.get("envelope_version") == "3.0", envelope
+              assert envelope.get("signature"), envelope
+              body = envelope["payload"]
+              assert body.get("verdict") == "DENIED", envelope
+              assert "CTRL_OPA_005" in json.dumps(body) or "Denied" in json.dumps(body), envelope
+              ph = body.get("proof_hash", "")
+              assert re.fullmatch(r"[0-9a-f]{64}", ph), envelope
+              r = redis.Redis.from_url("redis://redis:6379/1", decode_responses=True)
+              entries = [json.dumps(fields) for _id, fields in r.xrange("cage:evidence:stream", "-", "+")]
+              assert any(ph in entry for entry in entries), f"Healthcare refusal proof_hash {ph} missing from cage:evidence:stream"
+              print("✅ Live containerized healthcare first-DENY verified and hash-chained:", ph[:16])
+          '
+      - name: Run Quickstart Step 4 (examples/governance_demo.py --no-pause)
+        run: |
+          uv run python examples/governance_demo.py --no-pause
+      - name: Tear down Docker Compose
+        if: always()
+        run: docker compose down -v || true
+
+  terraform-test:
+    # Plan-time contracts of the gcp-gke target (W6, AG-7): what each inference
+    # backend deploys, and what the plan refuses. Also the service_mesh
+    # module's contracts: the proxy-required admission policy (POAM-2026-167),
+    # and the linkerd2-cni repair controller with the admission policy that
+    # scopes it. Mock providers only, so no cloud credentials and no state. It
+    # must be able to fail (POAM-2026-150): never continue-on-error.
+    name: "Terraform Tests (gcp-gke, mock providers)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.15.8"
+          terraform_wrapper: false
+      - name: Initialise without a backend
+        run: terraform -chdir=infra/targets/gcp-gke init -backend=false -input=false
+      - name: Run terraform test against the staging profile
+        # image_digests has no default and no committed value (POAM-2026-131);
+        # the mock-provider tests plan with a test-only fixture map.
+        run: terraform -chdir=infra/targets/gcp-gke test -var-file=staging.tfvars -var-file=tests/fixtures/image_digests.tfvars
+      - name: Check hashicorp/google database_encryption.state enum (POAM-2026-182)
+        run: python3 tests/infrastructure/test_gke_database_encryption_workaround.py --require-provider
+      - name: Initialise the service_mesh module without a backend
+        run: terraform -chdir=infra/modules/service_mesh init -backend=false -input=false
+      - name: Run terraform test against the service_mesh module
+        run: terraform -chdir=infra/modules/service_mesh test
+      - name: Initialise the clickhouse_operator module without a backend
+        run: terraform -chdir=infra/modules/clickhouse_operator init -backend=false -input=false
+      - name: Run terraform test against the clickhouse_operator module
+        run: terraform -chdir=infra/modules/clickhouse_operator test
+      - name: Initialise the langfuse_stack module without a backend
+        run: terraform -chdir=infra/modules/langfuse_stack init -backend=false -input=false
+      - name: Run terraform test against the langfuse_stack module
+        run: terraform -chdir=infra/modules/langfuse_stack test
+      - name: Initialise the compliance_bridge module without a backend
+        run: terraform -chdir=infra/modules/compliance_bridge init -backend=false -input=false
+      - name: Run terraform test against the compliance_bridge module
+        run: terraform -chdir=infra/modules/compliance_bridge test
+      - name: Initialise the app_secrets module without a backend
+        run: terraform -chdir=infra/modules/app_secrets init -backend=false -input=false
+      - name: Run terraform test against the app_secrets module
+        run: terraform -chdir=infra/modules/app_secrets test
+      - name: Initialise the inference_stub module without a backend
+        run: terraform -chdir=infra/modules/inference_stub init -backend=false -input=false
+      - name: Run terraform test against the inference_stub module
+        run: terraform -chdir=infra/modules/inference_stub test
+      - name: Initialise the gateway module without a backend
+        run: terraform -chdir=infra/modules/gateway init -backend=false -input=false
+      - name: Run terraform test against the gateway module
+        run: terraform -chdir=infra/modules/gateway test
+
+  conformance-oidc-smoke:
+    name: "Conformance OIDC Attestation Smoke"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Install cage-conformance with attest extra
+        run: python -m pip install './packages/cage-conformance[attest]'
+      - name: Verify trace, mint GitHub OIDC token, attest, and verify report
+        env:
+          ADAPTER_COMMIT: ${{ github.sha }}
+        run: |
+          umask 077
+          cage-conformance verify \
+            --trace packages/cage-conformance/src/cage_conformance/vectors/trace_v1.json \
+            --provider-id cage-kernel \
+            --adapter-author-org "Google LLC" \
+            --counterparty-org "Example Deployer" \
+            --adapter-version 4.1.0 \
+            --adapter-commit "${ADAPTER_COMMIT}" \
+            --runner-org "Google LLC" \
+            --runner-identity "github-actions@cage.local" \
+            --output "${RUNNER_TEMP}/report.json"
+
+          AUD="$(cage-conformance audience "${RUNNER_TEMP}/report.json")"
+          test -n "${AUD}"
+          curl -sSf -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${AUD}" \
+            | python3 -c 'import json, sys; print(json.load(sys.stdin)["value"])' > "${RUNNER_TEMP}/oidc.jwt"
+
+          cage-conformance attest "${RUNNER_TEMP}/report.json" \
+            --token-file "${RUNNER_TEMP}/oidc.jwt" \
+            --output "${RUNNER_TEMP}/attested.json"
+          rm -f "${RUNNER_TEMP}/oidc.jwt"
+
+          VERIFY_OUT="$(cage-conformance verify-report "${RUNNER_TEMP}/attested.json")"
+          echo "${VERIFY_OUT}"
+          grep -q "conformant=True" <<<"${VERIFY_OUT}"
+          grep -q "posture=AUTHOR_SELF_TEST" <<<"${VERIFY_OUT}"
+
+  client-sdk-wheel-smoke:
+    name: "Client SDK Built-Wheel Smoke (Bare + [langgraph])"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check whether client SDK or release smoke path changed
+        id: changed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            changed=$(git diff --name-only "$BASE_SHA"...HEAD -- \
+              pyproject.toml \
+              uv.lock \
+              src/governed_financial_advisor/ \
+              packages/cage-client/ \
+              scripts/smoke_test_client_wheel.sh \
+              .github/workflows/publish-client-sdk.yml \
+              .github/workflows/ci.yml)
+            if [ -n "$changed" ]; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              echo "No cage-client / dependency / advisor / wheel-smoke changes in PR; skipping built-wheel smoke."
+            fi
+          fi
+      - name: Install uv
+        if: steps.changed.outputs.run == 'true'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        if: steps.changed.outputs.run == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Build & Two-Phase Smoke-Test cage-client Wheel
+        if: steps.changed.outputs.run == 'true'
+        run: bash scripts/smoke_test_client_wheel.sh
+
+  conformance-wheel-smoke:
+    name: "Conformance Built-Wheel & Container Smoke"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check whether conformance verifier or proof surface changed
+        id: changed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            changed=$(git diff --name-only "$BASE_SHA"...HEAD -- \
+              pyproject.toml \
+              uv.lock \
+              proof/ \
+              packages/cage-conformance/ \
+              scripts/check_conformance_sync.py \
+              scripts/smoke_test_conformance_wheel.sh \
+              .github/workflows/publish-client-sdk.yml \
+              .github/workflows/ci.yml)
+            if [ -n "$changed" ]; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              echo "No proof/ or cage-conformance changes in PR; skipping wheel & container smoke."
+            fi
+          fi
+      - name: Install uv
+        if: steps.changed.outputs.run == 'true'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        if: steps.changed.outputs.run == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+      - name: Build & Smoke-Test cage-conformance Wheel & Sdist
+        if: steps.changed.outputs.run == 'true'
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: bash scripts/smoke_test_conformance_wheel.sh
+      - name: Build & Smoke-Test cage-conformance Wolfi Container
+        if: steps.changed.outputs.run == 'true'
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          CONF_VERSION=$(python3 -c 'import tomllib; print(tomllib.load(open("packages/cage-conformance/pyproject.toml", "rb"))["project"]["version"])')
+          SMOKE_IMAGE="cage-conformance-ci-smoke:${CONF_VERSION}"
+          docker build \
+            -f packages/cage-conformance/Dockerfile \
+            --build-arg "CONF_VERSION=${CONF_VERSION}" \
+            --build-arg "COMMIT_SHA=${COMMIT_SHA}" \
+            -t "${SMOKE_IMAGE}" \
+            packages/cage-conformance
+          docker run --rm "${SMOKE_IMAGE}" --version | grep -Fx "${CONF_VERSION}"
+          docker run --rm \
+            -v "$PWD/packages/cage-conformance/src/cage_conformance/vectors:/vectors:ro" \
+            "${SMOKE_IMAGE}" verify \
+            --trace /vectors/trace_v1.json \
+            --provider-id cage-conformance-ci-container-smoke \
+            --adapter-author-org "Google LLC" \
+            --counterparty-org "Google LLC" \
+            --adapter-version "${CONF_VERSION}" \
+            --adapter-commit "${COMMIT_SHA::12}" \
+            --runner-org "Google LLC" \
+            --runner-identity "ci-container-smoke@github-actions"
+          docker rmi -f "${SMOKE_IMAGE}"

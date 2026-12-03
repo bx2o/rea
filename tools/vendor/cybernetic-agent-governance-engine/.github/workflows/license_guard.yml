@@ -1,0 +1,101 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: License Guard
+# Cancel superseded runs on pull_request only; push runs set cancel-in-progress
+# false and key group by github.sha because shared groups still cancel queued
+# pending runs when a third run arrives, letting every main commit finish (POAM-2026-171).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.head_ref || (github.event_name == 'push' && github.sha || github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+
+on:
+  push:
+    branches:
+      # PR validation runs via the pull_request event. Pushing to a
+      # feature branch no longer double-triggers this workflow.
+      - main
+  pull_request:
+
+# Default least-privilege permissions for every job in this workflow.
+# Without this block jobs inherit the (potentially broad) repository default,
+# which zizmor flags as an excessive-permissions finding.
+permissions:
+  contents: read
+
+jobs:
+  license-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: "pyproject.toml"
+
+      - name: Install Dependencies
+        run: uv sync --locked --all-groups --all-extras
+
+      - name: Run License Audit
+        run: |
+          uv run --no-sync pip-licenses --format=json > licenses.json
+
+          # Fail closed if pip-licenses scanned an incomplete environment or missed any
+          # [project.optional-dependencies] extra (gateway, finance, nemo, inference,
+          # advisor, gcs, s3, clickhouse, compliance, langfuse, lint).
+          uv run --no-sync python -c '
+          import json, sys
+          data = json.load(open("licenses.json", encoding="utf-8"))
+          names = {row["Name"].lower().replace("_", "-") for row in data}
+          required_sentinels = {
+              "grpcio",
+              "yfinance",
+              "nemoguardrails",
+              "openai",
+              "langgraph",
+              "google-cloud-storage",
+              "boto3",
+              "clickhouse-connect",
+              "dowhy",
+              "langfuse",
+              "ruff",
+          }
+          missing = sorted(required_sentinels - names)
+          if len(data) < 280 or missing:
+              print(f"::error::Incomplete license scan: count={len(data)} missing={missing}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Audited {len(data)} installed packages across all groups and optional extras.")
+          '
+
+          # Check for forbidden licenses (including versioned SPDX/classifier strings
+          # like GPLv3, GPL-2.0-only, LGPL-2.1, AGPL-3.0), while permitting dual-licensed
+          # packages that offer a permissive alternative (e.g. "GPLv3+; MIT License").
+          if grep -iE '"[^"]*(GPL|AGPL|LGPL|General Public License)[^"]*"' licenses.json | grep -viE '; *(MIT|Apache|BSD|ISC)'; then
+            echo "::error::Forbidden license found! (GPL/AGPL/LGPL)"
+            exit 1
+          fi
+
+          echo "License audit passed. No forbidden licenses detected."

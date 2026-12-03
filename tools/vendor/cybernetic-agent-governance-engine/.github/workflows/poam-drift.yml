@@ -1,0 +1,90 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: POAM Drift Check
+# Cancel superseded runs for the same ref. Without this, the push +
+# pull_request double-trigger consumes two identical sets of runners on
+# every push to an open PR (measured: 23.3 duplicated job-minutes per push).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'docs/POAM.md'
+      - 'docs/compliance/**'
+      - 'compliance/lula/**'
+      - 'compliance/oscal/**'
+      - 'compliance/gate_w_certification.json'
+      - '.github/CODEOWNERS'
+      - 'scripts/check_poam_lula_divergence.py'
+      - 'scripts/check_oscal_claim_census.py'
+      - 'scripts/check_gate_w_freshness.py'
+      - 'tests/test_check_poam_lula_divergence.py'
+      - 'tests/test_check_oscal_claim_census.py'
+      - 'tests/unit/test_check_gate_w_freshness.py'
+      - '.github/workflows/poam-drift.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/POAM.md'
+      - 'docs/compliance/**'
+      - 'compliance/lula/**'
+      - 'compliance/oscal/**'
+      - 'compliance/gate_w_certification.json'
+      - '.github/CODEOWNERS'
+      - 'scripts/check_poam_lula_divergence.py'
+      - 'scripts/check_oscal_claim_census.py'
+      - 'scripts/check_gate_w_freshness.py'
+      - 'tests/test_check_poam_lula_divergence.py'
+      - 'tests/test_check_oscal_claim_census.py'
+      - 'tests/unit/test_check_gate_w_freshness.py'
+      - '.github/workflows/poam-drift.yml'
+
+# Default least-privilege permissions for every job in this workflow.
+permissions:
+  contents: read
+
+jobs:
+  poam-drift:
+    name: POAM vs Lula divergence & Gate W cadence check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: 'pyproject.toml'
+      - name: Sync dependencies
+        run: uv sync --locked --group test --no-install-project
+      - name: Run four-check POA&M closure, OSCAL claim & Gate W 90d freshness gates (CE-1)
+        run: |
+          uv run python scripts/check_poam_lula_divergence.py
+          uv run python scripts/check_oscal_claim_census.py --verify-rendered docs/compliance/OSCAL_EVIDENCE_CLAIM_REGISTER.md
+          uv run python scripts/check_gate_w_freshness.py
+      - name: Run gate contract & bypass-closure unit tests
+        run: |
+          uv run pytest --noconftest tests/test_check_poam_lula_divergence.py tests/test_check_oscal_claim_census.py tests/unit/test_check_gate_w_freshness.py -q --no-cov -p no:langsmith -p no:langsmith_plugin
